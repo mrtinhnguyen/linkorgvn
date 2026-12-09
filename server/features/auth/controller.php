@@ -87,6 +87,14 @@ class Controller extends BaseController {
 			);
 		}
 
+		$accepted = $request->get_body_param( 'acceptTerms', false );
+		if ( true !== $accepted && 'true' !== $accepted && '1' !== (string) $accepted ) {
+			return $this->error_response(
+				__( 'Please agree to the Terms of Use and Privacy Policy to continue.', 'peakurl' ),
+				422,
+			);
+		}
+
 		$this->verify_captcha_token( $request );
 
 		$per_ip_limit = \peakurl_config_int( \PeakURL\Core\Config\Constants::REGISTRATIONS_PER_IP_HOUR, 3 );

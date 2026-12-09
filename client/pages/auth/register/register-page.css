@@ -8,6 +8,15 @@
 		clip-path: inset(50%);
 		white-space: nowrap;
 	}
+	.register-page-consent {
+		@apply flex items-start gap-2.5 text-sm text-text-muted;
+	}
+	.register-page-consent input {
+		@apply mt-0.5 shrink-0;
+	}
+	.register-page-consent a {
+		@apply font-medium text-action underline underline-offset-2;
+	}
 	.register-page-signin {
 		@apply text-center text-sm text-text-muted;
 	}

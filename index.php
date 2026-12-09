@@ -736,6 +736,24 @@ if ( '/' === $relative_path && InstallationState::READY === $install_state ) {
 	}
 }
 
+if ( isset( Constants::LEGAL_PAGES[ $relative_path ] ) && InstallationState::READY === $install_state ) {
+	$app_config = Configuration::bootstrap( $runtime_path );
+	$connection = new Connection( $app_config );
+	$legal_html = get_legal_page_html(
+		Constants::LEGAL_PAGES[ $relative_path ],
+		$app_config,
+		$connection,
+		$app_url( $base_path, '/login' ),
+	);
+
+	if ( '' !== $legal_html ) {
+		header( 'Content-Type: text/html; charset=utf-8' );
+		header( 'Cache-Control: public, max-age=600' );
+		echo $legal_html;
+		exit();
+	}
+}
+
 if ( ! $is_dashboard_path( $relative_path ) ) {
 	require $environment->get_api_entrypoint();
 	exit();

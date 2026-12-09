@@ -12990,3 +12990,18 @@ msgstr "Xem link của tài khoản khác"
 
 msgid "Also see short links created by other users. Without it, users only see their own links. Requires View Links."
 msgstr "Xem cả link rút gọn do người dùng khác tạo. Nếu không có quyền này, người dùng chỉ thấy link của mình. Cần quyền Xem link."
+
+msgid "Please agree to the Terms of Use and Privacy Policy to continue."
+msgstr "Vui lòng đồng ý với Điều khoản sử dụng và Chính sách quyền riêng tư để tiếp tục."
+
+msgid "I agree to the"
+msgstr "Tôi đồng ý với"
+
+msgid "Terms of Use"
+msgstr "Điều khoản sử dụng"
+
+msgid "and the"
+msgstr "và"
+
+msgid "Privacy Policy"
+msgstr "Chính sách quyền riêng tư"

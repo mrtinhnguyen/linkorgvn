@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="vi" dir="ltr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Chính sách quyền riêng tư - {{site_name}}</title>
+	<meta name="description" content="Chính sách quyền riêng tư và bảo vệ dữ liệu cá nhân của {{site_name}}: dữ liệu thu thập, mục đích, lưu trữ, chia sẻ và quyền của bạn.">
+	<meta name="theme-color" content="#0B4FA0">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="canonical" href="{{site_url}}/chinh-sach-quyen-rieng-tu">
+	<style>{{legal_css}}</style>
+</head>
+<body>
+	<header class="site-header">
+		<div class="wide header-row">
+			<a class="brand-logo" href="/" aria-label="{{site_name}} - Trang chủ">{{brand_logo}}</a>
+			<nav class="header-actions" aria-label="Tài khoản">
+				<a href="{{login_url}}">Đăng nhập</a>
+				<a href="/register">Đăng ký</a>
+			</nav>
+		</div>
+	</header>
+
+	<div class="doc-head">
+		<div class="wrap">
+			<h1>Chính sách quyền riêng tư</h1>
+			<p class="doc-meta">Phiên bản 1.0 · Có hiệu lực từ ngày 09/12/2026</p>
+			<nav class="toc" aria-label="Mục lục">
+				<b>Mục lục</b>
+				<ol>
+					<li><a href="#pham-vi">Phạm vi và bên kiểm soát dữ liệu</a></li>
+					<li><a href="#du-lieu">Dữ liệu chúng tôi thu thập</a></li>
+					<li><a href="#muc-dich">Mục đích xử lý</a></li>
+					<li><a href="#co-so">Cơ sở xử lý</a></li>
+					<li><a href="#cookie">Cookie và lưu trữ trên trình duyệt</a></li>
+					<li><a href="#chia-se">Chia sẻ dữ liệu</a></li>
+					<li><a href="#noi-luu">Nơi lưu trữ</a></li>
+					<li><a href="#thoi-han">Thời hạn lưu trữ</a></li>
+					<li><a href="#bao-mat">Bảo mật</a></li>
+					<li><a href="#quyen">Quyền của bạn</a></li>
+					<li><a href="#tre-em">Trẻ em</a></li>
+					<li><a href="#su-co">Sự cố dữ liệu</a></li>
+					<li><a href="#thay-doi">Thay đổi chính sách</a></li>
+					<li><a href="#lien-he">Liên hệ</a></li>
+				</ol>
+			</nav>
+		</div>
+	</div>
+
+	<main class="doc">
+		<div class="wrap">
+			<p class="note">Tóm tắt: chúng tôi chỉ thu thập dữ liệu cần để vận hành dịch vụ rút gọn liên kết và thống kê lượt nhấp. Chúng tôi <b>không bán dữ liệu</b>, <b>không dùng quảng cáo theo dõi</b>, và dữ liệu được lưu trên máy chủ đặt tại Việt Nam.</p>
+
+			<h2 id="pham-vi">1. Phạm vi và bên kiểm soát dữ liệu</h2>
+			<p>Chính sách này áp dụng cho dịch vụ {{site_name}} và giải thích cách <b>{{operator}}</b> (“chúng tôi”), với vai trò bên kiểm soát và xử lý dữ liệu cá nhân, thu thập và xử lý dữ liệu của người dùng có tài khoản và của người truy cập link rút gọn.</p>
+			<p>Chúng tôi xử lý dữ liệu cá nhân theo pháp luật Việt Nam về bảo vệ dữ liệu cá nhân, an ninh mạng và các văn bản hướng dẫn thi hành.</p>
+
+			<h2 id="du-lieu">2. Dữ liệu chúng tôi thu thập</h2>
+			<table>
+				<thead>
+					<tr><th scope="col">Nhóm dữ liệu</th><th scope="col">Chi tiết</th></tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>Tài khoản</td>
+						<td>Họ tên, email, tên đăng nhập, mật khẩu (chỉ lưu dạng băm, không lưu mật khẩu gốc), vai trò, cài đặt bảo mật như xác thực hai lớp.</td>
+					</tr>
+					<tr>
+						<td>Phiên đăng nhập</td>
+						<td>Địa chỉ IP, thông tin trình duyệt (user agent), thiết bị, hệ điều hành, thời điểm đăng nhập và hoạt động gần nhất.</td>
+					</tr>
+					<tr>
+						<td>Link bạn tạo</td>
+						<td>Đường dẫn đích, đuôi link, tiêu đề, mô tả, hình ảnh xem trước, mật khẩu bảo vệ link (dạng băm), ngày hết hạn, tham số UTM.</td>
+					</tr>
+					<tr>
+						<td>Lượt nhấp của người truy cập</td>
+						<td>Thời điểm, địa chỉ IP, mã nhận diện người xem đã băm (để đếm người xem duy nhất), quốc gia và tỉnh/thành gần đúng suy ra từ IP, loại thiết bị, hệ điều hành, trình duyệt, user agent, trang giới thiệu (referrer) và tham số UTM.</td>
+					</tr>
+					<tr>
+						<td>Nhật ký hoạt động</td>
+						<td>Các thao tác quan trọng như tạo, sửa, xóa link; đăng nhập; tạo khóa API, kèm thời điểm và địa chỉ IP.</td>
+					</tr>
+				</tbody>
+			</table>
+			<p>Chúng tôi không thu thập dữ liệu cá nhân nhạy cảm và không yêu cầu số điện thoại, giấy tờ tùy thân hay thông tin thanh toán.</p>
+
+			<h2 id="muc-dich">3. Mục đích xử lý</h2>
+			<ul>
+				<li>Tạo và quản lý tài khoản; xác thực đăng nhập; khôi phục mật khẩu.</li>
+				<li>Rút gọn liên kết, chuyển hướng người truy cập và tạo mã QR.</li>
+				<li>Cung cấp thống kê lượt nhấp cho chủ sở hữu link.</li>
+				<li>Bảo mật hệ thống: phát hiện và ngăn chặn lạm dụng, lừa đảo, spam, truy cập trái phép.</li>
+				<li>Gửi email cần thiết về tài khoản (chào mừng, đặt lại mật khẩu, thông báo bảo mật). Chúng tôi không gửi email quảng cáo.</li>
+				<li>Thực hiện nghĩa vụ theo quy định pháp luật và yêu cầu hợp pháp của cơ quan nhà nước có thẩm quyền.</li>
+			</ul>
+
+			<h2 id="co-so">4. Cơ sở xử lý</h2>
+			<p>Khi đăng ký tài khoản và đồng ý với Điều khoản sử dụng cùng Chính sách này, bạn đồng ý cho chúng tôi xử lý dữ liệu cho các mục đích nêu trên. Một số hoạt động xử lý được thực hiện không cần sự đồng ý trong các trường hợp pháp luật cho phép, như để thực hiện nghĩa vụ hợp đồng với bạn, bảo đảm an ninh mạng, hoặc theo yêu cầu của cơ quan nhà nước có thẩm quyền.</p>
+			<p>Với người truy cập link rút gọn (không có tài khoản), việc ghi nhận lượt nhấp phục vụ việc chuyển hướng, chống lạm dụng và cung cấp thống kê tổng hợp cho chủ sở hữu link.</p>
+
+			<h2 id="cookie">5. Cookie và lưu trữ trên trình duyệt</h2>
+			<ul>
+				<li><b>Cookie phiên đăng nhập</b> (bắt buộc): giữ bạn ở trạng thái đăng nhập, có thời hạn tối đa 30 ngày.</li>
+				<li><b>Lưu trữ cục bộ</b> (localStorage): ghi nhớ lựa chọn giao diện như chế độ sáng/tối, cách sắp xếp danh sách. Dữ liệu này chỉ nằm trên trình duyệt của bạn.</li>
+				<li><b>Captcha</b>: nếu được bật, Cloudflare Turnstile hoặc Google reCAPTCHA có thể đặt cookie hoặc xử lý dữ liệu kỹ thuật để phân biệt người thật với bot.</li>
+			</ul>
+			<p>Chúng tôi không dùng cookie quảng cáo hay công cụ theo dõi của bên thứ ba.</p>
+
+			<h2 id="chia-se">6. Chia sẻ dữ liệu</h2>
+			<p>Chúng tôi <b>không bán, cho thuê hay trao đổi</b> dữ liệu cá nhân. Dữ liệu chỉ được chia sẻ trong các trường hợp:</p>
+			<ul>
+				<li><b>Chủ sở hữu link</b> xem được số liệu lượt nhấp của link do họ tạo. Người dùng khác không xem được link hay số liệu của bạn.</li>
+				<li><b>Nhà cung cấp hạ tầng</b> phục vụ vận hành: máy chủ, phân giải tên miền, gửi email, captcha. Họ chỉ được xử lý dữ liệu theo chỉ dẫn của chúng tôi.</li>
+				<li><b>Cơ quan nhà nước có thẩm quyền</b> khi có yêu cầu hợp pháp theo quy định pháp luật.</li>
+			</ul>
+
+			<h2 id="noi-luu">7. Nơi lưu trữ</h2>
+			<p>Cơ sở dữ liệu của {{site_name}} được lưu trên máy chủ đặt tại Việt Nam. Trường hợp dùng dịch vụ captcha hoặc gửi email của nhà cung cấp quốc tế, một phần dữ liệu kỹ thuật có thể được xử lý ngoài lãnh thổ Việt Nam; khi đó chúng tôi thực hiện các thủ tục theo quy định pháp luật.</p>
+
+			<h2 id="thoi-han">8. Thời hạn lưu trữ</h2>
+			<ul>
+				<li><b>Dữ liệu tài khoản</b>: trong thời gian tài khoản còn hoạt động; xóa khi bạn yêu cầu xóa tài khoản, trừ dữ liệu pháp luật yêu cầu lưu giữ.</li>
+				<li><b>Link và dữ liệu lượt nhấp</b>: lưu cùng với link. Khi link bị xóa vĩnh viễn (kể cả khi thùng rác tự dọn), toàn bộ dữ liệu lượt nhấp của link đó cũng bị xóa.</li>
+				<li><b>Phiên đăng nhập</b>: hết hiệu lực sau tối đa 30 ngày hoặc khi bạn đăng xuất, đổi mật khẩu.</li>
+			</ul>
+
+			<h2 id="bao-mat">9. Bảo mật</h2>
+			<ul>
+				<li>Mọi kết nối được mã hóa bằng HTTPS.</li>
+				<li>Mật khẩu và mật khẩu bảo vệ link được băm một chiều; khóa API và thông tin xác thực lưu dạng mã hóa hoặc băm.</li>
+				<li>Hỗ trợ xác thực hai lớp, captcha chống bot và giới hạn tần suất.</li>
+				<li>Phân quyền truy cập: mỗi tài khoản chỉ xem được dữ liệu của mình; quản trị viên được ghi nhật ký thao tác.</li>
+			</ul>
+			<p>Không hệ thống nào an toàn tuyệt đối. Hãy dùng mật khẩu mạnh, không dùng lại mật khẩu ở nơi khác và bật xác thực hai lớp.</p>
+
+			<h2 id="quyen">10. Quyền của bạn</h2>
+			<p>Theo pháp luật về bảo vệ dữ liệu cá nhân, bạn có quyền:</p>
+			<ul>
+				<li>Được biết về hoạt động xử lý dữ liệu cá nhân của mình.</li>
+				<li>Đồng ý hoặc rút lại sự đồng ý. Việc rút lại không ảnh hưởng tới các hoạt động xử lý đã thực hiện trước đó.</li>
+				<li>Truy cập, xem, chỉnh sửa dữ liệu của mình. Phần lớn thông tin có thể tự sửa trong mục Hồ sơ của bảng điều khiển.</li>
+				<li>Yêu cầu cung cấp bản sao dữ liệu. Bạn có thể tự xuất danh sách link bằng tính năng Xuất dữ liệu.</li>
+				<li>Yêu cầu xóa dữ liệu, hạn chế hoặc phản đối việc xử lý dữ liệu.</li>
+				<li>Khiếu nại, tố cáo, khởi kiện và yêu cầu bồi thường thiệt hại theo quy định pháp luật.</li>
+			</ul>
+			<p>Để thực hiện các quyền này, hãy gửi email tới <a href="mailto:{{contact_email}}?subject=Y%C3%AAu%20c%E1%BA%A7u%20v%E1%BB%81%20d%E1%BB%AF%20li%E1%BB%87u%20c%C3%A1%20nh%C3%A2n">{{contact_email}}</a> từ địa chỉ email đăng ký tài khoản. Chúng tôi có thể đề nghị xác minh danh tính trước khi xử lý, và sẽ phản hồi trong thời hạn pháp luật quy định.</p>
+
+			<h2 id="tre-em">11. Trẻ em</h2>
+			<p>Dịch vụ không dành cho người dưới 16 tuổi tự đăng ký. Nếu biết đã thu thập dữ liệu của trẻ em mà chưa có sự đồng ý của cha mẹ hoặc người giám hộ, chúng tôi sẽ xóa dữ liệu đó.</p>
+
+			<h2 id="su-co">12. Sự cố dữ liệu</h2>
+			<p>Nếu xảy ra sự cố làm lộ, mất hoặc truy cập trái phép dữ liệu cá nhân, chúng tôi sẽ áp dụng biện pháp khắc phục, thông báo cho cơ quan có thẩm quyền và người dùng bị ảnh hưởng theo quy định pháp luật.</p>
+
+			<h2 id="thay-doi">13. Thay đổi chính sách</h2>
+			<p>Chúng tôi có thể cập nhật Chính sách này. Phiên bản mới có hiệu lực từ ngày đăng tải trên trang này; với thay đổi quan trọng, chúng tôi sẽ thông báo trên Dịch vụ.</p>
+
+			<h2 id="lien-he">14. Liên hệ</h2>
+			<div class="contact">
+				<p><b>{{operator}}</b>, đơn vị vận hành {{site_name}}</p>
+				<p>Email về dữ liệu cá nhân và báo cáo vi phạm: <a href="mailto:{{contact_email}}">{{contact_email}}</a></p>
+			</div>
+		</div>
+	</main>
+
+	<footer class="footer">
+		<div class="wide footer-row">
+			<div>© 2026 {{site_name}} · Vận hành bởi {{operator}}</div>
+			<nav aria-label="Liên kết chân trang">
+				<a href="/">Trang chủ</a>
+				<a href="/dieu-khoan">Điều khoản sử dụng</a>
+				<a href="/chinh-sach-quyen-rieng-tu" aria-current="page">Chính sách quyền riêng tư</a>
+			</nav>
+		</div>
+	</footer>
+</body>
+</html>

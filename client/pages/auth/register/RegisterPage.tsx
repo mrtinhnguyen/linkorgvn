@@ -38,6 +38,7 @@ function RegisterPage() {
 	const [username, setUsername] = useState("");
 	const [password, setPassword] = useState("");
 	const [website, setWebsite] = useState("");
+	const [acceptTerms, setAcceptTerms] = useState(false);
 	const [formError, setFormError] = useState("");
 	const captchaRef = useRef<CaptchaWidgetRef>(null);
 	const [register] = useRegisterMutation();
@@ -52,6 +53,15 @@ function RegisterPage() {
 
 		if (password.length < MIN_PASSWORD_LENGTH) {
 			setFormError(__("Password must be at least 8 characters."));
+			return;
+		}
+
+		if (!acceptTerms) {
+			setFormError(
+				__(
+					"Please agree to the Terms of Use and Privacy Policy to continue."
+				)
+			);
 			return;
 		}
 
@@ -74,6 +84,7 @@ function RegisterPage() {
 				firstName: firstName || lastName,
 				lastName: firstName ? lastName : "",
 				website,
+				acceptTerms,
 				captchaToken,
 			}).unwrap();
 
@@ -187,6 +198,34 @@ function RegisterPage() {
 						/>
 					</label>
 				</div>
+				<label className="register-page-consent">
+					<input
+						type="checkbox"
+						name="acceptTerms"
+						className="login-page-remember-me-checkbox"
+						checked={acceptTerms}
+						onChange={(event) =>
+							setAcceptTerms(event.target.checked)
+						}
+						disabled={isSubmitting}
+						required
+					/>
+					<span>
+						{__("I agree to the")}{" "}
+						<a href="/dieu-khoan" target="_blank" rel="noopener">
+							{__("Terms of Use")}
+						</a>{" "}
+						{__("and the")}{" "}
+						<a
+							href="/chinh-sach-quyen-rieng-tu"
+							target="_blank"
+							rel="noopener"
+						>
+							{__("Privacy Policy")}
+						</a>
+						.
+					</span>
+				</label>
 				<CaptchaWidget ref={captchaRef} />
 				<Button
 					type="submit"

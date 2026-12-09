@@ -208,6 +208,15 @@ class Constants {
 	public const string SITE_DEFAULT_LOCALE_ENV = 'PEAKURL_DEFAULT_SITE_LOCALE';
 	/** Site name shown when none is configured. */
 	public const string DEFAULT_SITE_NAME = 'Link.org.vn';
+	/** Operator named on the legal pages. */
+	public const string DEFAULT_OPERATOR_NAME = 'TicketX';
+	/** Public contact for personal-data requests and abuse reports. */
+	public const string DEFAULT_CONTACT_EMAIL = 'lienhe@link.org.vn';
+	/** Public legal pages: request path => template file in templates/pages. */
+	public const array LEGAL_PAGES = array(
+		'/dieu-khoan'                => 'dieu-khoan.html',
+		'/chinh-sach-quyen-rieng-tu' => 'chinh-sach-quyen-rieng-tu.html',
+	);
 	/** Default site timezone. */
 	public const string DEFAULT_TIMEZONE = 'UTC';
 	/** Default dashboard time format. */

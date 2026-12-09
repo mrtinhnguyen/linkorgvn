@@ -318,3 +318,79 @@ if ( ! function_exists( 'get_landing_page_html' ) ) {
 		) ?? $html;
 	}
 }
+
+if ( ! function_exists( 'get_legal_page_html' ) ) {
+	/**
+	 * Render a public legal page (Terms of Use, Privacy Policy) from templates/pages.
+	 *
+	 * Tokens: {{site_name}}, {{site_url}}, {{brand_logo}}, {{login_url}},
+	 * {{operator}}, {{contact_email}}, {{legal_css}}. Operator and contact
+	 * can be changed with the `legal_page_values` filter.
+	 *
+	 * @param string                    $template_file Template file name in templates/pages.
+	 * @param array<string, mixed>|null $config        Optional runtime config.
+	 * @param Connection|null           $connection    Optional reused connection.
+	 * @param string                    $login_path    Root-relative sign-in path.
+	 * @return string Rendered HTML, or an empty string when the template is missing.
+	 * @since 1.9.3
+	 */
+	function get_legal_page_html(
+		string $template_file,
+		?array $config = null,
+		?Connection $connection = null,
+		string $login_path = '/login'
+	): string {
+		$pages_dir = dirname( __DIR__ ) . '/templates/pages';
+		$path      = $pages_dir . '/' . basename( $template_file );
+		$html      = is_file( $path ) ? (string) file_get_contents( $path ) : '';
+
+		if ( '' === trim( $html ) ) {
+			return '';
+		}
+
+		$app_config = $config ?? get_peakurl_config();
+		$site_name  = Constants::DEFAULT_SITE_NAME;
+
+		try {
+			if ( null !== $connection ) {
+				$configured = trim( (string) ( get_settings_api( $app_config, $connection )->get_option( 'site_name' ) ?? '' ) );
+				$site_name  = '' !== $configured ? $configured : $site_name;
+			}
+		} catch ( \Throwable $exception ) {
+			$site_name = Constants::DEFAULT_SITE_NAME;
+		}
+
+		/**
+		 * Filters the operator details printed on the legal pages.
+		 *
+		 * @since 1.9.3
+		 *
+		 * @param array<string, string> $values 'operator' and 'contact_email'.
+		 */
+		$values = \apply_filters(
+			'legal_page_values',
+			array(
+				'operator'      => Constants::DEFAULT_OPERATOR_NAME,
+				'contact_email' => Constants::DEFAULT_CONTACT_EMAIL,
+			),
+		);
+		$values = is_array( $values ) ? $values : array();
+
+		$escape = static fn( string $value ): string => htmlspecialchars( $value, ENT_QUOTES, 'UTF-8' );
+		$css    = is_file( $pages_dir . '/legal.css' ) ? (string) file_get_contents( $pages_dir . '/legal.css' ) : '';
+
+		return strtr(
+			$html,
+			array(
+				'{{site_name}}'     => $escape( $site_name ),
+				'{{site_url}}'      => $escape( rtrim( (string) \get_site_url(), '/' ) ),
+				'{{brand_logo}}'    => Brand::get_site_logo( $site_name, 'brand-mark', 'brand-name' ),
+				'{{login_url}}'     => $escape( $login_path ),
+				'{{operator}}'      => $escape( (string) ( $values['operator'] ?? Constants::DEFAULT_OPERATOR_NAME ) ),
+				'{{contact_email}}' => $escape( (string) ( $values['contact_email'] ?? Constants::DEFAULT_CONTACT_EMAIL ) ),
+				'{{legal_css}}'     => $css,
+			),
+		);
+	}
+}
+

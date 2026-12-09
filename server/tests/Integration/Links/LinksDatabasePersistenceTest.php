@@ -2688,13 +2688,25 @@ class LinksDatabasePersistenceTest extends TestCase {
 			);
 			$this->assertSame( 422, $bot['status'] );
 
+			$no_consent = $this->dispatch(
+				$this->register_request(
+					array(
+						'email'    => $prefix . 'c@example.com',
+						'username' => $prefix . 'c',
+						'password' => 'Str0ng-Passw0rd!',
+					)
+				)
+			);
+			$this->assertSame( 422, $no_consent['status'] );
+
 			$ip    = '198.51.100.' . random_int( 1, 254 );
 			$first = $this->dispatch(
 				$this->register_request(
 					array(
-						'email'    => $prefix . 'a@example.com',
-						'username' => $prefix . 'a',
-						'password' => 'Str0ng-Passw0rd!',
+						'email'       => $prefix . 'a@example.com',
+						'username'    => $prefix . 'a',
+						'password'    => 'Str0ng-Passw0rd!',
+						'acceptTerms' => true,
 					),
 					$ip
 				)
@@ -2708,9 +2720,10 @@ class LinksDatabasePersistenceTest extends TestCase {
 			$second = $this->dispatch(
 				$this->register_request(
 					array(
-						'email'    => $prefix . 'b@example.com',
-						'username' => $prefix . 'b',
-						'password' => 'Str0ng-Passw0rd!',
+						'email'       => $prefix . 'b@example.com',
+						'username'    => $prefix . 'b',
+						'password'    => 'Str0ng-Passw0rd!',
+						'acceptTerms' => true,
 					),
 					$ip
 				)
