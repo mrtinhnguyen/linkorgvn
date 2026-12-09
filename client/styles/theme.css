@@ -6,18 +6,18 @@
 	--color-overlay: var(--overlay);
 	--color-navigation-indicator: var(--primary);
 
-	/* Approved Jade & Petrol brand scales */
-	--color-primary-50: #f0faf7;
-	--color-primary-100: #e1f3ee;
-	--color-primary-200: #bce9de;
-	--color-primary-300: #83dccc;
-	--color-primary-400: #55c3b2;
-	--color-primary-500: #319d90;
-	--color-primary-600: #18877b;
-	--color-primary-700: #126e68;
-	--color-primary-800: #0e5c57;
-	--color-primary-900: #17373b;
-	--color-primary-950: #102321;
+	/* Link.org.vn blue brand scale */
+	--color-primary-50: #eef4fc;
+	--color-primary-100: #e6effb;
+	--color-primary-200: #bcd3f2;
+	--color-primary-300: #8fbaf3;
+	--color-primary-400: #5e98e6;
+	--color-primary-500: #2f74cf;
+	--color-primary-600: #1560b8;
+	--color-primary-700: #0b4fa0;
+	--color-primary-800: #083a78;
+	--color-primary-900: #0f1b2d;
+	--color-primary-950: #0b1a33;
 
 	--color-action: var(--primary);
 	--color-action-foreground: var(--primary-foreground);

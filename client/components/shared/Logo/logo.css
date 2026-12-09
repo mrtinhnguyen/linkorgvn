@@ -29,7 +29,7 @@
 		@apply text-heading;
 	}
 	.logo-dark {
-		--logo-foreground: #83dccc;
+		--logo-foreground: #7aaef0;
 		--logo-dot: #ffffff;
 		@apply text-white;
 	}

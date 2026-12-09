@@ -1,20 +1,20 @@
 /* Shared by the dashboard and PHP public pages; dashboard theme tokens take precedence. */
 .status-page {
-	--status-bg: var(--color-bg, var(--background, #f3f8f7));
+	--status-bg: var(--color-bg, var(--background, #f4f7fb));
 	--status-surface: var(--color-surface, var(--surface, #ffffff));
-	--status-ink: var(--color-heading, var(--text-heading, #17373b));
-	--status-muted: var(--color-text-muted, var(--text-muted, #536c6a));
-	--status-line: var(--color-stroke, var(--border, #d5e4e0));
-	--status-accent: var(--color-accent, var(--primary, #126e68));
-	--status-soft: var(--color-selected, var(--selected-surface, #e1f3ee));
-	--status-action: var(--color-action, var(--primary, #126e68));
+	--status-ink: var(--color-heading, var(--text-heading, #0f1b2d));
+	--status-muted: var(--color-text-muted, var(--text-muted, #50627a));
+	--status-line: var(--color-stroke, var(--border, #d7e1ee));
+	--status-accent: var(--color-accent, var(--primary, #0b4fa0));
+	--status-soft: var(--color-selected, var(--selected-surface, #e6effb));
+	--status-action: var(--color-action, var(--primary, #0b4fa0));
 	--status-action-ink: var(
 		--color-action-foreground,
 		var(--primary-foreground, #ffffff)
 	);
 	--status-action-hover: var(
 		--color-action-hover,
-		var(--primary-hover, #0e5c57)
+		var(--primary-hover, #0a4590)
 	);
 	background: var(--status-bg);
 	color: var(--status-ink);

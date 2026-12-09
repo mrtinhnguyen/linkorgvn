@@ -75,17 +75,17 @@ function getFeatureCountryKey(feature: GeographyFeature): string | null {
 const LIGHT_MAP_COLORS = {
 	defaultFill: "#e1ebe7",
 	stroke: "#a9bfb8",
-	activeStroke: "#17373b",
-	scale: ["#c5e4da", "#4aa699", "#126e68"],
-	legend: ["#c5e4da", "#a0d2c7", "#73bdae", "#4aa699", "#298c81", "#126e68"],
+	activeStroke: "#0f1b2d",
+	scale: ["#cfe0f6", "#4f8fdc", "#0b4fa0"],
+	legend: ["#cfe0f6", "#a6c6ef", "#78a8e6", "#4f8fdc", "#2a6dc0", "#0b4fa0"],
 };
 
 const DARK_MAP_COLORS = {
 	defaultFill: "#273833",
 	stroke: "#405b52",
 	activeStroke: "#edf5f2",
-	scale: ["#254641", "#44998b", "#83dccc"],
-	legend: ["#254641", "#32635b", "#3d7e73", "#44998b", "#64baa9", "#83dccc"],
+	scale: ["#1b3358", "#3f7acb", "#8fbaf3"],
+	legend: ["#1b3358", "#24477a", "#2f5f9f", "#3f7acb", "#62a0e4", "#8fbaf3"],
 };
 
 /**

@@ -49,7 +49,7 @@
 		html.dark,
 		html.dark * {
 			--scrollbar-thumb: #ffffff;
-			--scrollbar-track: #0e1312;
+			--scrollbar-track: #0b1220;
 		}
 	}
 
@@ -143,12 +143,12 @@ body.page-dashboard {
 
 .code-panel ::-moz-selection,
 [class*="bg-night"] ::-moz-selection {
-	color: #102321;
-	background-color: #83dccc;
+	color: #0b1a33;
+	background-color: #8fbaf3;
 }
 
 .code-panel ::selection,
 [class*="bg-night"] ::selection {
-	color: #102321;
-	background-color: #83dccc;
+	color: #0b1a33;
+	background-color: #8fbaf3;
 }
