@@ -627,7 +627,7 @@ class Mailer {
 
 		$site_name = trim( (string) $this->settings_api->get_option( 'site_name' ) );
 
-		return '' !== $site_name ? $site_name : 'PeakURL';
+		return '' !== $site_name ? $site_name : \PeakURL\Core\Config\Constants::DEFAULT_SITE_NAME;
 	}
 
 	/**

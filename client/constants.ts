@@ -55,14 +55,19 @@ const appDebug = import.meta.env?.DEV
 		: false;
 
 /**
- * Canonical product name used throughout the dashboard UI.
+ * Upstream software name, kept for attribution ("Powered by") and version info.
  */
 export const PEAKURL_NAME = "PeakURL";
 
 /**
+ * Brand name of this deployment, used when no site name is configured.
+ */
+export const BRAND_NAME = "Link.org.vn";
+
+/**
  * Site name shown in UI copy and page titles.
  */
-export const PEAKURL_SITE_NAME = appSiteName || PEAKURL_NAME;
+export const PEAKURL_SITE_NAME = appSiteName || BRAND_NAME;
 
 /**
  * Whether debug mode is enabled for the current install.

@@ -1,0 +1,122 @@
+# Link.org.vn trên VPS dùng chung (LearnFlow, Sổ việc, LeadFlow, An Khánh).
+# - Không mở cổng nào ra Internet: Caddy của LearnFlow (learnflow-caddy-1) nhận HTTPS
+#   cho link.org.vn và chuyển vào container linkorgvn-app qua mạng learnflow_proxy
+#   (tệp linkorgvn.caddy trong ~learnflow/caddy-sites).
+# - MariaDB và Redis chỉ nằm trong mạng nội bộ riêng "internal", app khác không thấy.
+# - Giới hạn RAM/CPU để không tranh tài nguyên với các dịch vụ đang chạy.
+# Chạy trong thư mục dự án trên VPS:
+#   docker compose -p linkorgvn -f deploy/link.org.vn/docker-compose.vps.yml --env-file deploy/link.org.vn/.env up -d --build
+name: linkorgvn
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  app:
+    build:
+      context: ../..
+      dockerfile: deploy/link.org.vn/Dockerfile
+      # Build containers use the host resolver (systemd-resolved cache): the provider DNS drops queries.
+      network: host
+    image: linkorgvn-app
+    container_name: linkorgvn-app
+    restart: unless-stopped
+    environment:
+      PEAKURL_ENV: production
+      PEAKURL_DEBUG: "false"
+      SITE_URL: https://link.org.vn
+      PEAKURL_SITE_LANGUAGE: vi_VN
+      PEAKURL_SITE_TIMEZONE: Asia/Ho_Chi_Minh
+      PEAKURL_CACHE_ENABLED: "true"
+      PEAKURL_CACHE_DRIVER: redis
+      PEAKURL_REDIS_HOST: linkorgvn-redis
+      PEAKURL_REDIS_PORT: 6379
+      PEAKURL_REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
+      SESSION_COOKIE_NAME: linkorgvn_session
+      SESSION_COOKIE_SECURE: "true"
+    volumes:
+      - app_data:/data
+      - app_uploads:/var/www/html/content/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    mem_limit: 512m
+    cpus: 1.0
+    logging: *logging
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks:
+      internal:
+      proxy:
+        aliases: [linkorgvn-app]
+
+  db:
+    image: mariadb:11.4
+    container_name: linkorgvn-db
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_DATABASE:-linkorgvn}
+      MARIADB_USER: ${DB_USERNAME:-linkorgvn}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?DB_ROOT_PASSWORD is required}
+      TZ: Asia/Ho_Chi_Minh
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --innodb-buffer-pool-size=192M
+      - --performance-schema=OFF
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    mem_limit: 512m
+    cpus: 1.0
+    logging: *logging
+    networks:
+      internal:
+        aliases: [linkorgvn-db]
+
+  redis:
+    image: redis:7-alpine
+    container_name: linkorgvn-redis
+    restart: unless-stopped
+    command:
+      - sh
+      - -c
+      - exec redis-server --requirepass "$$REDIS_PASSWORD" --appendonly yes --maxmemory 96mb --maxmemory-policy allkeys-lru
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
+    volumes:
+      - redis_data:/data
+    mem_limit: 128m
+    cpus: 0.5
+    logging: *logging
+    networks:
+      internal:
+        aliases: [linkorgvn-redis]
+
+volumes:
+  app_data:
+  app_uploads:
+  db_data:
+  redis_data:
+
+networks:
+  internal:
+    name: linkorgvn_internal
+    internal: true
+  proxy:
+    external: true
+    name: ${LEARNFLOW_NETWORK:-learnflow_proxy}

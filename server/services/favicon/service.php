@@ -79,7 +79,7 @@ class Favicon {
 	 * @return array<string, mixed>
 	 * @since 1.0.14
 	 */
-	public function get_settings( string $site_name = 'PeakURL' ): array {
+	public function get_settings( string $site_name = \PeakURL\Core\Config\Constants::DEFAULT_SITE_NAME ): array {
 		$icon = $this->current_icon();
 
 		if ( array() === $icon ) {
@@ -143,7 +143,7 @@ class Favicon {
 	 * @return array<string, mixed>
 	 * @since 1.0.14
 	 */
-	public function get_assets( string $site_name = 'PeakURL' ): array {
+	public function get_assets( string $site_name = \PeakURL\Core\Config\Constants::DEFAULT_SITE_NAME ): array {
 		$icon = $this->current_icon();
 
 		if ( array() === $icon ) {
@@ -203,7 +203,7 @@ class Favicon {
 	public function save(
 		?array $file,
 		bool $remove_favicon,
-		string $site_name = 'PeakURL'
+		string $site_name = \PeakURL\Core\Config\Constants::DEFAULT_SITE_NAME
 	): array {
 		if ( $this->has_uploaded_file( $file ) ) {
 			$metadata = $this->store_uploaded_file( $file );

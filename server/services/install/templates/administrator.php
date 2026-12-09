@@ -61,7 +61,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<p class="actions-note"><?php echo esc_html__( 'Your database connection is configured.', 'peakurl' ); ?></p>
 			<button class="btn btn-primary" type="submit">
 				<?php /* translators: %s: Application name. */ ?>
-				<?php echo sprintf( esc_html__( 'Install %s', 'peakurl' ), 'PeakURL' ); ?>
+				<?php echo sprintf( esc_html__( 'Install %s', 'peakurl' ), \PeakURL\Core\Config\Constants::DEFAULT_SITE_NAME ); ?>
 				<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
 			</button>
 		</div>

@@ -79,26 +79,26 @@ class InstallLocaleTest extends TestCase {
 		$this->assertSame( 'it_IT', $installer_locale->get_locale() );
 	}
 
-	public function test_default_locale_used_when_no_supported_browser_language(): void {
+	public function test_site_default_locale_used_when_no_supported_browser_language(): void {
 		$installer_locale = new InstallLocale(
 			$this->root_path,
 			null,
 			'xx-YY,zz-ZZ;q=0.8',
 		);
 
-		$this->assertSame( Constants::DEFAULT_LOCALE, $installer_locale->get_locale() );
-		$this->assertSame( 'en-US', $installer_locale->get_html_lang() );
+		$this->assertSame( Constants::SITE_DEFAULT_LOCALE, $installer_locale->get_locale() );
+		$this->assertSame( 'vi-VN', $installer_locale->get_html_lang() );
 		$this->assertSame( 'ltr', $installer_locale->get_text_direction() );
 	}
 
-	public function test_default_locale_used_when_accept_language_is_empty(): void {
+	public function test_site_default_locale_used_when_accept_language_is_empty(): void {
 		$installer_locale = new InstallLocale(
 			$this->root_path,
 			null,
 			'',
 		);
 
-		$this->assertSame( Constants::DEFAULT_LOCALE, $installer_locale->get_locale() );
+		$this->assertSame( Constants::SITE_DEFAULT_LOCALE, $installer_locale->get_locale() );
 	}
 
 	public function test_rtl_locale_produces_rtl_direction(): void {

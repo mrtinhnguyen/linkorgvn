@@ -192,8 +192,8 @@ class Initializer {
 						'role'              => 'admin',
 						'is_email_verified' => 1,
 						'email_verified_at' => $now,
-						'company'           => 'PeakURL',
-						'bio'               => 'PeakURL site owner.',
+						'company'           => \PeakURL\Core\Config\Constants::DEFAULT_SITE_NAME,
+						'bio'               => '',
 						'created_at'        => $now,
 						'updated_at'        => $now,
 					)

@@ -1,11 +1,10 @@
 import { Link } from "react-router";
-import { PEAKURL_NAME } from "@/constants";
+import { PEAKURL_SITE_NAME } from "@/constants";
 import { cn } from "@/shared/formatting";
 import type { LogoProps } from "../types";
 import { LogoIcon } from "./LogoIcon";
-import { Wordmark } from "./Wordmark";
 
-/** Shared Compression mark and vector Plus Jakarta Sans Bold (700) wordmark. */
+/** Shared Compression mark followed by the site name as a text wordmark. */
 export function Logo({
 	size = "md",
 	tone = "light",
@@ -16,14 +15,15 @@ export function Logo({
 	href,
 }: LogoProps) {
 	const classes = cn("logo", `logo-${size}`, `logo-${tone}`, className);
-	const label = showName ? undefined : PEAKURL_NAME;
+	const label = showName ? undefined : PEAKURL_SITE_NAME;
 	const artwork = (
 		<>
 			<LogoIcon size={72} className="logo-mark" loop={loop} />
 			{showName && (
 				<span className="logo-name">
-					<Wordmark />
-					<span className="sr-only">{PEAKURL_NAME}</span>
+					<span className="logo-wordmark-text">
+						{PEAKURL_SITE_NAME}
+					</span>
 				</span>
 			)}
 		</>

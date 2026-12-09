@@ -43,7 +43,7 @@ class Manager {
 	public static function get_form_defaults( string $site_url ): array {
 		return array(
 			'site_url'       => untrailingslashit( $site_url ),
-			'site_language'  => Constants::DEFAULT_LOCALE,
+			'site_language'  => Constants::SITE_DEFAULT_LOCALE,
 			'site_timezone'  => '',
 			'workspace_name' => '',
 			'owner_username' => '',
@@ -141,7 +141,7 @@ class Manager {
 		);
 
 		if ( '' === $site_language || ! $i18n_service->is_locale_available( $site_language ) ) {
-			$site_language = $i18n_service->get_default_locale();
+			$site_language = $i18n_service->get_site_default_locale();
 		}
 
 		$site_timezone    = isset( $input['site_timezone'] )

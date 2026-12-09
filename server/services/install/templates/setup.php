@@ -46,7 +46,7 @@ $database_step_url = htmlspecialchars(
 
 	<header class="installer-form-heading">
 		<?php /* translators: %s: Application name. */ ?>
-		<h1 id="page-heading"><?php echo sprintf( esc_html__( 'Welcome to %s', 'peakurl' ), 'PeakURL' ); ?></h1>
+		<h1 id="page-heading"><?php echo sprintf( esc_html__( 'Welcome to %s', 'peakurl' ), \PeakURL\Core\Config\Constants::DEFAULT_SITE_NAME ); ?></h1>
 		<p class="desc">
 			<?php echo esc_html__( 'Have the following database details ready. PeakURL will check the connection before saving your configuration.', 'peakurl' ); ?>
 		</p>

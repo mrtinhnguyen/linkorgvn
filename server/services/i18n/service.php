@@ -161,6 +161,25 @@ class I18n {
 	}
 
 	/**
+	 * Get the locale a site uses when no language is configured.
+	 *
+	 * Returns Constants::SITE_DEFAULT_LOCALE when its language pack is
+	 * installed, otherwise the built-in source locale.
+	 *
+	 * @return string
+	 * @since 1.9.3
+	 */
+	public function get_site_default_locale(): string {
+		$locale = $this->locale_helper->canonicalize_locale( Constants::SITE_DEFAULT_LOCALE );
+
+		if ( '' !== $locale && $this->is_locale_available( $locale ) ) {
+			return $locale;
+		}
+
+		return $this->get_default_locale();
+	}
+
+	/**
 	 * Get the absolute persistent content directory path.
 	 *
 	 * @return string
@@ -196,7 +215,7 @@ class I18n {
 				return $locale;
 			}
 
-			return $this->get_default_locale();
+			return $this->get_site_default_locale();
 		}
 
 		$configured_locale = trim(
@@ -204,13 +223,13 @@ class I18n {
 		);
 
 		if ( '' === $configured_locale ) {
-			return $this->get_default_locale();
+			return $this->get_site_default_locale();
 		}
 
 		$configured_locale = $this->locale_helper->canonicalize_locale( $configured_locale );
 
 		if ( '' === $configured_locale || ! $this->is_locale_available( $configured_locale ) ) {
-			return $this->get_default_locale();
+			return $this->get_site_default_locale();
 		}
 
 		return $configured_locale;

@@ -150,7 +150,7 @@ class Locale {
 			return $browser_locale;
 		}
 
-		return $this->i18n_service->get_default_locale();
+		return $this->i18n_service->get_site_default_locale();
 	}
 
 	/**

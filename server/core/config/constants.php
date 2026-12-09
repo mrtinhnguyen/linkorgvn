@@ -194,12 +194,16 @@ class Constants {
 	public const int DB_SCHEMA_VERSION = 11;
 	/** Default content directory. */
 	public const string DEFAULT_CONTENT_DIR = 'content';
-	/** Default site locale. */
+	/** Source locale of every translatable string (built in, no catalog). */
 	public const string DEFAULT_LOCALE = 'en_US';
+	/** Locale a new site uses when none is configured (falls back to DEFAULT_LOCALE when its pack is missing). */
+	public const string SITE_DEFAULT_LOCALE = 'vi_VN';
+	/** Site name shown when none is configured. */
+	public const string DEFAULT_SITE_NAME = 'Link.org.vn';
 	/** Default site timezone. */
 	public const string DEFAULT_TIMEZONE = 'UTC';
 	/** Default dashboard time format. */
-	public const string DEFAULT_TIME_FORMAT = '12';
+	public const string DEFAULT_TIME_FORMAT = '24';
 	/** Default GeoIP database path. */
 	public const string DEFAULT_GEOIP_DB_PATH = 'content/uploads/geoip/GeoLite2-City.mmdb';
 	/** Default managed GeoIP manifest URL. */

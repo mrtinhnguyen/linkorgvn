@@ -80,11 +80,11 @@ test.describe("Stage 3.2 Brand Assets, LogoIcon & Vector Wordmark", () => {
 		expect(reactWordmarkHtml).toContain('aria-hidden="true"');
 	});
 
-	test("Logo and PoweredBy render theme-aware LogoIcon and vector wordmark", () => {
+	test("Logo renders the site-name wordmark and PoweredBy keeps the vector wordmark", () => {
 		const iconOnlyLogoHtml = renderToStaticMarkup(
 			React.createElement(Logo, { showName: false, size: "sm" })
 		);
-		expect(iconOnlyLogoHtml).toContain('aria-label="PeakURL"');
+		expect(iconOnlyLogoHtml).toContain('aria-label="Link.org.vn"');
 		expect(iconOnlyLogoHtml).toContain('role="img"');
 		expect(iconOnlyLogoHtml).not.toContain("<img");
 
@@ -97,8 +97,8 @@ test.describe("Stage 3.2 Brand Assets, LogoIcon & Vector Wordmark", () => {
 		);
 		expect(namedLogoHtml).toContain("logo-dark");
 		expect(namedLogoHtml).toContain('class="logo-name"');
-		expect(namedLogoHtml).toContain("logo-wordmark-svg");
-		expect(namedLogoHtml).toContain("PeakURL");
+		expect(namedLogoHtml).toContain("logo-wordmark-text");
+		expect(namedLogoHtml).toContain("Link.org.vn");
 		expect(namedLogoHtml).not.toContain("<img");
 
 		const poweredByHtml = renderToStaticMarkup(

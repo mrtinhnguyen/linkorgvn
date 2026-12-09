@@ -1,7 +1,7 @@
 import { matchPath } from "react-router";
 
 import type { PluginPageDescriptor } from "@/api/types/plugins";
-import { PEAKURL_NAME } from "@/constants";
+import { PEAKURL_SITE_NAME } from "@/constants";
 import { __ } from "@/i18n";
 import {
 	dashboardRoutes,
@@ -39,7 +39,7 @@ export function getBreadcrumbs({
 	const { overview, links, users, plugins, pluginAdd, tools, settings } =
 		dashboardRoutes;
 	const settingsHome = `${dashboardRoot}${settings.path}/general`;
-	const root: BreadcrumbItem = { label: PEAKURL_NAME, to: dashboardRoot };
+	const root: BreadcrumbItem = { label: PEAKURL_SITE_NAME, to: dashboardRoot };
 
 	for (const route of [overview, links, users, plugins]) {
 		if (

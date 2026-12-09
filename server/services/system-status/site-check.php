@@ -62,7 +62,7 @@ class Site {
 		);
 
 		if ( '' === $site_name ) {
-			$site_name = 'PeakURL';
+			$site_name = \PeakURL\Core\Config\Constants::DEFAULT_SITE_NAME;
 		}
 
 		if ( '' === $site_url ) {

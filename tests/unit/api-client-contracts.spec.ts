@@ -637,7 +637,7 @@ test.describe("Frontend API Client Contracts", () => {
 			const invalidTitle = getPageTitle(
 				"/dashboard/settings/invalid-tab"
 			);
-			expect(invalidTitle).toBe("Page Not Found • PeakURL");
+			expect(invalidTitle).toBe("Page Not Found • Link.org.vn");
 
 			const validImportClasses = getBodyClassNames(
 				"/dashboard/tools/import/file"

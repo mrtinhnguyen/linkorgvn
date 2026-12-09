@@ -1,6 +1,6 @@
 import { matchPath } from "react-router";
 
-import { PEAKURL_SITE_NAME } from "@/constants";
+import { BRAND_NAME, PEAKURL_SITE_NAME } from "@/constants";
 import { __ } from "@/i18n";
 
 import {
@@ -9,7 +9,7 @@ import {
 	isValidSettingsTab,
 } from "./tabs";
 
-const DEFAULT_SITE_TITLE = "PeakURL";
+const DEFAULT_SITE_TITLE = BRAND_NAME;
 
 function getSiteTitle(): string {
 	const siteTitle = PEAKURL_SITE_NAME.trim();

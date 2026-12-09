@@ -337,7 +337,7 @@ $prepare_html = static function (
 ) use ( $favicon_markup ): string {
 	$base_path      = trim( (string) ( $peakurl_data['basePath'] ?? '' ) );
 	$base_href      = '' === $base_path ? '/' : $base_path . '/';
-	$site_name      = trim( (string) ( $peakurl_data['siteName'] ?? 'PeakURL' ) );
+	$site_name      = trim( (string) ( $peakurl_data['siteName'] ?? \PeakURL\Core\Config\Constants::DEFAULT_SITE_NAME ) );
 	$html_lang      = htmlspecialchars(
 		(string) ( $peakurl_data['htmlLang'] ?? 'en-US' ),
 		ENT_QUOTES,
@@ -574,11 +574,11 @@ if ( $is_favicon( $relative_path ) ) {
 	$connection      = new Connection( $app_config );
 	$settings_api    = new SettingsApi( new PeakURL_DB( $connection ) );
 	$site_name       = trim(
-		(string) ( $settings_api->get_option( 'site_name' ) ?? 'PeakURL' ),
+		(string) ( $settings_api->get_option( 'site_name' ) ?? \PeakURL\Core\Config\Constants::DEFAULT_SITE_NAME ),
 	);
 	$favicon_service = new Favicon( $app_config, $settings_api );
 	$favicon_assets  = $favicon_service->get_assets(
-		'' !== $site_name ? $site_name : 'PeakURL'
+		'' !== $site_name ? $site_name : \PeakURL\Core\Config\Constants::DEFAULT_SITE_NAME
 	);
 
 	if ( empty( $favicon_assets['configured'] ) ) {

@@ -894,7 +894,7 @@ class Service {
 		$site_tagline = '' !== $tagline ? $tagline : __( 'Shorten, track, and own every link - PeakURL', 'peakurl' );
 
 		if ( '' === $site_name ) {
-			$site_name = 'PeakURL';
+			$site_name = \PeakURL\Core\Config\Constants::DEFAULT_SITE_NAME;
 		}
 
 		return array(

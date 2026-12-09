@@ -1225,7 +1225,7 @@ class Service {
 
 		$label       = ! empty( $user['email'] ) ? $user['email'] : $user['username'];
 		$otpauth_url = $this->totp->get_otpauth_url(
-			'PeakURL',
+			\PeakURL\Core\Config\Constants::DEFAULT_SITE_NAME,
 			(string) $label,
 			$secret,
 		);

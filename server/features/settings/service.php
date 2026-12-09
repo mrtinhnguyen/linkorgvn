@@ -471,12 +471,12 @@ class Service {
 		$site_language = trim( (string) ( $this->config[ Constants::SITE_LANGUAGE ] ?? '' ) );
 
 		if ( '' === $site_language ) {
-			$site_language = Constants::DEFAULT_LOCALE;
+			$site_language = $this->i18n_service->get_site_default_locale();
 		} else {
 			$site_language = $this->i18n_service->canonicalize_locale( $site_language );
 
 			if ( '' === $site_language || ! $this->i18n_service->is_locale_available( $site_language ) ) {
-				$site_language = Constants::DEFAULT_LOCALE;
+				$site_language = $this->i18n_service->get_site_default_locale();
 			}
 		}
 
@@ -515,7 +515,7 @@ class Service {
 		$site_url     = \get_site_url();
 
 		if ( '' === $site_name ) {
-			$site_name = 'PeakURL';
+			$site_name = \PeakURL\Core\Config\Constants::DEFAULT_SITE_NAME;
 		}
 
 		return array(
@@ -600,7 +600,7 @@ class Service {
 		$site_name         = $validated['siteName'];
 
 		if ( '' === $site_name ) {
-			$site_name = '' !== $current_site_name ? $current_site_name : 'PeakURL';
+			$site_name = '' !== $current_site_name ? $current_site_name : \PeakURL\Core\Config\Constants::DEFAULT_SITE_NAME;
 		}
 
 		if ( $site_name !== $current_site_name ) {

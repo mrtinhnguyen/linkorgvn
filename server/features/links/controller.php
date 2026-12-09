@@ -936,13 +936,13 @@ class Controller extends BaseController {
 	 */
 	private function format_social_preview_page( array $preview ): string {
 		$title          = $this->escape_meta_text(
-			(string) ( $preview['title'] ?? 'PeakURL' ),
+			(string) ( $preview['title'] ?? \PeakURL\Core\Config\Constants::DEFAULT_SITE_NAME ),
 		);
 		$description    = $this->escape_meta_text(
 			(string) ( $preview['description'] ?? '' ),
 		);
 		$site_name      = $this->escape_meta_text(
-			(string) ( $preview['siteName'] ?? 'PeakURL' ),
+			(string) ( $preview['siteName'] ?? \PeakURL\Core\Config\Constants::DEFAULT_SITE_NAME ),
 		);
 		$url            = esc_url( (string) ( $preview['url'] ?? '' ) );
 		$image_url      = esc_url( (string) ( $preview['imageUrl'] ?? '' ) );
@@ -1029,11 +1029,11 @@ HTML;
 		$image_url = trim( $image_url );
 
 		if ( '' === $title ) {
-			$title = (string) ( $fallback['title'] ?? 'PeakURL' );
+			$title = (string) ( $fallback['title'] ?? \PeakURL\Core\Config\Constants::DEFAULT_SITE_NAME );
 		}
 
 		if ( '' === $site_name ) {
-			$site_name = (string) ( $fallback['siteName'] ?? 'PeakURL' );
+			$site_name = (string) ( $fallback['siteName'] ?? \PeakURL\Core\Config\Constants::DEFAULT_SITE_NAME );
 		}
 
 		if ( '' !== $image_url ) {

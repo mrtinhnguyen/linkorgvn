@@ -5,16 +5,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: vi_VN\n"
-"Language-Team: PeakURL Localization Team <translate@peakurl.org>\n"
-"Last-Translator: PeakURL Team <translate@peakurl.org>\n"
+"Language-Team: Link.org.vn Localization Team <translate@peakurl.org>\n"
+"Last-Translator: Link.org.vn Team <translate@peakurl.org>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: 2026-12-02 23:26+0000\n"
 "POT-Creation-Date: 2026-12-02 23:21+0000\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"Project-Id-Version: PeakURL 1.9.2\n"
+"Project-Id-Version: Link.org.vn 1.9.2\n"
 "Report-Msgid-Bugs-To: https://peakurl.org/contact\n"
 "X-Domain: peakurl\n"
-"X-Generator: PeakURL i18n Tools\n"
+"X-Generator: Link.org.vn i18n Tools\n"
 
 #: install.php:81
 msgid "Administrator Setup - %s"
@@ -34,7 +34,7 @@ msgstr "Không thể kết nối đến cơ sở dữ liệu"
 
 #: database-error.php:60
 msgid "PeakURL couldn’t establish a connection to its database. Please try again. If the problem persists, contact your site administrator."
-msgstr "PeakURL không thể thiết lập kết nối với cơ sở dữ liệu. Vui lòng thử lại. Nếu sự cố vẫn tiếp diễn, hãy liên hệ với quản trị viên trang web của bạn."
+msgstr "Link.org.vn không thể thiết lập kết nối với cơ sở dữ liệu. Vui lòng thử lại. Nếu sự cố vẫn tiếp diễn, hãy liên hệ với quản trị viên trang web của bạn."
 
 #: database-error.php:61
 msgid "503 · Database connection error"
@@ -439,15 +439,15 @@ msgstr "Thời gian tồn tại của bộ nhớ đệm phải là số giây ng
 #: server/features/links/service.php:894
 #: client/pages/dashboard/settings/components/tabs/pages/general/GeneralTab.tsx:55
 msgid "Shorten, track, and own every link - PeakURL"
-msgstr "Rút gọn, theo dõi và làm chủ mọi liên kết - PeakURL"
+msgstr "Rút gọn, theo dõi và làm chủ mọi liên kết - Link.org.vn"
 
 #: server/features/settings/validator.php:143
 msgid "PeakURL could not find that timezone."
-msgstr "PeakURL không thể tìm thấy múi giờ đó."
+msgstr "Link.org.vn không thể tìm thấy múi giờ đó."
 
 #: server/features/settings/validator.php:206
 msgid "PeakURL could not find that language pack."
-msgstr "PeakURL không thể tìm thấy gói ngôn ngữ đó."
+msgstr "Link.org.vn không thể tìm thấy gói ngôn ngữ đó."
 
 #: server/features/settings/controller.php:59
 msgid "Dashboard app data loaded."
@@ -637,7 +637,7 @@ msgstr "Đã tạo lại mã dự phòng."
 #: server/features/auth/controller.php:400
 #: client/pages/dashboard/settings/components/tabs/pages/security/helpers.ts:17
 msgid "PeakURL Backup Codes"
-msgstr "Mã dự phòng PeakURL"
+msgstr "Mã dự phòng Link.org.vn"
 
 #: server/features/auth/controller.php:401
 #: client/pages/dashboard/settings/components/tabs/pages/security/helpers.ts:19
@@ -757,7 +757,7 @@ msgstr "Cần có mật khẩu hiện tại để tải xuống mã dự phòng.
 
 #: server/features/auth/service.php:1468
 msgid "PeakURL could not identify the current session."
-msgstr "PeakURL không thể xác định phiên hiện tại."
+msgstr "Link.org.vn không thể xác định phiên hiện tại."
 
 #: server/features/auth/service.php:1541
 msgid "Authentication required."
@@ -793,12 +793,12 @@ msgstr "Mã vai trò phải là một chuỗi."
 
 #: server/features/mcp/controller.php:124
 msgid "PeakURL MCP Server is disabled on this instance."
-msgstr "Máy chủ MCP PeakURL đã bị tắt trên phiên bản này."
+msgstr "Máy chủ MCP Link.org.vn đã bị tắt trên phiên bản này."
 
 #: server/features/mcp/controller.php:202
 #: server/features/mcp/controller.php:285
 msgid "PeakURL MCP Server is currently disabled."
-msgstr "Máy chủ MCP PeakURL hiện đang bị tắt."
+msgstr "Máy chủ MCP Link.org.vn hiện đang bị tắt."
 
 #: server/features/mcp/controller.php:214
 msgid "Unsupported response_type. Expected \"code\"."
@@ -1367,7 +1367,7 @@ msgstr "Không thể đọc tệp tài nguyên."
 
 #: server/features/system/service.php:2366
 msgid "PeakURL is already up to date."
-msgstr "PeakURL đã ở phiên bản mới nhất."
+msgstr "Link.org.vn đã ở phiên bản mới nhất."
 
 #: server/features/system/service.php:2388
 msgid "A newer PeakURL release is available. Install the update instead."
@@ -1495,7 +1495,7 @@ msgstr "Mã rút gọn đó đã được sử dụng."
 
 #: server/features/links/validator.php:196
 msgid "PeakURL could not hash the protected-link password."
-msgstr "PeakURL không thể băm mật khẩu của liên kết được bảo vệ."
+msgstr "Link.org.vn không thể băm mật khẩu của liên kết được bảo vệ."
 
 #: server/features/links/validator.php:265
 #: server/features/links/validator.php:269
@@ -2590,7 +2590,7 @@ msgstr "Yêu cầu tiện ích mở rộng OpenSSL để mã hóa thông tin xá
 
 #: server/services/crypto.php:109
 msgid "PeakURL could not encrypt the stored credential."
-msgstr "PeakURL không thể mã hóa thông tin xác thực đã lưu."
+msgstr "Link.org.vn không thể mã hóa thông tin xác thực đã lưu."
 
 #: server/services/crypto.php:134
 msgid "The OpenSSL extension is required to decrypt stored credentials."
@@ -2598,15 +2598,15 @@ msgstr "Yêu cầu tiện ích mở rộng OpenSSL để giải mã thông tin x
 
 #: server/services/crypto.php:140
 msgid "PeakURL could not decode the stored credential payload."
-msgstr "PeakURL không thể giải mã payload thông tin xác thực đã lưu."
+msgstr "Link.org.vn không thể giải mã payload thông tin xác thực đã lưu."
 
 #: server/services/crypto.php:156
 msgid "PeakURL could not decrypt the stored credential."
-msgstr "PeakURL không thể giải mã thông tin xác thực đã lưu."
+msgstr "Link.org.vn không thể giải mã thông tin xác thực đã lưu."
 
 #: server/services/crypto.php:237
 msgid "PeakURL is missing PEAKURL_AUTH_KEY or PEAKURL_AUTH_SALT."
-msgstr "PeakURL thiếu PEAKURL_AUTH_KEY hoặc PEAKURL_AUTH_SALT."
+msgstr "Link.org.vn thiếu PEAKURL_AUTH_KEY hoặc PEAKURL_AUTH_SALT."
 
 #: server/services/install/validator.php:38
 msgid "Site URL is required."
@@ -2654,7 +2654,7 @@ msgstr "Thư mục app không có quyền ghi."
 
 #: server/services/install/manager.php:74
 msgid "PeakURL is already installed."
-msgstr "PeakURL đã được cài đặt."
+msgstr "Link.org.vn đã được cài đặt."
 
 #: server/services/install/manager.php:79
 msgid "PeakURL still needs database configuration. Run setup-config.php first."
@@ -2666,7 +2666,7 @@ msgstr "Tiêu đề trang web là bắt buộc."
 
 #: server/services/install/manager.php:161
 msgid "PeakURL could not generate a workspace slug from the site title."
-msgstr "PeakURL không thể tạo slug không gian làm việc từ tiêu đề trang web."
+msgstr "Link.org.vn không thể tạo slug không gian làm việc từ tiêu đề trang web."
 
 #: server/services/install/manager.php:169
 msgid "Admin username must be 3-120 characters using lowercase letters, numbers, hyphens, and underscores."
@@ -2700,7 +2700,7 @@ msgstr "Chào mừng bạn đến với %s"
 
 #: server/services/install/templates/setup.php:51
 msgid "Have the following database details ready. PeakURL will check the connection before saving your configuration."
-msgstr "Chuẩn bị sẵn các chi tiết cơ sở dữ liệu sau. PeakURL sẽ kiểm tra kết nối trước khi lưu cấu hình."
+msgstr "Chuẩn bị sẵn các chi tiết cơ sở dữ liệu sau. Link.org.vn sẽ kiểm tra kết nối trước khi lưu cấu hình."
 
 #: server/services/install/templates/setup.php:62
 #: server/services/install/templates/setup.php:124
@@ -2797,7 +2797,7 @@ msgstr "Tạo tài khoản của bạn"
 
 #: server/services/install/templates/administrator.php:16
 msgid "Enter a site title and administrator credentials. PeakURL will sign you in when installation is complete."
-msgstr "Nhập tiêu đề trang web và thông tin đăng nhập quản trị viên. PeakURL sẽ tự động đăng nhập khi cài đặt hoàn tất."
+msgstr "Nhập tiêu đề trang web và thông tin đăng nhập quản trị viên. Link.org.vn sẽ tự động đăng nhập khi cài đặt hoàn tất."
 
 #: server/services/install/templates/administrator.php:35
 msgid "Site details"
@@ -2863,7 +2863,7 @@ msgstr "Tài khoản quản trị viên"
 
 #: server/services/install/page.php:34
 msgid "Install PeakURL"
-msgstr "Cài đặt PeakURL"
+msgstr "Cài đặt Link.org.vn"
 
 #: server/services/install/page.php:35
 msgid "Connect your database"
@@ -2879,15 +2879,15 @@ msgstr "Kết nối cơ sở dữ liệu của bạn, sau đó tạo tài khoả
 
 #: server/services/install/page.php:40
 msgid "PeakURL uses this database to store your links, accounts, and analytics."
-msgstr "PeakURL sử dụng cơ sở dữ liệu này để lưu trữ liên kết, tài khoản và số liệu phân tích của bạn."
+msgstr "Link.org.vn sử dụng cơ sở dữ liệu này để lưu trữ liên kết, tài khoản và số liệu phân tích của bạn."
 
 #: server/services/install/page.php:41
 msgid "Choose a site title and create the account you’ll use to manage PeakURL."
-msgstr "Chọn tiêu đề trang web và tạo tài khoản bạn sẽ sử dụng để quản lý PeakURL."
+msgstr "Chọn tiêu đề trang web và tạo tài khoản bạn sẽ sử dụng để quản lý Link.org.vn."
 
 #: server/services/install/initializer.php:66
 msgid "Unable to connect to the database or create the PeakURL tables. "
-msgstr "Không thể kết nối với cơ sở dữ liệu hoặc tạo các bảng PeakURL. "
+msgstr "Không thể kết nối với cơ sở dữ liệu hoặc tạo các bảng Link.org.vn. "
 
 #: server/services/install/initializer.php:106
 msgid "PeakURL could not finish the database upgrade. Verify the database user can alter tables, then retry."
@@ -2915,7 +2915,7 @@ msgstr "Không thể ghi tệp config.php trong thư mục gốc bản phát hà
 
 #: server/services/mailer.php:271
 msgid "PeakURL could not send the email. "
-msgstr "PeakURL không thể gửi email. "
+msgstr "Link.org.vn không thể gửi email. "
 
 #: server/services/mailer.php:290
 msgid "From name must be 190 characters or fewer."
@@ -2969,7 +2969,7 @@ msgstr "PeakURL không thể đọc nội dung gói phát hành."
 
 #: server/services/update/release-files.php:231
 msgid "PeakURL could not read the packaged content directory."
-msgstr "PeakURL không thể đọc thư mục nội dung được đóng gói."
+msgstr "Link.org.vn không thể đọc thư mục nội dung được đóng gói."
 
 #: server/services/update/filesystem.php:42
 msgid "PeakURL could not prepare the update workspace."
@@ -3093,11 +3093,11 @@ msgstr "Tệp nén bản phát hành đã tải xuống chứa liên kết tư�
 
 #: server/services/update/installer.php:409
 msgid "PeakURL could not determine the extracted package root."
-msgstr "PeakURL không thể xác định thư mục gốc của gói đã giải nén."
+msgstr "Link.org.vn không thể xác định thư mục gốc của gói đã giải nén."
 
 #: server/services/update/installer.php:420
 msgid "PeakURL could not validate the extracted package structure."
-msgstr "PeakURL không thể xác thực cấu trúc gói đã giải nén."
+msgstr "Link.org.vn không thể xác thực cấu trúc gói đã giải nén."
 
 #: server/services/update/client.php:85
 msgid "remote update URL"
@@ -3136,7 +3136,7 @@ msgstr "PeakURL không thể đọc phản hồi của dịch vụ cập nhật.
 
 #: server/services/admin-notices/service.php:98
 msgid "PeakURL %s is available."
-msgstr "PeakURL %s hiện đã có sẵn."
+msgstr "Link.org.vn %s hiện đã có sẵn."
 
 #: server/services/admin-notices/service.php:101
 msgid "A new PeakURL update is available."
@@ -3186,23 +3186,23 @@ msgstr "Tải lên hình ảnh xem trước mạng xã hội định dạng PNG,
 
 #: server/services/social-preview.php:427
 msgid "PeakURL could not read the social preview image dimensions."
-msgstr "PeakURL không thể đọc kích thước hình ảnh xem trước mạng xã hội."
+msgstr "Link.org.vn không thể đọc kích thước hình ảnh xem trước mạng xã hội."
 
 #: server/services/social-preview.php:439
 msgid "PeakURL could not create the social preview uploads directory."
-msgstr "PeakURL không thể tạo thư mục tải lên xem trước mạng xã hội."
+msgstr "Link.org.vn không thể tạo thư mục tải lên xem trước mạng xã hội."
 
 #: server/services/social-preview.php:445
 msgid "PeakURL could not store the uploaded social preview image."
-msgstr "PeakURL không thể lưu hình ảnh xem trước mạng xã hội đã tải lên."
+msgstr "Link.org.vn không thể lưu hình ảnh xem trước mạng xã hội đã tải lên."
 
 #: server/services/social-preview.php:452
 msgid "PeakURL could not activate the uploaded social preview image."
-msgstr "PeakURL không thể kích hoạt hình ảnh xem trước mạng xã hội đã tải lên."
+msgstr "Link.org.vn không thể kích hoạt hình ảnh xem trước mạng xã hội đã tải lên."
 
 #: server/services/social-preview.php:488
 msgid "PeakURL could not verify the uploaded social preview image."
-msgstr "PeakURL không thể xác minh hình ảnh xem trước mạng xã hội đã tải lên."
+msgstr "Link.org.vn không thể xác minh hình ảnh xem trước mạng xã hội đã tải lên."
 
 #: server/services/social-preview.php:549
 msgid "The uploaded social preview image exceeds the server maximum file size limit."
@@ -3227,19 +3227,19 @@ msgstr "Một tiện ích mở rộng PHP đã dừng việc tải lên hình �
 
 #: server/services/social-preview.php:568
 msgid "PeakURL could not upload the social preview image."
-msgstr "PeakURL không thể tải lên hình ảnh xem trước mạng xã hội."
+msgstr "Link.org.vn không thể tải lên hình ảnh xem trước mạng xã hội."
 
 #: server/services/geoip/filesystem.php:52
 msgid "PeakURL could not create the required directory: "
-msgstr "PeakURL không thể tạo thư mục cần thiết: "
+msgstr "Link.org.vn không thể tạo thư mục cần thiết: "
 
 #: server/services/geoip/filesystem.php:82
 msgid "PeakURL could not prepare the GeoLite2 archive for extraction."
-msgstr "PeakURL không thể chuẩn bị tệp lưu trữ GeoLite2 để giải nén."
+msgstr "Link.org.vn không thể chuẩn bị tệp lưu trữ GeoLite2 để giải nén."
 
 #: server/services/geoip/filesystem.php:96
 msgid "PeakURL could not unpack the GeoLite2 archive. "
-msgstr "PeakURL không thể giải nén tệp lưu trữ GeoLite2. "
+msgstr "Link.org.vn không thể giải nén tệp lưu trữ GeoLite2. "
 
 #: server/services/geoip/filesystem.php:129
 msgid "The GeoLite2 archive contains an unsafe file path."
@@ -3255,7 +3255,7 @@ msgstr "Đường dẫn cơ sở dữ liệu đích không được là liên k�
 
 #: server/services/geoip/filesystem.php:326
 msgid "PeakURL could not stage the downloaded GeoLite2 database into place."
-msgstr "PeakURL không thể chuyển cơ sở dữ liệu GeoLite2 đã tải xuống vào vị trí đích."
+msgstr "Link.org.vn không thể chuyển cơ sở dữ liệu GeoLite2 đã tải xuống vào vị trí đích."
 
 #: server/services/geoip/filesystem.php:335
 msgid "The downloaded GeoLite2 database file failed integrity verification."
@@ -3263,7 +3263,7 @@ msgstr "Tệp cơ sở dữ liệu GeoLite2 đã tải về không vượt qua b
 
 #: server/services/geoip/filesystem.php:343
 msgid "PeakURL could not activate the downloaded GeoLite2 database file."
-msgstr "PeakURL không thể kích hoạt tệp cơ sở dữ liệu GeoLite2 đã tải xuống."
+msgstr "Link.org.vn không thể kích hoạt tệp cơ sở dữ liệu GeoLite2 đã tải xuống."
 
 #: server/services/geoip/credentials.php:137
 msgid "MaxMind account ID must contain digits only."
@@ -3283,11 +3283,11 @@ msgstr "Tiện ích mở rộng Phar là bắt buộc để giải nén tệp l�
 
 #: server/services/geoip/downloader.php:152
 msgid "PeakURL downloaded the GeoLite2 archive, but it did not contain GeoLite2-City.mmdb."
-msgstr "PeakURL đã tải xuống tệp lưu trữ GeoLite2, nhưng tệp đó không chứa GeoLite2-City.mmdb."
+msgstr "Link.org.vn đã tải xuống tệp lưu trữ GeoLite2, nhưng tệp đó không chứa GeoLite2-City.mmdb."
 
 #: server/services/geoip/transport.php:259
 msgid "PeakURL could not initialize cURL for the GeoIP download."
-msgstr "PeakURL không thể khởi tạo cURL để tải xuống GeoIP."
+msgstr "Link.org.vn không thể khởi tạo cURL để tải xuống GeoIP."
 
 #: server/services/geoip/transport.php:359
 #: server/services/geoip/transport.php:550
@@ -3314,7 +3314,7 @@ msgstr "Tải GeoLite2 chưa hoàn tất: kết nối đã bị đóng sớm (%s
 
 #: server/services/geoip/transport.php:401
 msgid "PeakURL could not download the GeoLite2 City database from MaxMind. cURL error (%1$d): %2$s"
-msgstr "PeakURL không thể tải cơ sở dữ liệu GeoLite2 City từ MaxMind. Lỗi cURL (%1$d): %2$s"
+msgstr "Link.org.vn không thể tải cơ sở dữ liệu GeoLite2 City từ MaxMind. Lỗi cURL (%1$d): %2$s"
 
 #: server/services/geoip/transport.php:416
 #: server/services/geoip/transport.php:569
@@ -3334,7 +3334,7 @@ msgstr "Tải GeoLite2 chưa hoàn tất: đã nhận %1$d byte trên %2$d byte 
 #: server/services/geoip/transport.php:441
 #: server/services/geoip/transport.php:675
 msgid "PeakURL downloaded the GeoLite2 archive, but could not store it locally."
-msgstr "PeakURL đã tải xuống tệp lưu trữ GeoLite2 nhưng không thể lưu cục bộ."
+msgstr "Link.org.vn đã tải xuống tệp lưu trữ GeoLite2 nhưng không thể lưu cục bộ."
 
 #: server/services/geoip/transport.php:451
 #: server/services/geoip/transport.php:685
@@ -3343,11 +3343,11 @@ msgstr "Gặp quá nhiều lần chuyển hướng khi tải xuống tệp nén 
 
 #: server/services/geoip/transport.php:535
 msgid "PeakURL could not connect to download server."
-msgstr "PeakURL không thể kết nối với máy chủ tải xuống."
+msgstr "Link.org.vn không thể kết nối với máy chủ tải xuống."
 
 #: server/services/geoip/transport.php:579
 msgid "PeakURL could not initialize local storage for download."
-msgstr "PeakURL không thể khởi tạo bộ lưu trữ cục bộ để tải xuống."
+msgstr "Link.org.vn không thể khởi tạo bộ lưu trữ cục bộ để tải xuống."
 
 #: server/services/geoip/transport.php:592
 msgid "GeoLite2 download transfer timed out."
@@ -3360,7 +3360,7 @@ msgstr "Luồng tải xuống GeoLite2 đã hết thời gian chờ."
 
 #: server/services/geoip/transport.php:640
 msgid "PeakURL could not write download chunk to disk."
-msgstr "PeakURL không thể ghi phân đoạn tải xuống vào đĩa."
+msgstr "Link.org.vn không thể ghi phân đoạn tải xuống vào đĩa."
 
 #: server/services/geoip/transport.php:652
 msgid "Stream read failure occurred during download."
@@ -3548,11 +3548,11 @@ msgstr "Dịch vụ tải xuống của MaxMind tạm thời không khả dụng
 
 #: server/services/geoip/client.php:336
 msgid "PeakURL could not download the GeoLite2 City database from MaxMind."
-msgstr "PeakURL không thể tải xuống cơ sở dữ liệu GeoLite2 City từ MaxMind."
+msgstr "Link.org.vn không thể tải xuống cơ sở dữ liệu GeoLite2 City từ MaxMind."
 
 #: server/services/geoip/client.php:341
 msgid "PeakURL could not download the GeoLite2 City database from MaxMind. HTTP %d."
-msgstr "PeakURL không thể tải xuống cơ sở dữ liệu GeoLite2 City từ MaxMind. HTTP %d."
+msgstr "Link.org.vn không thể tải xuống cơ sở dữ liệu GeoLite2 City từ MaxMind. HTTP %d."
 
 #: server/services/favicon/service.php:270
 msgid "Upload a PNG favicon image."
@@ -3568,19 +3568,19 @@ msgstr "Favicon phải có kích thước ít nhất %1$d x %2$d pixel."
 
 #: server/services/favicon/service.php:301
 msgid "PeakURL could not store the uploaded favicon."
-msgstr "PeakURL không thể lưu trữ favicon đã tải lên."
+msgstr "Link.org.vn không thể lưu trữ favicon đã tải lên."
 
 #: server/services/favicon/service.php:308
 msgid "PeakURL could not replace the current favicon."
-msgstr "PeakURL không thể thay thế favicon hiện tại."
+msgstr "Link.org.vn không thể thay thế favicon hiện tại."
 
 #: server/services/favicon/service.php:315
 msgid "PeakURL could not activate the uploaded favicon."
-msgstr "PeakURL không thể kích hoạt favicon đã tải lên."
+msgstr "Link.org.vn không thể kích hoạt favicon đã tải lên."
 
 #: server/services/favicon/service.php:348
 msgid "PeakURL could not verify the uploaded favicon."
-msgstr "PeakURL không thể xác minh favicon đã tải lên."
+msgstr "Link.org.vn không thể xác minh favicon đã tải lên."
 
 #: server/services/favicon/service.php:383
 msgid "The uploaded favicon exceeds the server maximum file size limit."
@@ -3600,16 +3600,16 @@ msgstr "Một tiện ích mở rộng PHP đã dừng quá trình tải lên fav
 
 #: server/services/favicon/service.php:402
 msgid "PeakURL could not upload the favicon."
-msgstr "PeakURL không thể tải lên favicon."
+msgstr "Link.org.vn không thể tải lên favicon."
 
 #: server/services/favicon/service.php:519
 #: server/services/favicon/manifest.php:187
 msgid "PeakURL could not create the favicon uploads directory."
-msgstr "PeakURL không thể tạo thư mục tải lên favicon."
+msgstr "Link.org.vn không thể tạo thư mục tải lên favicon."
 
 #: server/services/favicon/manifest.php:103
 msgid "PeakURL could not write the favicon web manifest."
-msgstr "PeakURL không thể ghi tệp kê khai web favicon."
+msgstr "Link.org.vn không thể ghi tệp kê khai web favicon."
 
 #: server/services/status-page.php:69
 #: client/pages/NotFoundPage.tsx:43
@@ -3642,7 +3642,7 @@ msgstr "Không thể hoàn tất yêu cầu của bạn"
 
 #: server/services/status-page.php:82
 msgid "PeakURL encountered a server error. Please try again. If the problem persists, contact the site administrator."
-msgstr "PeakURL đã gặp lỗi máy chủ. Vui lòng thử lại. Nếu sự cố vẫn tiếp diễn, hãy liên hệ với quản trị viên trang web."
+msgstr "Link.org.vn đã gặp lỗi máy chủ. Vui lòng thử lại. Nếu sự cố vẫn tiếp diễn, hãy liên hệ với quản trị viên trang web."
 
 #: server/services/status-page.php:85
 msgid "Unable to open this page"
@@ -3750,7 +3750,7 @@ msgstr "Sao chép services/default-landing-page.html vào đường dẫn bên d
 
 #: server/services/notifications.php:48
 msgid "PeakURL could not send the password reset email because the account email address is invalid."
-msgstr "PeakURL không thể gửi email đặt lại mật khẩu vì địa chỉ email của tài khoản không hợp lệ."
+msgstr "Link.org.vn không thể gửi email đặt lại mật khẩu vì địa chỉ email của tài khoản không hợp lệ."
 
 #: server/services/notifications.php:60
 msgid "Reset your %s password"
@@ -3758,7 +3758,7 @@ msgstr "Đặt lại mật khẩu %s của bạn"
 
 #: server/services/notifications.php:114
 msgid "PeakURL could not send the password changed email because the account email address is invalid."
-msgstr "PeakURL không thể gửi email thông báo thay đổi mật khẩu vì địa chỉ email của tài khoản không hợp lệ."
+msgstr "Link.org.vn không thể gửi email thông báo thay đổi mật khẩu vì địa chỉ email của tài khoản không hợp lệ."
 
 #: server/services/notifications.php:128
 msgid "Your %s password was changed"
@@ -3766,11 +3766,11 @@ msgstr "Mật khẩu %s của bạn đã được thay đổi"
 
 #: server/services/notifications.php:188
 msgid "PeakURL could not send the welcome email because the account email address is invalid."
-msgstr "PeakURL không thể gửi email chào mừng vì địa chỉ email của tài khoản không hợp lệ."
+msgstr "Link.org.vn không thể gửi email chào mừng vì địa chỉ email của tài khoản không hợp lệ."
 
 #: server/services/notifications.php:266
 msgid "PeakURL could not send the test email because your account email address is invalid."
-msgstr "PeakURL không thể gửi email thử nghiệm vì địa chỉ email tài khoản của bạn không hợp lệ."
+msgstr "Link.org.vn không thể gửi email thử nghiệm vì địa chỉ email tài khoản của bạn không hợp lệ."
 
 #: server/services/notifications.php:275
 #: client/pages/dashboard/settings/components/tabs/pages/email/EmailDeliveryTab.tsx:228
@@ -3806,11 +3806,11 @@ msgstr "Khóa bí mật CAPTCHA phải có từ 512 ký tự trở xuống."
 
 #: server/services/system-status/diagnostic-checks.php:51
 msgid "PeakURL can reach the configured MySQL or MariaDB database."
-msgstr "PeakURL có thể kết nối với cơ sở dữ liệu MySQL hoặc MariaDB đã cấu hình."
+msgstr "Link.org.vn có thể kết nối với cơ sở dữ liệu MySQL hoặc MariaDB đã cấu hình."
 
 #: server/services/system-status/diagnostic-checks.php:52
 msgid "PeakURL could not reach the configured database."
-msgstr "PeakURL không thể kết nối với cơ sở dữ liệu đã cấu hình."
+msgstr "Link.org.vn không thể kết nối với cơ sở dữ liệu đã cấu hình."
 
 #: server/services/system-status/diagnostic-checks.php:56
 msgid "Database schema"
@@ -3862,7 +3862,7 @@ msgstr "Các tệp dịch bảng điều khiển và PHP đã cài đặt có th
 
 #: server/services/system-status/diagnostic-checks.php:106
 msgid "PeakURL cannot read the content/languages directory right now."
-msgstr "PeakURL hiện không thể đọc thư mục content/languages."
+msgstr "Link.org.vn hiện không thể đọc thư mục content/languages."
 
 #: server/services/system-status/diagnostic-checks.php:110
 msgid "PHP intl extension"
@@ -3874,7 +3874,7 @@ msgstr "Trình trợ giúp ngôn ngữ phía máy chủ có thể sử dụng si
 
 #: server/services/system-status/diagnostic-checks.php:116
 msgid "PeakURL can still run without intl, but server-side locale helpers use fallbacks."
-msgstr "PeakURL vẫn có thể chạy mà không cần intl, nhưng các trình trợ giúp ngôn ngữ phía máy chủ sẽ sử dụng phương án dự phòng."
+msgstr "Link.org.vn vẫn có thể chạy mà không cần intl, nhưng các trình trợ giúp ngôn ngữ phía máy chủ sẽ sử dụng phương án dự phòng."
 
 #: server/services/system-status/diagnostic-checks.php:120
 msgid "PHP ZipArchive"
@@ -3894,11 +3894,11 @@ msgstr "Phương thức gửi email"
 
 #: server/services/system-status/diagnostic-checks.php:135
 msgid "PeakURL has an active mail transport configuration."
-msgstr "PeakURL có cấu hình truyền tải thư đang hoạt động."
+msgstr "Link.org.vn có cấu hình truyền tải thư đang hoạt động."
 
 #: server/services/system-status/diagnostic-checks.php:136
 msgid "PeakURL is missing part of the active mail transport configuration."
-msgstr "PeakURL bị thiếu một phần cấu hình truyền tải thư đang hoạt động."
+msgstr "Link.org.vn bị thiếu một phần cấu hình truyền tải thư đang hoạt động."
 
 #: server/services/system-status/diagnostic-checks.php:140
 msgid "Location data"
@@ -4169,7 +4169,7 @@ msgstr "HTTP %s"
 
 #: client/components/shared/ApiErrorPage/ApiErrorPage.tsx:36
 msgid "The session check returned HTTP %s before PeakURL could confirm the current user."
-msgstr "Kiểm tra phiên đã trả về HTTP %s trước khi PeakURL có thể xác nhận người dùng hiện tại."
+msgstr "Kiểm tra phiên đã trả về HTTP %s trước khi Link.org.vn có thể xác nhận người dùng hiện tại."
 
 #: client/components/shared/ApiErrorPage/ApiErrorPage.tsx:47
 msgid "The browser did not receive a usable response from the backend. The PHP service may be stopped, unreachable, or blocked before it can answer."
@@ -4193,7 +4193,7 @@ msgstr "Tuyến đường API"
 
 #: client/components/shared/ApiErrorPage/ApiErrorPage.tsx:72
 msgid "Make sure requests to %s route to the PeakURL backend."
-msgstr "Đảm bảo các yêu cầu đến %s được định tuyến đến máy chủ PeakURL."
+msgstr "Đảm bảo các yêu cầu đến %s được định tuyến đến máy chủ Link.org.vn."
 
 #: client/components/shared/ApiErrorPage/ApiErrorPage.tsx:83
 msgid "Unable to connect to the backend"
@@ -4201,7 +4201,7 @@ msgstr "Không thể kết nối với phía máy chủ"
 
 #: client/components/shared/ApiErrorPage/ApiErrorPage.tsx:84
 msgid "PeakURL couldn’t complete the connection to your server. Please try again."
-msgstr "PeakURL không thể hoàn tất kết nối tới máy chủ của bạn. Vui lòng thử lại."
+msgstr "Link.org.vn không thể hoàn tất kết nối tới máy chủ của bạn. Vui lòng thử lại."
 
 #: client/components/shared/ApiErrorPage/ApiErrorPage.tsx:110
 msgid "Backend connection error"
@@ -4233,7 +4233,7 @@ msgstr "Yêu cầu email hoặc tên người dùng."
 
 #: client/pages/auth/forgot-password/ForgotPasswordPage.tsx:72
 msgid "PeakURL could not process the password reset request."
-msgstr "PeakURL không thể xử lý yêu cầu đặt lại mật khẩu."
+msgstr "Link.org.vn không thể xử lý yêu cầu đặt lại mật khẩu."
 
 #: client/pages/auth/forgot-password/ForgotPasswordPage.tsx:82
 msgid "Account Recovery"
@@ -4262,7 +4262,7 @@ msgstr "Quên mật khẩu?"
 
 #: client/pages/auth/forgot-password/ForgotPasswordPage.tsx:93
 msgid "Enter your account email or username and PeakURL will send a secure password reset link."
-msgstr "Nhập email hoặc tên người dùng tài khoản của bạn và PeakURL sẽ gửi liên kết đặt lại mật khẩu an toàn."
+msgstr "Nhập email hoặc tên người dùng tài khoản của bạn và Link.org.vn sẽ gửi liên kết đặt lại mật khẩu an toàn."
 
 #: client/pages/auth/forgot-password/ForgotPasswordPage.tsx:107
 msgid "Check your inbox"
@@ -4270,7 +4270,7 @@ msgstr "Kiểm tra hộp thư đến của bạn"
 
 #: client/pages/auth/forgot-password/ForgotPasswordPage.tsx:111
 msgid "If an account exists for %s, PeakURL has sent a password reset link."
-msgstr "Nếu tài khoản tồn tại cho %s, PeakURL đã gửi liên kết đặt lại mật khẩu."
+msgstr "Nếu tài khoản tồn tại cho %s, Link.org.vn đã gửi liên kết đặt lại mật khẩu."
 
 #: client/pages/auth/forgot-password/ForgotPasswordPage.tsx:118
 msgid "Return to login"
@@ -4302,7 +4302,7 @@ msgstr "Mật khẩu không khớp."
 
 #: client/pages/auth/reset-password/ResetPasswordPage.tsx:111
 msgid "PeakURL could not reset the password with that link."
-msgstr "PeakURL không thể đặt lại mật khẩu bằng liên kết đó."
+msgstr "Link.org.vn không thể đặt lại mật khẩu bằng liên kết đó."
 
 #: client/pages/auth/reset-password/ResetPasswordPage.tsx:121
 msgid "Secure Reset"
@@ -4346,7 +4346,7 @@ msgstr "Đã cập nhật mật khẩu"
 
 #: client/pages/auth/reset-password/ResetPasswordPage.tsx:206
 msgid "PeakURL updated your password and revoked the older sessions. Redirecting you to the login page now."
-msgstr "PeakURL đã cập nhật mật khẩu của bạn và thu hồi các phiên cũ hơn. Đang chuyển hướng bạn đến trang đăng nhập."
+msgstr "Link.org.vn đã cập nhật mật khẩu của bạn và thu hồi các phiên cũ hơn. Đang chuyển hướng bạn đến trang đăng nhập."
 
 #: client/pages/auth/reset-password/ResetPasswordPage.tsx:227
 msgid "New password"
@@ -4539,7 +4539,7 @@ msgstr "Bảng điều khiển"
 #: client/pages/dashboard/about/Overview.tsx:38
 #: client/pages/dashboard/about/AboutTabs.tsx:22
 msgid "About PeakURL"
-msgstr "Giới thiệu PeakURL"
+msgstr "Giới thiệu Link.org.vn"
 
 #: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:468
 #: client/pages/layout/dashboard/Search/useSearchResults.ts:99
@@ -4595,11 +4595,11 @@ msgstr "Truy cập nhanh"
 
 #: client/pages/layout/dashboard/Search/useSearchResults.ts:100
 msgid "Support PeakURL"
-msgstr "Hỗ trợ PeakURL"
+msgstr "Hỗ trợ Link.org.vn"
 
 #: client/pages/layout/dashboard/Search/useSearchResults.ts:112
 msgid "Sponsor PeakURL"
-msgstr "Tài trợ cho PeakURL"
+msgstr "Tài trợ cho Link.org.vn"
 
 #: client/pages/layout/dashboard/Search/useSearchResults.ts:113
 #: client/pages/dashboard/about/Contributors.tsx:86
@@ -4634,7 +4634,7 @@ msgstr "Tìm kiếm liên kết, người dùng và trang"
 
 #: client/pages/layout/dashboard/Search/SearchDialog.tsx:108
 msgid "Search PeakURL…"
-msgstr "Tìm kiếm trên PeakURL…"
+msgstr "Tìm kiếm trên Link.org.vn…"
 
 #: client/pages/layout/dashboard/Search/SearchDialog.tsx:129
 msgid "Close search"
@@ -4651,7 +4651,7 @@ msgstr "Đang tìm kiếm…"
 
 #: client/pages/layout/dashboard/Search/SearchDialog.tsx:152
 msgid "Search across PeakURL"
-msgstr "Tìm kiếm trên toàn bộ PeakURL"
+msgstr "Tìm kiếm trên toàn bộ Link.org.vn"
 
 #: client/pages/layout/dashboard/Search/SearchDialog.tsx:153
 msgid "Jump to a page or start typing to search"
@@ -4962,15 +4962,15 @@ msgstr "Quản lý mật khẩu, xác thực hai yếu tố và các phiên đan
 
 #: client/pages/dashboard/settings/TabPage.tsx:21
 msgid "Manage API keys and find the endpoint for your PeakURL installation."
-msgstr "Quản lý khóa API và xem điểm cuối cho bản cài đặt PeakURL của bạn."
+msgstr "Quản lý khóa API và xem điểm cuối cho bản cài đặt Link.org.vn của bạn."
 
 #: client/pages/dashboard/settings/TabPage.tsx:24
 msgid "Connect PeakURL to your automations with webhooks and protect public link forms with CAPTCHA."
-msgstr "Kết nối PeakURL với quy trình tự động hóa qua webhook và bảo vệ biểu mẫu liên kết công khai bằng CAPTCHA."
+msgstr "Kết nối Link.org.vn với quy trình tự động hóa qua webhook và bảo vệ biểu mẫu liên kết công khai bằng CAPTCHA."
 
 #: client/pages/dashboard/settings/TabPage.tsx:27
 msgid "Connect AI clients directly to PeakURL using Model Context Protocol (MCP) and OAuth 2.0 PKCE."
-msgstr "Kết nối các ứng dụng AI trực tiếp với PeakURL bằng Model Context Protocol (MCP) và OAuth 2.0 PKCE."
+msgstr "Kết nối các ứng dụng AI trực tiếp với Link.org.vn bằng Model Context Protocol (MCP) và OAuth 2.0 PKCE."
 
 #: client/pages/dashboard/settings/TabPage.tsx:30
 msgid "Configure object caching backends and Time-to-Live (TTL) policies to optimize link redirection latency and throughput."
@@ -4978,7 +4978,7 @@ msgstr "Cấu hình backend bộ nhớ đệm đối tượng và chính sách T
 
 #: client/pages/dashboard/settings/TabPage.tsx:33
 msgid "PeakURL uses this mail transport for password-reset emails and other account recovery notifications."
-msgstr "PeakURL sử dụng phương thức truyền tải thư này cho các email đặt lại mật khẩu và các thông báo khôi phục tài khoản khác."
+msgstr "Link.org.vn sử dụng phương thức truyền tải thư này cho các email đặt lại mật khẩu và các thông báo khôi phục tài khoản khác."
 
 #: client/pages/dashboard/settings/TabPage.tsx:36
 msgid "Enable country and city analytics with a local MaxMind GeoLite2 City database stored in your persistent content folder."
@@ -5036,7 +5036,7 @@ msgstr "Đã cập nhật ngôn ngữ"
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:342
 msgid "PeakURL is reloading the dashboard now."
-msgstr "PeakURL đang tải lại bảng điều khiển."
+msgstr "Link.org.vn đang tải lại bảng điều khiển."
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:351
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:371
@@ -5107,7 +5107,7 @@ msgstr "Khóa đã được tạo mà không có mã token hiển thị"
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:423
 msgid "PeakURL created the API key, but the one-time token was not returned. Revoke it and create a new key."
-msgstr "PeakURL đã tạo khóa API nhưng không trả về mã token dùng một lần. Hãy thu hồi và tạo khóa mới."
+msgstr "Link.org.vn đã tạo khóa API nhưng không trả về mã token dùng một lần. Hãy thu hồi và tạo khóa mới."
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:438
 msgid "API key created"
@@ -5115,7 +5115,7 @@ msgstr "Đã tạo khóa API"
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:439
 msgid "Copy the token now. PeakURL will not show it again."
-msgstr "Hãy sao chép mã token ngay bây giờ. PeakURL sẽ không hiển thị lại mã này nữa."
+msgstr "Hãy sao chép mã token ngay bây giờ. Link.org.vn sẽ không hiển thị lại mã này nữa."
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:444
 msgid "Failed to generate API key"
@@ -5148,7 +5148,7 @@ msgstr "Sao chép thất bại"
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:479
 msgid "PeakURL could not copy that value to the clipboard."
-msgstr "PeakURL không thể sao chép giá trị đó vào khay nhớ tạm."
+msgstr "Link.org.vn không thể sao chép giá trị đó vào khay nhớ tạm."
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:498
 msgid "Update available"
@@ -5156,7 +5156,7 @@ msgstr "Có bản cập nhật mới"
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:500
 msgid "PeakURL %s is ready to install."
-msgstr "PeakURL %s đã sẵn sàng để cài đặt."
+msgstr "Link.org.vn %s đã sẵn sàng để cài đặt."
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:508
 #: client/pages/dashboard/settings/components/tabs/pages/updates/helpers.ts:209
@@ -5203,11 +5203,11 @@ msgstr "Xóa không thành công"
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:546
 msgid "PeakURL could not clear the MaxMind credentials."
-msgstr "PeakURL không thể xóa thông tin đăng nhập MaxMind."
+msgstr "Link.org.vn không thể xóa thông tin đăng nhập MaxMind."
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:547
 msgid "PeakURL could not save the MaxMind settings."
-msgstr "PeakURL không thể lưu cài đặt MaxMind."
+msgstr "Link.org.vn không thể lưu cài đặt MaxMind."
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:558
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:670
@@ -5216,7 +5216,7 @@ msgstr "Đã cập nhật cơ sở dữ liệu"
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:559
 msgid "PeakURL downloaded the latest GeoLite2 City database."
-msgstr "PeakURL đã tải xuống cơ sở dữ liệu GeoLite2 City mới nhất."
+msgstr "Link.org.vn đã tải xuống cơ sở dữ liệu GeoLite2 City mới nhất."
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:563
 msgid "Download failed"
@@ -5224,7 +5224,7 @@ msgstr "Tải xuống thất bại"
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:566
 msgid "PeakURL could not download the GeoLite2 database."
-msgstr "PeakURL không thể tải xuống cơ sở dữ liệu GeoLite2."
+msgstr "Link.org.vn không thể tải xuống cơ sở dữ liệu GeoLite2."
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:579
 msgid "Email configuration was updated successfully."
@@ -5232,7 +5232,7 @@ msgstr "Cấu hình email đã được cập nhật thành công."
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:586
 msgid "PeakURL could not save the email configuration."
-msgstr "PeakURL không thể lưu cấu hình email."
+msgstr "Link.org.vn không thể lưu cấu hình email."
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:599
 msgid "Test email sent"
@@ -5240,11 +5240,11 @@ msgstr "Đã gửi email thử nghiệm"
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:601
 msgid "PeakURL sent a test email to %s."
-msgstr "PeakURL đã gửi email thử nghiệm đến %s."
+msgstr "Link.org.vn đã gửi email thử nghiệm đến %s."
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:602
 msgid "PeakURL sent a test email to your account email."
-msgstr "PeakURL đã gửi email thử nghiệm đến email tài khoản của bạn."
+msgstr "Link.org.vn đã gửi email thử nghiệm đến email tài khoản của bạn."
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:606
 msgid "Test email failed"
@@ -5252,7 +5252,7 @@ msgstr "Gửi email thử nghiệm thất bại"
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:609
 msgid "PeakURL could not send the test email."
-msgstr "PeakURL không thể gửi email thử nghiệm."
+msgstr "Link.org.vn không thể gửi email thử nghiệm."
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:626
 msgid "Release reinstalled"
@@ -5265,12 +5265,12 @@ msgstr "Đã cài đặt bản cập nhật"
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:631
 #: client/pages/dashboard/settings/components/tabs/pages/updates/releaseProgress.ts:120
 msgid "PeakURL %s has been reinstalled."
-msgstr "PeakURL %s đã được cài đặt lại."
+msgstr "Link.org.vn %s đã được cài đặt lại."
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:632
 #: client/pages/dashboard/settings/components/tabs/pages/updates/releaseProgress.ts:121
 msgid "PeakURL %s is now installed."
-msgstr "PeakURL %s hiện đã được cài đặt."
+msgstr "Link.org.vn %s hiện đã được cài đặt."
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:636
 #: client/pages/dashboard/settings/components/tabs/pages/updates/releaseProgress.ts:125
@@ -5366,11 +5366,11 @@ msgstr "Giữ lại khóa"
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:870
 msgid "Reinstall PeakURL %s?"
-msgstr "Cài đặt lại PeakURL %s?"
+msgstr "Cài đặt lại Link.org.vn %s?"
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:871
 msgid "Install PeakURL %s?"
-msgstr "Cài đặt PeakURL %s?"
+msgstr "Cài đặt Link.org.vn %s?"
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:874
 #: client/pages/dashboard/settings/components/tabs/pages/updates/helpers.ts:111
@@ -5709,7 +5709,7 @@ msgstr "Đã tải xuống mã dự phòng"
 
 #: client/pages/dashboard/settings/components/tabs/pages/security/useTwoFactorSettings.ts:121
 msgid "PeakURL downloaded the visible backup codes for this account."
-msgstr "PeakURL đã tải xuống các mã dự phòng hiển thị cho tài khoản này."
+msgstr "Link.org.vn đã tải xuống các mã dự phòng hiển thị cho tài khoản này."
 
 #: client/pages/dashboard/settings/components/tabs/pages/security/useTwoFactorSettings.ts:159
 msgid "Scan the QR code"
@@ -5761,7 +5761,7 @@ msgstr "Lưu các mã mới trước khi rời khỏi trang này."
 
 #: client/pages/dashboard/settings/components/tabs/pages/security/useTwoFactorSettings.ts:260
 msgid "PeakURL downloaded the latest backup codes for this account."
-msgstr "PeakURL đã tải xuống các mã dự phòng mới nhất cho tài khoản này."
+msgstr "Link.org.vn đã tải xuống các mã dự phòng mới nhất cho tài khoản này."
 
 #: client/pages/dashboard/settings/components/tabs/pages/general/GeneralTab.tsx:193
 msgid "Loading languages..."
@@ -5903,7 +5903,7 @@ msgstr "Thương hiệu"
 
 #: client/pages/dashboard/settings/components/tabs/pages/general/GeneralTab.tsx:453
 msgid "Choose how PeakURL appears in browser tabs and shared links."
-msgstr "Chọn cách PeakURL hiển thị trong các tab trình duyệt và các liên kết được chia sẻ."
+msgstr "Chọn cách Link.org.vn hiển thị trong các tab trình duyệt và các liên kết được chia sẻ."
 
 #: client/pages/dashboard/settings/components/tabs/pages/general/GeneralTab.tsx:462
 msgid "Site Favicon"
@@ -6057,7 +6057,7 @@ msgstr "Khuyến nghị thông tin xác thực MaxMind"
 
 #: client/pages/dashboard/settings/components/tabs/pages/location/LocationDataTab.tsx:157
 msgid "PeakURL works out of the box using your local database. To keep location stats accurate as IP allocations shift, add your MaxMind credentials below so the weekly background job can automatically fetch updates."
-msgstr "PeakURL hoạt động ngay khi cài đặt bằng cơ sở dữ liệu cục bộ của bạn. Để giữ cho số liệu thống kê vị trí luôn chính xác khi việc phân bổ IP thay đổi, hãy thêm thông tin xác thực MaxMind của bạn bên dưới để tác vụ nền hàng tuần có thể tự động tải các bản cập nhật."
+msgstr "Link.org.vn hoạt động ngay khi cài đặt bằng cơ sở dữ liệu cục bộ của bạn. Để giữ cho số liệu thống kê vị trí luôn chính xác khi việc phân bổ IP thay đổi, hãy thêm thông tin xác thực MaxMind của bạn bên dưới để tác vụ nền hàng tuần có thể tự động tải các bản cập nhật."
 
 #: client/pages/dashboard/settings/components/tabs/pages/location/LocationDataTab.tsx:166
 msgid "Setup guide"
@@ -6165,7 +6165,7 @@ msgstr "Thông tin xác thực MaxMind"
 
 #: client/pages/dashboard/settings/components/tabs/pages/location/LocationDataTab.tsx:279
 msgid "PeakURL stores these values encrypted in the database so it can refresh the GeoLite2 City database later without asking again."
-msgstr "PeakURL lưu trữ các giá trị này được mã hóa trong cơ sở dữ liệu để có thể làm mới cơ sở dữ liệu GeoLite2 City sau này mà không cần hỏi lại."
+msgstr "Link.org.vn lưu trữ các giá trị này được mã hóa trong cơ sở dữ liệu để có thể làm mới cơ sở dữ liệu GeoLite2 City sau này mà không cần hỏi lại."
 
 #: client/pages/dashboard/settings/components/tabs/pages/location/LocationDataTab.tsx:286
 msgid "How to get credentials"
@@ -6247,7 +6247,7 @@ msgstr "Ứng dụng khách khác"
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:78
 msgid "PeakURL MCP Server Setup"
-msgstr "Thiết lập máy chủ PeakURL MCP"
+msgstr "Thiết lập máy chủ Link.org.vn MCP"
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:81
 msgid "Connect AI clients and development tools."
@@ -6266,7 +6266,7 @@ msgstr "Phát hiện kết nối HTTP:"
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:111
 msgid "Local development works over plain HTTP. For production deployments and OAuth 2.0 PKCE integrations (such as ChatGPT), your PeakURL domain must use HTTPS."
-msgstr "Phát triển cục bộ hoạt động qua HTTP thông thường. Đối với việc triển khai sản xuất và tích hợp OAuth 2.0 PKCE (chẳng hạn như ChatGPT), tên miền PeakURL của bạn phải sử dụng HTTPS."
+msgstr "Phát triển cục bộ hoạt động qua HTTP thông thường. Đối với việc triển khai sản xuất và tích hợp OAuth 2.0 PKCE (chẳng hạn như ChatGPT), tên miền Link.org.vn của bạn phải sử dụng HTTPS."
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:141
 msgid "MCP Endpoint URL"
@@ -6291,7 +6291,7 @@ msgstr "Chọn “Sử dụng ứng dụng khách OAuth của riêng bạn”, n
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:178
 msgid "In PeakURL, check that client claude has the callback https://claude.ai/api/mcp/auth_callback. Connect in Claude and approve the requested permissions."
-msgstr "Trong PeakURL, hãy kiểm tra xem ứng dụng khách claude đã có URL gọi lại https://claude.ai/api/mcp/auth_callback hay chưa. Kết nối trong Claude và phê duyệt các quyền được yêu cầu."
+msgstr "Trong Link.org.vn, hãy kiểm tra xem ứng dụng khách claude đã có URL gọi lại https://claude.ai/api/mcp/auth_callback hay chưa. Kết nối trong Claude và phê duyệt các quyền được yêu cầu."
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:187
 msgid "In ChatGPT Plugins, add a custom MCP server and enter this endpoint."
@@ -6299,11 +6299,11 @@ msgstr "Trong ChatGPT Plugins, hãy thêm một máy chủ MCP tùy chỉnh và 
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:192
 msgid "Choose OAuth with a predefined public client. Enter chatgpt as the client ID, leave the secret empty, and register the callback URL shown by ChatGPT under that client ID in PeakURL."
-msgstr "Chọn OAuth với ứng dụng khách công khai được xác định trước. Nhập chatgpt làm ID ứng dụng khách, để trống mã bí mật và đăng ký URL gọi lại do ChatGPT hiển thị dưới ID ứng dụng khách đó trong PeakURL."
+msgstr "Chọn OAuth với ứng dụng khách công khai được xác định trước. Nhập chatgpt làm ID ứng dụng khách, để trống mã bí mật và đăng ký URL gọi lại do ChatGPT hiển thị dưới ID ứng dụng khách đó trong Link.org.vn."
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:197
 msgid "Create and install the plugin, sign in to PeakURL, and ask ChatGPT to list your links."
-msgstr "Tạo và cài đặt tiện ích mở rộng, đăng nhập vào PeakURL và yêu cầu ChatGPT liệt kê các liên kết của bạn."
+msgstr "Tạo và cài đặt tiện ích mở rộng, đăng nhập vào Link.org.vn và yêu cầu ChatGPT liệt kê các liên kết của bạn."
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:206
 msgid "In Gemini web, open Settings → Connected Apps and add a custom app using this endpoint. For Gemini CLI, set httpUrl in the MCP server configuration."
@@ -6311,11 +6311,11 @@ msgstr "Trong Gemini web, mở Cài đặt → Ứng dụng đã kết nối và
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:211
 msgid "Use a pre-registered OAuth client ID such as gemini. Register that ID in PeakURL with each exact callback URL Google shows. For Gemini CLI, set a fixed oauth.redirectUri and register that URL."
-msgstr "Sử dụng ID ứng dụng khách OAuth đã đăng ký trước như gemini. Đăng ký ID đó trong PeakURL cùng với từng URL gọi lại chính xác mà Google hiển thị. Đối với Gemini CLI, hãy đặt cố định oauth.redirectUri và đăng ký URL đó."
+msgstr "Sử dụng ID ứng dụng khách OAuth đã đăng ký trước như gemini. Đăng ký ID đó trong Link.org.vn cùng với từng URL gọi lại chính xác mà Google hiển thị. Đối với Gemini CLI, hãy đặt cố định oauth.redirectUri và đăng ký URL đó."
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:216
 msgid "Select the public OAuth client in the host, sign in to PeakURL, and confirm the tools it discovers."
-msgstr "Chọn ứng dụng khách OAuth công khai trong ứng dụng lưu trữ, đăng nhập vào PeakURL và xác nhận các công cụ được phát hiện."
+msgstr "Chọn ứng dụng khách OAuth công khai trong ứng dụng lưu trữ, đăng nhập vào Link.org.vn và xác nhận các công cụ được phát hiện."
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:225
 msgid "Choose Streamable HTTP and enter this endpoint in your MCP client. Use a client that supports a pre-registered public OAuth client with S256 PKCE."
@@ -6323,11 +6323,11 @@ msgstr "Chọn Streamable HTTP và nhập điểm cuối này vào ứng dụng 
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:230
 msgid "Register a client ID and the exact callback URL in PeakURL. Enter the same ID in your client. Cursor uses auth.CLIENT_ID, and VS Code and DeepSeek Harness use oauth.clientId."
-msgstr "Đăng ký một ID ứng dụng khách và URL gọi lại chính xác trong PeakURL. Nhập cùng ID đó vào ứng dụng khách của bạn. Cursor sử dụng auth.CLIENT_ID, còn VS Code và DeepSeek Harness sử dụng oauth.clientId."
+msgstr "Đăng ký một ID ứng dụng khách và URL gọi lại chính xác trong Link.org.vn. Nhập cùng ID đó vào ứng dụng khách của bạn. Cursor sử dụng auth.CLIENT_ID, còn VS Code và DeepSeek Harness sử dụng oauth.clientId."
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:235
 msgid "Keep the secret empty, connect the server, and sign in to PeakURL."
-msgstr "Để trống mã bí mật, kết nối máy chủ và đăng nhập vào PeakURL."
+msgstr "Để trống mã bí mật, kết nối máy chủ và đăng nhập vào Link.org.vn."
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:78
 msgid "MCP Server Enabled"
@@ -6339,11 +6339,11 @@ msgstr "Máy chủ MCP đã tắt"
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:81
 msgid "PeakURL MCP Server is active and accepting connections."
-msgstr "Máy chủ PeakURL MCP đang hoạt động và chấp nhận các kết nối."
+msgstr "Máy chủ Link.org.vn MCP đang hoạt động và chấp nhận các kết nối."
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:84
 msgid "PeakURL MCP Server is disabled. Incoming requests will receive 503 Service Unavailable."
-msgstr "Máy chủ PeakURL MCP đã bị tắt. Các yêu cầu đến sẽ nhận được mã 503 Service Unavailable."
+msgstr "Máy chủ Link.org.vn MCP đã bị tắt. Các yêu cầu đến sẽ nhận được mã 503 Service Unavailable."
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:90
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:116
@@ -6432,11 +6432,11 @@ msgstr "Đã xảy ra lỗi khi xóa URI chuyển hướng."
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:257
 msgid "PeakURL MCP Server"
-msgstr "Máy chủ PeakURL MCP"
+msgstr "Máy chủ Link.org.vn MCP"
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:261
 msgid "Connect ChatGPT, Claude, and other MCP clients to this PeakURL installation."
-msgstr "Kết nối ChatGPT, Claude và các ứng dụng khách MCP khác với bản cài đặt PeakURL này."
+msgstr "Kết nối ChatGPT, Claude và các ứng dụng khách MCP khác với bản cài đặt Link.org.vn này."
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:277
 msgid "Registered Tools (%d)"
@@ -6630,7 +6630,7 @@ msgstr "%d đang hoạt động"
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpConnectedClients.tsx:123
 msgid "AI clients and IDE extensions authorized to access PeakURL via OAuth 2.0 PKCE."
-msgstr "Các ứng dụng AI và tiện ích mở rộng IDE được ủy quyền truy cập PeakURL qua OAuth 2.0 PKCE."
+msgstr "Các ứng dụng AI và tiện ích mở rộng IDE được ủy quyền truy cập Link.org.vn qua OAuth 2.0 PKCE."
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpConnectedClients.tsx:138
 msgid "Revoke All Clients"
@@ -6709,7 +6709,7 @@ msgstr "Thu hồi ủy quyền ứng dụng khách"
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpConnectedClients.tsx:325
 msgid "Are you sure you want to revoke authorization for '%s'? The client will immediately lose access to PeakURL until re-authorized."
-msgstr "Bạn có chắc chắn muốn thu hồi ủy quyền cho '%s'? Ứng dụng khách sẽ mất quyền truy cập vào PeakURL ngay lập tức cho đến khi được ủy quyền lại."
+msgstr "Bạn có chắc chắn muốn thu hồi ủy quyền cho '%s'? Ứng dụng khách sẽ mất quyền truy cập vào Link.org.vn ngay lập tức cho đến khi được ủy quyền lại."
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpConnectedClients.tsx:330
 msgid "Revoke Authorization"
@@ -6749,7 +6749,7 @@ msgstr "Có bản cập nhật mới"
 
 #: client/pages/dashboard/settings/components/tabs/pages/updates/helpers.ts:110
 msgid "PeakURL %s is available"
-msgstr "PeakURL %s hiện đã có sẵn"
+msgstr "Link.org.vn %s hiện đã có sẵn"
 
 #: client/pages/dashboard/settings/components/tabs/pages/updates/helpers.ts:114
 msgid "A newer PeakURL version is ready to install when you are ready."
@@ -6862,7 +6862,7 @@ msgstr "Đang hoàn tất"
 
 #: client/pages/dashboard/settings/components/tabs/pages/updates/releaseProgress.ts:83
 msgid "PeakURL is getting everything ready."
-msgstr "PeakURL đang chuẩn bị mọi thứ."
+msgstr "Link.org.vn đang chuẩn bị mọi thứ."
 
 #: client/pages/dashboard/settings/components/tabs/pages/updates/releaseProgress.ts:85
 msgid "PeakURL is downloading the update."
@@ -6874,7 +6874,7 @@ msgstr "PeakURL đang áp dụng các tệp đi kèm và cập nhật nội dung
 
 #: client/pages/dashboard/settings/components/tabs/pages/updates/releaseProgress.ts:90
 msgid "PeakURL is finishing up and getting the dashboard ready."
-msgstr "PeakURL đang hoàn tất và chuẩn bị bảng điều khiển."
+msgstr "Link.org.vn đang hoàn tất và chuẩn bị bảng điều khiển."
 
 #: client/pages/dashboard/settings/components/tabs/pages/updates/components/DatabaseSchema.tsx:39
 msgid "Database Schema"
@@ -7116,7 +7116,7 @@ msgstr "Chưa có lần thử gửi nào"
 
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/WebhookDeliveryDrawer.tsx:673
 msgid "When PeakURL delivers outbound events to this endpoint, each attempt and response will appear here."
-msgstr "Khi PeakURL gửi các sự kiện gửi đi đến điểm cuối này, mỗi lần thử và phản hồi sẽ xuất hiện ở đây."
+msgstr "Khi Link.org.vn gửi các sự kiện gửi đi đến điểm cuối này, mỗi lần thử và phản hồi sẽ xuất hiện ở đây."
 
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/WebhookDeliveryDrawer.tsx:687
 msgid "HTTP Code"
@@ -7291,7 +7291,7 @@ msgstr "URL điểm cuối"
 
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/WebhookFormDrawer.tsx:311
 msgid "Where PeakURL will send webhook requests. Must be a publicly accessible HTTPS endpoint."
-msgstr "Nơi PeakURL sẽ gửi các yêu cầu Webhook. Phải là một điểm cuối HTTPS có thể truy cập công khai."
+msgstr "Nơi Link.org.vn sẽ gửi các yêu cầu Webhook. Phải là một điểm cuối HTTPS có thể truy cập công khai."
 
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/WebhookFormDrawer.tsx:317
 msgid "Webhook endpoints must use the HTTPS protocol."
@@ -7577,7 +7577,7 @@ msgstr "Webhook"
 
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/IntegrationsTab.tsx:306
 msgid "PeakURL sends HMAC-SHA256 signed POST requests to your endpoint when selected link events occur."
-msgstr "PeakURL gửi các yêu cầu POST đã ký HMAC-SHA256 đến điểm cuối của bạn khi các sự kiện liên kết đã chọn xảy ra."
+msgstr "Link.org.vn gửi các yêu cầu POST đã ký HMAC-SHA256 đến điểm cuối của bạn khi các sự kiện liên kết đã chọn xảy ra."
 
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/IntegrationsTab.tsx:324
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/IntegrationsTab.tsx:700
@@ -7694,7 +7694,7 @@ msgstr "Sao chép vào khay nhớ tạm"
 
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/IntegrationsTab.tsx:782
 msgid "To verify signatures, compute HMAC-SHA256 over '{timestamp}.{raw_payload}' and compare against the X-PeakURL-Signature header."
-msgstr "Để xác minh chữ ký, hãy tính toán HMAC-SHA256 trên '{timestamp}.{raw_payload}' và so sánh với tiêu đề X-PeakURL-Signature."
+msgstr "Để xác minh chữ ký, hãy tính toán HMAC-SHA256 trên '{timestamp}.{raw_payload}' và so sánh với tiêu đề X-Link.org.vn-Signature."
 
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/IntegrationsTab.tsx:803
 msgid "Copy Secret"
@@ -7724,7 +7724,7 @@ msgstr "Xóa Webhook"
 
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/IntegrationsTab.tsx:850
 msgid "Delete the webhook for %s? PeakURL will stop sending signed event requests to this endpoint immediately."
-msgstr "Xóa webhook cho %s? PeakURL sẽ ngừng gửi các yêu cầu sự kiện đã ký tới điểm cuối này ngay lập tức."
+msgstr "Xóa webhook cho %s? Link.org.vn sẽ ngừng gửi các yêu cầu sự kiện đã ký tới điểm cuối này ngay lập tức."
 
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/IntegrationsTab.tsx:858
 msgid "Keep Webhook"
@@ -7798,7 +7798,7 @@ msgstr "Giữ an toàn cho các khóa API của bạn"
 
 #: client/pages/dashboard/settings/components/tabs/pages/api/ApiTab.tsx:131
 msgid "PeakURL only shows the full token once, at creation time. Store it in a password manager or secret store, and revoke it immediately if you think it has been exposed."
-msgstr "PeakURL chỉ hiển thị mã token đầy đủ một lần khi tạo. Hãy lưu nó vào trình quản lý mật khẩu hoặc kho lưu trữ bí mật và thu hồi ngay lập tức nếu bạn cho rằng nó đã bị lộ."
+msgstr "Link.org.vn chỉ hiển thị mã token đầy đủ một lần khi tạo. Hãy lưu nó vào trình quản lý mật khẩu hoặc kho lưu trữ bí mật và thu hồi ngay lập tức nếu bạn cho rằng nó đã bị lộ."
 
 #: client/pages/dashboard/settings/components/tabs/pages/api/ApiKeyModals.tsx:29
 #: client/pages/dashboard/settings/components/tabs/pages/api/ApiKeyModals.tsx:71
@@ -8010,7 +8010,7 @@ msgstr "Bộ nhớ đệm đối tượng đang hoạt động và phục vụ c
 
 #: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:357
 msgid "The preferred cache driver is currently unavailable. PeakURL has automatically fallen back to %s."
-msgstr "Trình điều khiển bộ nhớ đệm ưu tiên hiện không khả dụng. PeakURL đã tự động chuyển sang %s."
+msgstr "Trình điều khiển bộ nhớ đệm ưu tiên hiện không khả dụng. Link.org.vn đã tự động chuyển sang %s."
 
 #: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:362
 msgid "Object caching is disabled. Link lookups and redirects are served directly from the database."
@@ -8022,7 +8022,7 @@ msgstr "Cài đặt công cụ bộ nhớ đệm"
 
 #: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:379
 msgid "Select your preferred caching backend. PeakURL automatically selects the highest performance operational backend if the preferred driver is unavailable."
-msgstr "Chọn backend bộ nhớ đệm ưu tiên của bạn. PeakURL sẽ tự động chọn backend hoạt động có hiệu suất cao nhất nếu trình điều khiển ưu tiên không khả dụng."
+msgstr "Chọn backend bộ nhớ đệm ưu tiên của bạn. Link.org.vn sẽ tự động chọn backend hoạt động có hiệu suất cao nhất nếu trình điều khiển ưu tiên không khả dụng."
 
 #: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:388
 #: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:392
@@ -8031,7 +8031,7 @@ msgstr "Trình điều khiển bộ nhớ đệm ưu tiên"
 
 #: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:394
 msgid "PeakURL prioritizes Redis if configured, APCu if loaded, and Filesystem storage as the universal fallback."
-msgstr "PeakURL ưu tiên Redis (nếu đã cấu hình), APCu (nếu đã tải) và lưu trữ hệ thống tệp làm phương án dự phòng phổ quát."
+msgstr "Link.org.vn ưu tiên Redis (nếu đã cấu hình), APCu (nếu đã tải) và lưu trữ hệ thống tệp làm phương án dự phòng phổ quát."
 
 #: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:401
 #: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:407
@@ -8120,7 +8120,7 @@ msgstr "Tên người gửi"
 
 #: client/pages/dashboard/settings/components/tabs/pages/email/EmailDeliveryTab.tsx:255
 msgid "PeakURL"
-msgstr "PeakURL"
+msgstr "Link.org.vn"
 
 #: client/pages/dashboard/settings/components/tabs/pages/email/EmailDeliveryTab.tsx:258
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:826
@@ -8193,7 +8193,7 @@ msgstr "Mật khẩu đã lưu: %s"
 
 #: client/pages/dashboard/settings/components/tabs/pages/email/EmailDeliveryTab.tsx:405
 msgid "PeakURL stores this password encrypted in the database."
-msgstr "PeakURL lưu trữ mật khẩu này được mã hóa trong cơ sở dữ liệu."
+msgstr "Link.org.vn lưu trữ mật khẩu này được mã hóa trong cơ sở dữ liệu."
 
 #: client/pages/dashboard/settings/components/tabs/pages/email/EmailDeliveryTab.tsx:435
 msgid "Send Test Email"
@@ -8510,7 +8510,7 @@ msgstr "Các tác vụ nền đã đăng ký"
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:387
 msgid "Recommended schedules are based on PeakURL's default maintenance cadence. You can customize any job and restore its recommended schedule at any time."
-msgstr "Lịch trình khuyến nghị dựa trên nhịp bảo trì mặc định của PeakURL. Bạn có thể tùy chỉnh bất kỳ tác vụ nào và khôi phục lịch trình khuyến nghị bất kỳ lúc nào."
+msgstr "Lịch trình khuyến nghị dựa trên nhịp bảo trì mặc định của Link.org.vn. Bạn có thể tùy chỉnh bất kỳ tác vụ nào và khôi phục lịch trình khuyến nghị bất kỳ lúc nào."
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:512
 #: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:79
@@ -8592,7 +8592,7 @@ msgstr "Đặt lại lịch trình — %s"
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:962
 msgid "Restore the recommended PeakURL schedule for [%1$s] (%2$s)? Any customized interval, preferred run time, and enable state will be restored to the built-in recommendation. Past execution history will remain preserved."
-msgstr "Khôi phục lịch trình PeakURL được khuyến nghị cho [%1$s] (%2$s)? Mọi khoảng thời gian tùy chỉnh, thời gian chạy ưu tiên và trạng thái bật sẽ được khôi phục về khuyến nghị tích hợp. Lịch sử thực thi trước đây sẽ được giữ nguyên."
+msgstr "Khôi phục lịch trình Link.org.vn được khuyến nghị cho [%1$s] (%2$s)? Mọi khoảng thời gian tùy chỉnh, thời gian chạy ưu tiên và trạng thái bật sẽ được khôi phục về khuyến nghị tích hợp. Lịch sử thực thi trước đây sẽ được giữ nguyên."
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/JobStatusBadge.tsx:23
 #: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:361
@@ -9363,7 +9363,7 @@ msgstr "Đã sao chép thông tin trạng thái hệ thống vào khay nhớ t�
 
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:1100
 msgid "PeakURL could not copy the system status information."
-msgstr "PeakURL không thể sao chép thông tin trạng thái hệ thống."
+msgstr "Link.org.vn không thể sao chép thông tin trạng thái hệ thống."
 
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:1110
 msgid "Monitor installation health, check server environment diagnostics, and review technical configuration details."
@@ -9403,7 +9403,7 @@ msgstr "Tình trạng trang web: %s cải tiến được khuyến nghị"
 
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:1247
 msgid "PeakURL is configured properly and all environmental diagnostics are in good standing."
-msgstr "PeakURL được cấu hình đúng cách và tất cả các chẩn đoán môi trường đều ở trạng thái tốt."
+msgstr "Link.org.vn được cấu hình đúng cách và tất cả các chẩn đoán môi trường đều ở trạng thái tốt."
 
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:1251
 msgid "Critical items require attention to restore optimal site security and performance. Resolving these should be prioritized."
@@ -9558,7 +9558,7 @@ msgstr "Xuất CSV"
 
 #: client/pages/dashboard/tools/export/ExportPage.tsx:61
 msgid "Download a spreadsheet-friendly file that can also be imported back into PeakURL later."
-msgstr "Tải xuống tệp tương thích với bảng tính, tệp này cũng có thể được nhập lại vào PeakURL sau này."
+msgstr "Tải xuống tệp tương thích với bảng tính, tệp này cũng có thể được nhập lại vào Link.org.vn sau này."
 
 #: client/pages/dashboard/tools/export/ExportPage.tsx:64
 msgid "Comma-separated values (.csv)"
@@ -9611,7 +9611,7 @@ msgstr "Xuất thất bại"
 
 #: client/pages/dashboard/tools/export/ExportPage.tsx:113
 msgid "PeakURL could not prepare the export right now."
-msgstr "PeakURL hiện không thể chuẩn bị bản xuất dữ liệu."
+msgstr "Link.org.vn hiện không thể chuẩn bị bản xuất dữ liệu."
 
 #: client/pages/dashboard/tools/export/ExportPage.tsx:125
 msgid "Export your short links dataset in CSV, JSON, or XML formats for offline analysis, migration, or programmatic backups."
@@ -9670,7 +9670,7 @@ msgstr "Bản tin"
 
 #: client/pages/dashboard/tools/import/components/layout/Header.tsx:10
 msgid "Bulk import short links into PeakURL from CSV, JSON, or XML files, pasted URL lists, or automated API payloads."
-msgstr "Nhập hàng loạt liên kết rút gọn vào PeakURL từ tệp CSV, JSON hoặc XML, danh sách URL được dán hoặc dữ liệu API tự động."
+msgstr "Nhập hàng loạt liên kết rút gọn vào Link.org.vn từ tệp CSV, JSON hoặc XML, danh sách URL được dán hoặc dữ liệu API tự động."
 
 #: client/pages/dashboard/tools/import/components/results/ImportSummary.tsx:15
 msgid "Import Completed!"
@@ -10690,7 +10690,7 @@ msgstr "Cập nhật hoàn tất."
 
 #: client/pages/dashboard/about/CompletionNotice.tsx:20
 msgid "You're running PeakURL %s. Your links and settings are still in place."
-msgstr "Bạn đang chạy PeakURL %s. Các liên kết và cài đặt của bạn vẫn được giữ nguyên."
+msgstr "Bạn đang chạy Link.org.vn %s. Các liên kết và cài đặt của bạn vẫn được giữ nguyên."
 
 #: client/pages/dashboard/about/CompletionNotice.tsx:27
 msgid "Reinstallation complete."
@@ -10723,7 +10723,7 @@ msgstr "Không thể tải ghi chú phát hành."
 
 #: client/pages/dashboard/about/ReleaseNotes.tsx:32
 msgid "You can keep using PeakURL. Try again when you're connected."
-msgstr "Bạn có thể tiếp tục sử dụng PeakURL. Hãy thử lại khi bạn có kết nối mạng."
+msgstr "Bạn có thể tiếp tục sử dụng Link.org.vn. Hãy thử lại khi bạn có kết nối mạng."
 
 #: client/pages/dashboard/about/ReleaseNotes.tsx:49
 msgid "Installed release"
@@ -10771,7 +10771,7 @@ msgstr "Xuất bản qua REST API, kết nối webhook hoặc sử dụng tích 
 
 #: client/pages/dashboard/about/Overview.tsx:40
 msgid "PeakURL brings short links and click analytics into one dashboard. Install it on your own hosting and keep control of the addresses you share and the data behind them."
-msgstr "PeakURL kết hợp liên kết rút gọn và phân tích lượt nhấp vào một bảng điều khiển duy nhất. Cài đặt trên máy chủ lưu trữ của riêng bạn và giữ quyền kiểm soát tuyệt đối đối với các địa chỉ bạn chia sẻ cùng dữ liệu phía sau chúng."
+msgstr "Link.org.vn kết hợp liên kết rút gọn và phân tích lượt nhấp vào một bảng điều khiển duy nhất. Cài đặt trên máy chủ lưu trữ của riêng bạn và giữ quyền kiểm soát tuyệt đối đối với các địa chỉ bạn chia sẻ cùng dữ liệu phía sau chúng."
 
 #: client/pages/dashboard/about/Overview.tsx:60
 msgid "MIT License"
@@ -10840,7 +10840,7 @@ msgstr "Tài nguyên dự án"
 
 #: client/pages/dashboard/about/Contributors.tsx:19
 msgid "The people behind PeakURL"
-msgstr "Những người đứng sau PeakURL"
+msgstr "Những người đứng sau Link.org.vn"
 
 #: client/pages/dashboard/about/Contributors.tsx:21
 msgid "An independent project, made possible by the people who write code, report issues, and support its development."
@@ -10860,7 +10860,7 @@ msgstr "Cảm ơn bạn đã giúp duy trì và phát triển dự án."
 
 #: client/pages/dashboard/about/Contributors.tsx:74
 msgid "Help keep PeakURL going"
-msgstr "Giúp duy trì hoạt động của PeakURL"
+msgstr "Giúp duy trì hoạt động của Link.org.vn"
 
 #: client/pages/dashboard/about/Contributors.tsx:76
 msgid "Contribute a fix, share an idea, or help cover development costs."
@@ -10868,7 +10868,7 @@ msgstr "Đóng góp bản sửa lỗi, chia sẻ ý tưởng hoặc hỗ trợ c
 
 #: client/pages/dashboard/about/Integrations.tsx:98
 msgid "Use PeakURL with"
-msgstr "Sử dụng PeakURL với"
+msgstr "Sử dụng Link.org.vn với"
 
 #: client/pages/dashboard/components/ActivityFeed/ActivityFeed.tsx:27
 msgid "No recent activity"

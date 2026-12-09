@@ -58,13 +58,13 @@ function GeneralTab({
 	const [generalForm, setGeneralForm] =
 		useState<GeneralFormState>(initialForm);
 	const [siteName, setSiteName] = useState(
-		siteSettings?.siteName || PEAKURL_SITE_NAME || "PeakURL"
+		siteSettings?.siteName || PEAKURL_SITE_NAME
 	);
 	const [siteTagline, setSiteTagline] = useState(
 		siteSettings?.siteTagline || defaultSiteTagline
 	);
 	const [siteLanguage, setSiteLanguage] = useState(
-		siteSettings?.siteLanguage || "en_US"
+		siteSettings?.siteLanguage || "vi_VN"
 	);
 	const [siteTimezone, setSiteTimezone] = useState(
 		siteSettings?.siteTimezone || "UTC"
@@ -123,12 +123,12 @@ function GeneralTab({
 			siteSettings?.analyticsRetentionDays
 	) {
 		setPrevSiteSettings(siteSettings);
-		setSiteLanguage(siteSettings?.siteLanguage || "en_US");
+		setSiteLanguage(siteSettings?.siteLanguage || "vi_VN");
 		setSiteTimezone(siteSettings?.siteTimezone || "UTC");
 		setSiteTimeFormat(
 			normalizeSiteTimeFormat(siteSettings?.siteTimeFormat)
 		);
-		setSiteName(siteSettings?.siteName || PEAKURL_SITE_NAME || "PeakURL");
+		setSiteName(siteSettings?.siteName || PEAKURL_SITE_NAME);
 		setSiteTagline(siteSettings?.siteTagline || defaultSiteTagline);
 		setLandingPageMode(siteSettings?.landingPageMode || "html");
 		setLandingPageUrl(siteSettings?.landingPageUrl || "");

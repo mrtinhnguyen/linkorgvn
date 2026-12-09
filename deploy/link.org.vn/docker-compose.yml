@@ -1,0 +1,88 @@
+name: linkorgvn
+
+services:
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      ACME_EMAIL: ${ACME_EMAIL}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+
+  app:
+    build:
+      context: ../..
+      dockerfile: deploy/link.org.vn/Dockerfile
+    image: linkorgvn/app:latest
+    restart: unless-stopped
+    environment:
+      PEAKURL_ENV: production
+      PEAKURL_DEBUG: "false"
+      SITE_URL: https://link.org.vn
+      PEAKURL_SITE_LANGUAGE: vi_VN
+      PEAKURL_SITE_TIMEZONE: Asia/Ho_Chi_Minh
+      PEAKURL_CACHE_ENABLED: "true"
+      PEAKURL_CACHE_DRIVER: redis
+      PEAKURL_REDIS_HOST: redis
+      PEAKURL_REDIS_PORT: 6379
+      PEAKURL_REDIS_PASSWORD: ${REDIS_PASSWORD}
+      SESSION_COOKIE_NAME: linkorgvn_session
+      SESSION_COOKIE_SECURE: "true"
+    volumes:
+      - app_data:/data
+      - app_uploads:/var/www/html/content/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_DATABASE}
+      MARIADB_USER: ${DB_USERNAME}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      TZ: Asia/Ho_Chi_Minh
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command:
+      [
+        "redis-server",
+        "--requirepass",
+        "${REDIS_PASSWORD}",
+        "--appendonly",
+        "yes",
+      ]
+    volumes:
+      - redis_data:/data
+
+volumes:
+  caddy_data:
+  caddy_config:
+  app_data:
+  app_uploads:
+  db_data:
+  redis_data:

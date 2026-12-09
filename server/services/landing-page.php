@@ -38,7 +38,7 @@ if ( ! function_exists( 'get_landing_page_data' ) ) {
 	): array {
 		$app_config     = $config ?? get_peakurl_config();
 		$app_connection = $connection;
-		$site_name      = 'PeakURL';
+		$site_name      = \PeakURL\Core\Config\Constants::DEFAULT_SITE_NAME;
 		$locale         = Constants::DEFAULT_LOCALE;
 		$html_lang      = 'en-US';
 		$text_direction = 'ltr';

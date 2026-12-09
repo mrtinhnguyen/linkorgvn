@@ -11,19 +11,19 @@ import {
 test.describe("Dashboard Breadcrumbs", () => {
 	test("returns nested, tool, settings, plugin, and fallback trails", () => {
 		expect(getBreadcrumbs({ pathname: "/dashboard" })).toEqual([
-			{ label: "PeakURL", to: "/dashboard" },
+			{ label: "Link.org.vn", to: "/dashboard" },
 			{ label: "Overview" },
 		]);
 
 		expect(getBreadcrumbs({ pathname: "/dashboard/links" })).toEqual([
-			{ label: "PeakURL", to: "/dashboard" },
+			{ label: "Link.org.vn", to: "/dashboard" },
 			{ label: "Links" },
 		]);
 
 		expect(
 			getBreadcrumbs({ pathname: "/dashboard/tools/import/file" })
 		).toEqual([
-			{ label: "PeakURL", to: "/dashboard" },
+			{ label: "Link.org.vn", to: "/dashboard" },
 			{ label: "Tools" },
 			{ label: "Import" },
 		]);
@@ -33,7 +33,7 @@ test.describe("Dashboard Breadcrumbs", () => {
 				pathname: "/dashboard/settings/security",
 			})
 		).toEqual([
-			{ label: "PeakURL", to: "/dashboard" },
+			{ label: "Link.org.vn", to: "/dashboard" },
 			{ label: "Settings", to: "/dashboard/settings/general" },
 			{ label: "Security" },
 		]);
@@ -52,7 +52,7 @@ test.describe("Dashboard Breadcrumbs", () => {
 				],
 			})
 		).toEqual([
-			{ label: "PeakURL", to: "/dashboard" },
+			{ label: "Link.org.vn", to: "/dashboard" },
 			{ label: "Plugins", to: undefined },
 			{ label: "Reports" },
 		]);
@@ -63,7 +63,7 @@ test.describe("Dashboard Breadcrumbs", () => {
 				canManagePlugins: true,
 			})
 		).toEqual([
-			{ label: "PeakURL", to: "/dashboard" },
+			{ label: "Link.org.vn", to: "/dashboard" },
 			{ label: "Plugins", to: "/dashboard/plugins" },
 			{ label: "Add New" },
 		]);
@@ -71,7 +71,7 @@ test.describe("Dashboard Breadcrumbs", () => {
 		expect(
 			getBreadcrumbs({ pathname: "/dashboard/unknown-route" })
 		).toEqual([
-			{ label: "PeakURL", to: "/dashboard" },
+			{ label: "Link.org.vn", to: "/dashboard" },
 			{ label: "Page Not Found" },
 		]);
 	});

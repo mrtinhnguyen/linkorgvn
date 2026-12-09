@@ -7,10 +7,23 @@
 	}
 	.logo-name {
 		@apply inline-flex items-center overflow-hidden whitespace-nowrap transition-[max-width,opacity] duration-200;
-		max-width: 200px;
+		max-width: 220px;
 	}
 	.logo-wordmark-svg {
 		@apply block shrink-0 w-auto;
+	}
+	.logo-wordmark-text {
+		@apply block shrink-0 font-bold leading-none tracking-tight;
+		font-size: 1.125rem;
+	}
+	.logo-sm .logo-wordmark-text {
+		font-size: 0.9375rem;
+	}
+	.logo-lg .logo-wordmark-text {
+		font-size: 1.25rem;
+	}
+	.logo-xl .logo-wordmark-text {
+		@apply text-3xl;
 	}
 	.logo-light {
 		@apply text-heading;
