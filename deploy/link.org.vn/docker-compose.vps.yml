@@ -30,6 +30,10 @@ services:
       SITE_URL: https://link.org.vn
       PEAKURL_SITE_LANGUAGE: vi_VN
       PEAKURL_SITE_TIMEZONE: Asia/Ho_Chi_Minh
+      # Public sign-up: new accounts are Editors and only see their own links.
+      PEAKURL_ALLOW_REGISTRATION: "true"
+      PEAKURL_REGISTRATIONS_PER_IP_HOUR: "3"
+      PEAKURL_DAILY_LINK_LIMIT: "50"
       PEAKURL_CACHE_ENABLED: "true"
       PEAKURL_CACHE_DRIVER: redis
       PEAKURL_REDIS_HOST: linkorgvn-redis

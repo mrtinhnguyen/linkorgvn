@@ -4,7 +4,6 @@ import {
 	AlertTriangle,
 	CalendarClock,
 	Clock,
-	ExternalLink,
 	Play,
 	RefreshCw,
 	ShieldCheck,
@@ -221,17 +220,6 @@ export function ScheduledJobsPage() {
 				description={__(
 					"Inspect recurring background tasks, monitor execution health, review recent run logs, and manually trigger jobs where authorized."
 				)}
-				docsLink={
-					<a
-						href="https://go.peakurl.org/7a0e0b"
-						target="_blank"
-						rel="noopener noreferrer"
-						className="page-header-docs-link"
-					>
-						{__("Read documentation")}{" "}
-						<ExternalLink size={14} aria-hidden="true" />
-					</a>
-				}
 				actions={
 					<div className="scheduled-jobs-page-hero-actions">
 						<div className="scheduled-jobs-hero-actions-primary">

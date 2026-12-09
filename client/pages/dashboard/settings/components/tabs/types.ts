@@ -24,11 +24,6 @@ export type {
 export type { GeneralFormPayload, GeneralFormState } from "../../types";
 
 /**
- * Supported release actions exposed by the updater UI.
- */
-export type ReleaseAction = "install" | "reinstall";
-
-/**
  * Normalized RTK Query error union used by the settings content shell.
  */
 export type QueryError = FetchBaseQueryError | SerializedError | undefined;

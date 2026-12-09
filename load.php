@@ -74,9 +74,9 @@ if ( PHP_VERSION_ID < 80300 ) {
 		? (string) file_get_contents( $services_dir . '/status-artwork.js' )
 		: '';
 
-	$logo_path     = is_readable( $peakurl_source_root . '/client/assets/logo/peakurl.svg' )
-		? $peakurl_source_root . '/client/assets/logo/peakurl.svg'
-		: $peakurl_source_root . '/assets/peakurl.svg';
+	$logo_path     = is_readable( $peakurl_source_root . '/client/assets/brand/linkorgvn-mark.svg' )
+		? $peakurl_source_root . '/client/assets/brand/linkorgvn-mark.svg'
+		: $peakurl_source_root . '/assets/linkorgvn-mark.svg';
 	$logo_data     = is_readable( $logo_path )
 		? 'data:image/svg+xml;base64,' . base64_encode( (string) file_get_contents( $logo_path ) )
 		: '';
@@ -105,9 +105,9 @@ if ( PHP_VERSION_ID < 80300 ) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Unsupported PHP Version — PeakURL</title>
+<title>Unsupported PHP Version — Link.org.vn</title>
 	<?php if ( '' !== $version ) : ?>
-<meta name="generator" content="PeakURL <?php echo htmlspecialchars( $version, ENT_QUOTES, 'UTF-8' ); ?>">
+<meta name="generator" content="Link.org.vn <?php echo htmlspecialchars( $version, ENT_QUOTES, 'UTF-8' ); ?>">
 	<?php endif; ?>
 <style><?php echo $styles; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></style>
 <script><?php echo $theme_script; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static runtime asset. ?></script>
@@ -119,11 +119,7 @@ if ( PHP_VERSION_ID < 80300 ) {
 		<?php if ( '' !== $logo_data ) : ?>
 			<img src="<?php echo htmlspecialchars( $logo_data, ENT_QUOTES, 'UTF-8' ); ?>" alt="" width="34" height="34">
 		<?php endif; ?>
-		<?php if ( '' !== $wordmark_svg ) : ?>
-			<?php echo $wordmark_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static bundled wordmark SVG. ?><span class="powered-by-sr">PeakURL</span>
-		<?php else : ?>
-			<span>PeakURL</span>
-		<?php endif; ?>
+		<span class="status-brand-name">Link.org.vn</span>
 	</div>
 	<span class="status-tagline">Self-hosted link management platform</span>
 </header>
@@ -133,13 +129,10 @@ if ( PHP_VERSION_ID < 80300 ) {
 			<p class="status-eyebrow">500 · Unsupported PHP version</p>
 			<h1 id="page-heading" class="status-title">PHP 8.3 or higher is required</h1>
 			<p class="status-description">
-				PeakURL requires <strong>PHP 8.3.0 or higher</strong> to run safely and reliably. Your server is currently running <strong>PHP <?php echo $escaped_php; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></strong>.
+				Link.org.vn requires <strong>PHP 8.3.0 or higher</strong> to run safely and reliably. Your server is currently running <strong>PHP <?php echo $escaped_php; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></strong>.
 			</p>
-			<div class="status-actions">
-				<a class="status-button" href="https://peakurl.org/docs/getting-started#installation" target="_blank" rel="noopener noreferrer">PHP upgrade guide</a>
-			</div>
 			<p class="status-note">
-				Please update your server’s PHP version in cPanel, Plesk, Docker, or your hosting control panel to PHP 8.3 or later before running PeakURL.
+				Please update your server’s PHP version in cPanel, Plesk, Docker, or your hosting control panel to PHP 8.3 or later.
 			</p>
 		</div>
 		<?php if ( '' !== $artwork_data ) : ?>
@@ -151,21 +144,7 @@ if ( PHP_VERSION_ID < 80300 ) {
 		<p>Current runtime: PHP <?php echo $escaped_php; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> · Minimum required: PHP 8.3.0 or later.</p>
 	</section>
 </main>
-<footer class="status-footer">
-	<a class="powered-by" href="https://peakurl.org?utm_source=peakurl_public&amp;utm_medium=public_page&amp;utm_campaign=powered_by" target="_blank" rel="noopener noreferrer">
-		<span>Powered by</span>
-		<span class="powered-by-brand">
-			<?php if ( '' !== $logo_data ) : ?>
-				<img src="<?php echo htmlspecialchars( $logo_data, ENT_QUOTES, 'UTF-8' ); ?>" alt="" width="22" height="22">
-			<?php endif; ?>
-			<?php if ( '' !== $badge_wordmark ) : ?>
-				<?php echo $badge_wordmark; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static bundled wordmark SVG. ?><span class="powered-by-sr">PeakURL</span>
-			<?php else : ?>
-				PeakURL
-			<?php endif; ?>
-		</span>
-	</a>
-</footer>
+
 </div>
 </body>
 </html>

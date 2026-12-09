@@ -38,8 +38,6 @@ function getSettingsTabTitle(tab: string): string {
 			return __("Email Configuration");
 		case "location":
 			return __("Location Data");
-		case "updates":
-			return __("Updates");
 		default:
 			return __("Settings");
 	}

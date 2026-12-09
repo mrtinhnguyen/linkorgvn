@@ -1,7 +1,7 @@
 import { useRef, useState, useSyncExternalStore } from "react";
 import { useHref, useLocation } from "react-router";
 
-import { PEAKURL_NAME } from "@/constants";
+import { PEAKURL_SITE_NAME } from "@/constants";
 import { getPeakURLData } from "@/data";
 import { usePageTransition } from "@/hooks";
 import { isDocumentRtl } from "@/i18n/direction";
@@ -65,18 +65,13 @@ export const Layout = ({ children }: LayoutProps) => {
 		hash: "#dashboard-main",
 	});
 	const { version } = getPeakURLData();
-	const footerLink =
-		"https://peakurl.org?utm_source=peakurl_dashboard&utm_medium=dashboard_footer&utm_campaign=app_footer";
 	const normalizedPath = location.pathname.replace(/\/+$/, "") || "/";
 	const pageContent = useRef<HTMLDivElement>(null);
 	usePageTransition(pageContent, normalizedPath);
-	const isAboutPage = normalizedPath === "/dashboard/about";
 	const footerCopy = sprintf(
 		__("Thank you for choosing %s."),
-		"__PEAKURL_NAME__"
+		PEAKURL_SITE_NAME
 	);
-	const [footerCopyBeforeLink, footerCopyAfterLink = ""] =
-		footerCopy.split("__PEAKURL_NAME__");
 
 	return (
 		<div className="dashboard-layout">
@@ -104,7 +99,7 @@ export const Layout = ({ children }: LayoutProps) => {
 						className="dashboard-layout-main"
 						tabIndex={-1}
 					>
-						{!isAboutPage && <AdminNotices />}
+						<AdminNotices />
 						<div
 							ref={pageContent}
 							className="dashboard-page-content"
@@ -113,36 +108,25 @@ export const Layout = ({ children }: LayoutProps) => {
 						</div>
 					</main>
 
-					{!isAboutPage && (
-						<footer className="dashboard-layout-footer">
-							<div className="dashboard-layout-footer-inner">
-								<p
-									dir={isRtl ? "rtl" : "ltr"}
-									className="dashboard-layout-footer-copy"
-								>
-									{footerCopyBeforeLink}
-									<a
-										href={footerLink}
-										target="_blank"
-										rel="noreferrer"
-										className="dashboard-layout-footer-link"
-									>
-										{PEAKURL_NAME}
-									</a>
-									{footerCopyAfterLink}
-								</p>
-								<p
-									dir={isRtl ? "rtl" : "ltr"}
-									className="dashboard-layout-footer-version"
-								>
-									{__("Version")}{" "}
-									<bdi className="dashboard-layout-footer-version-value">
-										{version}
-									</bdi>
-								</p>
-							</div>
-						</footer>
-					)}
+					<footer className="dashboard-layout-footer">
+						<div className="dashboard-layout-footer-inner">
+							<p
+								dir={isRtl ? "rtl" : "ltr"}
+								className="dashboard-layout-footer-copy"
+							>
+								{footerCopy}
+							</p>
+							<p
+								dir={isRtl ? "rtl" : "ltr"}
+								className="dashboard-layout-footer-version"
+							>
+								{__("Version")}{" "}
+								<bdi className="dashboard-layout-footer-version-value">
+									{version}
+								</bdi>
+							</p>
+						</div>
+					</footer>
 				</div>
 			</div>
 		</div>

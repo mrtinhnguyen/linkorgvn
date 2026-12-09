@@ -1371,35 +1371,35 @@ msgstr "Link.org.vn đã ở phiên bản mới nhất."
 
 #: server/features/system/service.php:2388
 msgid "A newer PeakURL release is available. Install the update instead."
-msgstr "Đã có bản phát hành PeakURL mới hơn. Hãy cài đặt bản cập nhật."
+msgstr "Đã có bản phát hành Link.org.vn mới hơn. Hãy cài đặt bản cập nhật."
 
 #: server/features/system/service.php:2395
 msgid "PeakURL cannot reinstall the latest release right now."
-msgstr "PeakURL hiện không thể cài đặt lại bản phát hành mới nhất."
+msgstr "Link.org.vn hiện không thể cài đặt lại bản phát hành mới nhất."
 
 #: server/features/system/service.php:2441
 msgid "PeakURL could not complete the database schema upgrade. Verify that the database user has permission to create and alter tables, check the server logs, and retry."
-msgstr "PeakURL không thể hoàn tất nâng cấp lược đồ cơ sở dữ liệu. Hãy xác minh người dùng cơ sở dữ liệu có quyền tạo và sửa đổi bảng, kiểm tra nhật ký máy chủ và thử lại."
+msgstr "Link.org.vn không thể hoàn tất nâng cấp lược đồ cơ sở dữ liệu. Hãy xác minh người dùng cơ sở dữ liệu có quyền tạo và sửa đổi bảng, kiểm tra nhật ký máy chủ và thử lại."
 
 #: server/features/system/service.php:2527
 msgid "PeakURL could not inspect the database schema."
-msgstr "PeakURL không thể kiểm tra lược đồ cơ sở dữ liệu."
+msgstr "Link.org.vn không thể kiểm tra lược đồ cơ sở dữ liệu."
 
 #: server/features/system/service.php:2555
 msgid "PeakURL cannot apply this release."
-msgstr "PeakURL không thể áp dụng bản phát hành này."
+msgstr "Link.org.vn không thể áp dụng bản phát hành này."
 
 #: server/features/system/service.php:2566
 msgid "PeakURL could not load the update manifest."
-msgstr "PeakURL không thể tải tệp kê khai cập nhật."
+msgstr "Link.org.vn không thể tải tệp kê khai cập nhật."
 
 #: server/features/system/service.php:2584
 msgid "PeakURL could not complete the database schema upgrade."
-msgstr "PeakURL không thể hoàn tất nâng cấp lược đồ cơ sở dữ liệu."
+msgstr "Link.org.vn không thể hoàn tất nâng cấp lược đồ cơ sở dữ liệu."
 
 #: server/features/system/service.php:2626
 msgid "PeakURL could not complete the release update. Check the server logs and retry."
-msgstr "PeakURL không thể hoàn tất cập nhật bản phát hành. Kiểm tra nhật ký máy chủ và thử lại."
+msgstr "Link.org.vn không thể hoàn tất cập nhật bản phát hành. Kiểm tra nhật ký máy chủ và thử lại."
 
 #: server/features/system/service.php:2698
 #: server/features/system/service.php:2721
@@ -2490,7 +2490,7 @@ msgstr "Đã bổ sung dấu thời gian cài đặt còn thiếu."
 
 #: server/services/database/schema-upgrade.php:129
 msgid "PeakURL could not read the bundled database schema file."
-msgstr "PeakURL không thể đọc tệp lược đồ cơ sở dữ liệu đi kèm."
+msgstr "Link.org.vn không thể đọc tệp lược đồ cơ sở dữ liệu đi kèm."
 
 #: server/services/database/schema-upgrade.php:140
 msgid "Created missing tables: %s."
@@ -2502,7 +2502,7 @@ msgstr "Đã di chuyển khóa API sang bộ lưu trữ băm."
 
 #: server/services/database/schema-upgrade.php:246
 msgid "PeakURL found API keys that could not be repaired to the hashed-key schema."
-msgstr "PeakURL đã phát hiện các khóa API không thể sửa chữa về lược đồ khóa băm."
+msgstr "Link.org.vn đã phát hiện các khóa API không thể sửa chữa về lược đồ khóa băm."
 
 #: server/services/database/schema-upgrade.php:261
 msgid "Repaired hashed API key column constraints."
@@ -2550,11 +2550,11 @@ msgstr "Đã xóa chỉ mục thừa %1$s khỏi bảng %2$s."
 
 #: server/services/database/schema-manager.php:167
 msgid "PeakURL could not acquire the database schema repair lock."
-msgstr "PeakURL không thể lấy khóa sửa chữa lược đồ cơ sở dữ liệu."
+msgstr "Link.org.vn không thể lấy khóa sửa chữa lược đồ cơ sở dữ liệu."
 
 #: server/services/database/schema-manager.php:213
 msgid "PeakURL could not fully repair the database schema."
-msgstr "PeakURL không thể sửa chữa hoàn toàn lược đồ cơ sở dữ liệu."
+msgstr "Link.org.vn không thể sửa chữa hoàn toàn lược đồ cơ sở dữ liệu."
 
 #: server/services/database/schema-status.php:206
 msgid "The %s table is missing."
@@ -2646,7 +2646,7 @@ msgstr "Không thể kết nối với cơ sở dữ liệu bằng các thông t
 
 #: server/services/install/config.php:240
 msgid "The release root directory is not writable. PeakURL could not create config.php."
-msgstr "Thư mục gốc bản phát hành không có quyền ghi. PeakURL không thể tạo config.php."
+msgstr "Thư mục gốc bản phát hành không có quyền ghi. Link.org.vn không thể tạo config.php."
 
 #: server/services/install/config.php:245
 msgid "The app directory is not writable."
@@ -2658,7 +2658,7 @@ msgstr "Link.org.vn đã được cài đặt."
 
 #: server/services/install/manager.php:79
 msgid "PeakURL still needs database configuration. Run setup-config.php first."
-msgstr "PeakURL vẫn cần cấu hình cơ sở dữ liệu. Hãy chạy setup-config.php trước."
+msgstr "Link.org.vn vẫn cần cấu hình cơ sở dữ liệu. Hãy chạy setup-config.php trước."
 
 #: server/services/install/manager.php:156
 msgid "Site title is required."
@@ -2739,7 +2739,7 @@ msgstr "Kết nối cơ sở dữ liệu"
 
 #: server/services/install/templates/setup.php:101
 msgid "Enter your MySQL or MariaDB connection details. PeakURL will verify the connection and save the settings in config.php."
-msgstr "Nhập thông tin kết nối MySQL hoặc MariaDB. PeakURL sẽ xác minh kết nối và lưu cài đặt vào config.php."
+msgstr "Nhập thông tin kết nối MySQL hoặc MariaDB. Link.org.vn sẽ xác minh kết nối và lưu cài đặt vào config.php."
 
 #: server/services/install/templates/setup.php:121
 #: client/components/shared/ApiErrorPage/ApiErrorPage.tsx:138
@@ -2891,7 +2891,7 @@ msgstr "Không thể kết nối với cơ sở dữ liệu hoặc tạo các b�
 
 #: server/services/install/initializer.php:106
 msgid "PeakURL could not finish the database upgrade. Verify the database user can alter tables, then retry."
-msgstr "PeakURL không thể hoàn tất nâng cấp cơ sở dữ liệu. Hãy xác minh người dùng cơ sở dữ liệu có quyền thay đổi bảng, sau đó thử lại."
+msgstr "Link.org.vn không thể hoàn tất nâng cấp cơ sở dữ liệu. Hãy xác minh người dùng cơ sở dữ liệu có quyền thay đổi bảng, sau đó thử lại."
 
 #: server/services/install/initializer.php:142
 msgid "Database tables are missing. Run the installer or `%s` inside the PHP runtime directory."
@@ -2899,7 +2899,7 @@ msgstr "Các bảng cơ sở dữ liệu bị thiếu. Chạy trình cài đặt
 
 #: server/services/install/initializer.php:171
 msgid "PeakURL is not installed yet. Run install.php to finish setup."
-msgstr "PeakURL chưa được cài đặt. Hãy chạy install.php để hoàn tất thiết lập."
+msgstr "Link.org.vn chưa được cài đặt. Hãy chạy install.php để hoàn tất thiết lập."
 
 #: server/services/install/config-writer.php:95
 msgid "config-sample.php is missing from the release package."
@@ -2965,7 +2965,7 @@ msgstr "Lưu mật khẩu SMTP trước khi gửi email thử nghiệm."
 
 #: server/services/update/release-files.php:88
 msgid "PeakURL could not read the release package contents."
-msgstr "PeakURL không thể đọc nội dung gói phát hành."
+msgstr "Link.org.vn không thể đọc nội dung gói phát hành."
 
 #: server/services/update/release-files.php:231
 msgid "PeakURL could not read the packaged content directory."
@@ -2973,12 +2973,12 @@ msgstr "Link.org.vn không thể đọc thư mục nội dung được đóng g�
 
 #: server/services/update/filesystem.php:42
 msgid "PeakURL could not prepare the update workspace."
-msgstr "PeakURL không thể chuẩn bị không gian làm việc cập nhật."
+msgstr "Link.org.vn không thể chuẩn bị không gian làm việc cập nhật."
 
 #: server/services/update/filesystem.php:179
 #: server/services/update/filesystem.php:191
 msgid "PeakURL could not copy the updated release files."
-msgstr "PeakURL không thể sao chép các tệp phát hành đã cập nhật."
+msgstr "Link.org.vn không thể sao chép các tệp phát hành đã cập nhật."
 
 #: server/services/update/manifest.php:92
 #: server/services/update/manifest.php:98
@@ -3037,11 +3037,11 @@ msgstr "Bản cập nhật này yêu cầu PHP %1$s trở lên. Máy chủ của
 
 #: server/services/update/workspace.php:93
 msgid "PeakURL could not create the update lock."
-msgstr "PeakURL không thể tạo khóa cập nhật."
+msgstr "Link.org.vn không thể tạo khóa cập nhật."
 
 #: server/services/update/workspace.php:100
 msgid "Another PeakURL update is already running."
-msgstr "Một bản cập nhật PeakURL khác đang chạy."
+msgstr "Một bản cập nhật Link.org.vn khác đang chạy."
 
 #: server/services/update/installer.php:120
 msgid "The update manifest is missing a package URL or version."
@@ -3049,27 +3049,27 @@ msgstr "Tệp kê khai cập nhật thiếu URL gói hoặc phiên bản."
 
 #: server/services/update/installer.php:126
 msgid "PeakURL requires PHP 8.3.0 or higher. Please upgrade your PHP runtime before applying updates."
-msgstr "PeakURL yêu cầu PHP 8.3.0 trở lên. Vui lòng nâng cấp môi trường thời gian chạy PHP của bạn trước khi áp dụng các bản cập nhật."
+msgstr "Link.org.vn yêu cầu PHP 8.3.0 trở lên. Vui lòng nâng cấp môi trường thời gian chạy PHP của bạn trước khi áp dụng các bản cập nhật."
 
 #: server/services/update/installer.php:135
 msgid "PeakURL %1$s requires PHP %2$s or higher. Your server is currently running PHP %3$s."
-msgstr "PeakURL %1$s yêu cầu PHP %2$s trở lên. Máy chủ của bạn hiện đang chạy PHP %3$s."
+msgstr "Link.org.vn %1$s yêu cầu PHP %2$s trở lên. Máy chủ của bạn hiện đang chạy PHP %3$s."
 
 #: server/services/update/installer.php:232
 msgid "PeakURL could not apply the update and the rollback failed. "
-msgstr "PeakURL không thể áp dụng bản cập nhật và quá trình khôi phục thất bại. "
+msgstr "Link.org.vn không thể áp dụng bản cập nhật và quá trình khôi phục thất bại. "
 
 #: server/services/update/installer.php:241
 msgid "PeakURL could not apply the update. "
-msgstr "PeakURL không thể áp dụng bản cập nhật. "
+msgstr "Link.org.vn không thể áp dụng bản cập nhật. "
 
 #: server/services/update/installer.php:268
 msgid "PeakURL could not store the downloaded release package."
-msgstr "PeakURL không thể lưu trữ gói phát hành đã tải xuống."
+msgstr "Link.org.vn không thể lưu trữ gói phát hành đã tải xuống."
 
 #: server/services/update/installer.php:299
 msgid "PeakURL could not verify the downloaded release checksum."
-msgstr "PeakURL không thể xác minh mã tổng kiểm của bản phát hành đã tải xuống."
+msgstr "Link.org.vn không thể xác minh mã tổng kiểm của bản phát hành đã tải xuống."
 
 #: server/services/update/installer.php:305
 msgid "The downloaded release checksum did not match the manifest."
@@ -3077,11 +3077,11 @@ msgstr "Mã tổng kiểm của bản phát hành đã tải xuống không kh�
 
 #: server/services/update/installer.php:325
 msgid "PeakURL could not open the downloaded release archive."
-msgstr "PeakURL không thể mở tệp nén bản phát hành đã tải xuống."
+msgstr "Link.org.vn không thể mở tệp nén bản phát hành đã tải xuống."
 
 #: server/services/update/installer.php:334
 msgid "PeakURL could not extract the downloaded release archive."
-msgstr "PeakURL không thể giải nén tệp lưu trữ bản phát hành đã tải xuống."
+msgstr "Link.org.vn không thể giải nén tệp lưu trữ bản phát hành đã tải xuống."
 
 #: server/services/update/installer.php:357
 msgid "The downloaded release archive contains an unsafe file path."
@@ -3114,11 +3114,11 @@ msgstr "%s phải sử dụng HTTPS."
 
 #: server/services/update/client.php:205
 msgid "PeakURL could not start the update request."
-msgstr "PeakURL không thể bắt đầu yêu cầu cập nhật."
+msgstr "Link.org.vn không thể bắt đầu yêu cầu cập nhật."
 
 #: server/services/update/client.php:241
 msgid "PeakURL could not contact the update service. "
-msgstr "PeakURL không thể kết nối với dịch vụ cập nhật. "
+msgstr "Link.org.vn không thể kết nối với dịch vụ cập nhật. "
 
 #: server/services/update/client.php:249
 #: server/services/update/client.php:336
@@ -3127,12 +3127,12 @@ msgstr "Dịch vụ cập nhật trả về HTTP %d."
 
 #: server/services/update/client.php:296
 msgid "PeakURL could not contact the update service."
-msgstr "PeakURL không thể kết nối với dịch vụ cập nhật."
+msgstr "Link.org.vn không thể kết nối với dịch vụ cập nhật."
 
 #: server/services/update/client.php:306
 #: server/services/update/client.php:326
 msgid "PeakURL could not read the update service response."
-msgstr "PeakURL không thể đọc phản hồi của dịch vụ cập nhật."
+msgstr "Link.org.vn không thể đọc phản hồi của dịch vụ cập nhật."
 
 #: server/services/admin-notices/service.php:98
 msgid "PeakURL %s is available."
@@ -3140,11 +3140,11 @@ msgstr "Link.org.vn %s hiện đã có sẵn."
 
 #: server/services/admin-notices/service.php:101
 msgid "A new PeakURL update is available."
-msgstr "Đã có bản cập nhật PeakURL mới."
+msgstr "Đã có bản cập nhật Link.org.vn mới."
 
 #: server/services/admin-notices/service.php:105
 msgid "You are running PeakURL %1$s. View the <button type=\"button\" class=\"underline hover:opacity-100 js-update-details-trigger\">release notes</button> and install %2$s from the Updates page."
-msgstr "Bạn đang chạy PeakURL %1$s. Xem <button type=\"button\" class=\"underline hover:opacity-100 js-update-details-trigger\">ghi chú phát hành</button> và cài đặt %2$s từ trang Cập nhật."
+msgstr "Bạn đang chạy Link.org.vn %1$s. Xem <button type=\"button\" class=\"underline hover:opacity-100 js-update-details-trigger\">ghi chú phát hành</button> và cài đặt %2$s từ trang Cập nhật."
 
 #: server/services/admin-notices/service.php:109
 msgid "View the <button type=\"button\" class=\"underline hover:opacity-100 js-update-details-trigger\">release notes</button> and install the latest release from the Updates page."
@@ -3667,11 +3667,11 @@ msgstr "Đi đến trang chủ"
 
 #: server/services/landing-page.php:81
 msgid "%s - Open-Source Self-Hosted URL Shortener"
-msgstr "%s - Trình rút gọn liên kết nguồn mở tự lưu trữ"
+msgstr "%s - Rút gọn liên kết, mã QR và thống kê lượt nhấp"
 
 #: server/services/landing-page.php:87
 msgid "%s is an open-source, self-hosted URL shortener built for speed, privacy, and control."
-msgstr "%s là trình rút gọn URL nguồn mở, tự lưu trữ được xây dựng cho tốc độ, quyền riêng tư và khả năng kiểm soát tối đa."
+msgstr "%s là nền tảng rút gọn liên kết cho người Việt: tạo link ngắn dễ nhớ, mã QR, thống kê lượt nhấp theo thời gian thực, máy chủ đặt tại Việt Nam."
 
 #: server/services/landing-page.php:93
 msgid "Welcome to your self-hosted %s installation. The platform is running securely and is ready to manage your links, analytics, and integrations."
@@ -3818,11 +3818,11 @@ msgstr "Lược đồ cơ sở dữ liệu"
 
 #: server/services/system-status/diagnostic-checks.php:61
 msgid "PeakURL found schema changes or leftovers that still need the database upgrader."
-msgstr "PeakURL đã phát hiện các thay đổi lược đồ hoặc tàn dư vẫn cần công cụ nâng cấp cơ sở dữ liệu."
+msgstr "Link.org.vn đã phát hiện các thay đổi lược đồ hoặc tàn dư vẫn cần công cụ nâng cấp cơ sở dữ liệu."
 
 #: server/services/system-status/diagnostic-checks.php:62
 msgid "The PeakURL database schema matches the current release."
-msgstr "Lược đồ cơ sở dữ liệu PeakURL khớp với bản phát hành hiện tại."
+msgstr "Lược đồ cơ sở dữ liệu Link.org.vn khớp với bản phát hành hiện tại."
 
 #: server/services/system-status/diagnostic-checks.php:66
 msgid "PHP runtime version"
@@ -3830,11 +3830,11 @@ msgstr "Phiên bản môi trường thời gian chạy PHP"
 
 #: server/services/system-status/diagnostic-checks.php:71
 msgid "PeakURL is running on PHP %s (minimum supported version is 8.3.0)."
-msgstr "PeakURL đang chạy trên PHP %s (phiên bản tối thiểu được hỗ trợ là 8.3.0)."
+msgstr "Link.org.vn đang chạy trên PHP %s (phiên bản tối thiểu được hỗ trợ là 8.3.0)."
 
 #: server/services/system-status/diagnostic-checks.php:76
 msgid "PeakURL requires PHP 8.3.0 or higher. Your server is running PHP %s."
-msgstr "PeakURL yêu cầu PHP 8.3.0 trở lên. Máy chủ của bạn đang chạy PHP %s."
+msgstr "Link.org.vn yêu cầu PHP 8.3.0 trở lên. Máy chủ của bạn đang chạy PHP %s."
 
 #: server/services/system-status/diagnostic-checks.php:82
 msgid "Object cache"
@@ -5166,11 +5166,11 @@ msgstr "Đã cập nhật mới nhất"
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:511
 msgid "PeakURL %s is already on the latest version."
-msgstr "PeakURL %s đã ở phiên bản mới nhất."
+msgstr "Link.org.vn %s đã ở phiên bản mới nhất."
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:514
 msgid "PeakURL is already on the latest version."
-msgstr "PeakURL đã ở phiên bản mới nhất."
+msgstr "Link.org.vn đã ở phiên bản mới nhất."
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:518
 msgid "Update check failed"
@@ -5178,7 +5178,7 @@ msgstr "Kiểm tra bản cập nhật thất bại"
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:521
 msgid "PeakURL could not reach the update service."
-msgstr "PeakURL không thể kết nối với dịch vụ cập nhật."
+msgstr "Link.org.vn không thể kết nối với dịch vụ cập nhật."
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:534
 msgid "Credentials cleared"
@@ -5292,15 +5292,15 @@ msgstr "Cập nhật thất bại"
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:646
 msgid "PeakURL could not reinstall the latest version."
-msgstr "PeakURL không thể cài đặt lại phiên bản mới nhất."
+msgstr "Link.org.vn không thể cài đặt lại phiên bản mới nhất."
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:647
 msgid "PeakURL could not apply the update."
-msgstr "PeakURL không thể áp dụng bản cập nhật."
+msgstr "Link.org.vn không thể áp dụng bản cập nhật."
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:672
 msgid "PeakURL repaired the database schema. Review any remaining warnings below."
-msgstr "PeakURL đã sửa chữa lược đồ cơ sở dữ liệu. Hãy xem lại các cảnh báo còn lại bên dưới."
+msgstr "Link.org.vn đã sửa chữa lược đồ cơ sở dữ liệu. Hãy xem lại các cảnh báo còn lại bên dưới."
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:675
 msgid "The database schema is now current."
@@ -5314,7 +5314,7 @@ msgstr "Nâng cấp cơ sở dữ liệu thất bại"
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:682
 #: client/pages/dashboard/settings/components/tabs/pages/updates/helpers.ts:192
 msgid "PeakURL could not repair the database schema."
-msgstr "PeakURL không thể sửa chữa lược đồ cơ sở dữ liệu."
+msgstr "Link.org.vn không thể sửa chữa lược đồ cơ sở dữ liệu."
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:694
 msgid "Settings saved"
@@ -5379,11 +5379,11 @@ msgstr "bản cập nhật"
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:880
 msgid "PeakURL will restore the latest version and refresh the included files."
-msgstr "PeakURL sẽ khôi phục phiên bản mới nhất và làm mới các tệp đi kèm."
+msgstr "Link.org.vn sẽ khôi phục phiên bản mới nhất và làm mới các tệp đi kèm."
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:883
 msgid "PeakURL will install the latest version and refresh the included files."
-msgstr "PeakURL sẽ cài đặt phiên bản mới nhất và làm mới các tệp đi kèm."
+msgstr "Link.org.vn sẽ cài đặt phiên bản mới nhất và làm mới các tệp đi kèm."
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:889
 msgid "Reinstall latest version"
@@ -6227,7 +6227,7 @@ msgstr "Xóa thông tin đăng nhập MaxMind?"
 
 #: client/pages/dashboard/settings/components/tabs/pages/location/LocationDataTab.tsx:449
 msgid "The saved account ID and license key will be removed. Your downloaded location database and existing analytics will remain available. Future updates will automatically use PeakURL's verified database archive."
-msgstr "ID tài khoản và khóa cấp phép đã lưu sẽ bị xóa. Cơ sở dữ liệu vị trí đã tải xuống và các phân tích hiện có của bạn sẽ vẫn khả dụng. Các bản cập nhật trong tương lai sẽ tự động sử dụng kho lưu trữ cơ sở dữ liệu đã được xác minh của PeakURL."
+msgstr "ID tài khoản và khóa cấp phép đã lưu sẽ bị xóa. Cơ sở dữ liệu vị trí đã tải xuống và các phân tích hiện có của bạn sẽ vẫn khả dụng. Các bản cập nhật trong tương lai sẽ tự động sử dụng kho lưu trữ cơ sở dữ liệu đã được xác minh của Link.org.vn."
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:41
 msgid "Claude"
@@ -6741,7 +6741,7 @@ msgstr "Dịch vụ cập nhật không khả dụng"
 
 #: client/pages/dashboard/settings/components/tabs/pages/updates/helpers.ts:101
 msgid "PeakURL could not reach the update manifest."
-msgstr "PeakURL không thể tiếp cận tệp kê khai cập nhật."
+msgstr "Link.org.vn không thể tiếp cận tệp kê khai cập nhật."
 
 #: client/pages/dashboard/settings/components/tabs/pages/updates/helpers.ts:108
 msgid "Update Available"
@@ -6753,11 +6753,11 @@ msgstr "Link.org.vn %s hiện đã có sẵn"
 
 #: client/pages/dashboard/settings/components/tabs/pages/updates/helpers.ts:114
 msgid "A newer PeakURL version is ready to install when you are ready."
-msgstr "Phiên bản PeakURL mới hơn đã sẵn sàng để cài đặt khi bạn muốn."
+msgstr "Phiên bản Link.org.vn mới hơn đã sẵn sàng để cài đặt khi bạn muốn."
 
 #: client/pages/dashboard/settings/components/tabs/pages/updates/helpers.ts:117
 msgid "A newer PeakURL version is available, but this install cannot apply it automatically from the dashboard."
-msgstr "Đã có phiên bản PeakURL mới hơn, nhưng cài đặt này không thể tự động áp dụng từ bảng điều khiển."
+msgstr "Đã có phiên bản Link.org.vn mới hơn, nhưng cài đặt này không thể tự động áp dụng từ bảng điều khiển."
 
 #: client/pages/dashboard/settings/components/tabs/pages/updates/helpers.ts:126
 msgid "Ahead of release"
@@ -6765,7 +6765,7 @@ msgstr "Mới hơn bản phát hành"
 
 #: client/pages/dashboard/settings/components/tabs/pages/updates/helpers.ts:128
 msgid "PeakURL %s is newer than the published release"
-msgstr "PeakURL %s mới hơn bản phát hành đã công bố"
+msgstr "Link.org.vn %s mới hơn bản phát hành đã công bố"
 
 #: client/pages/dashboard/settings/components/tabs/pages/updates/helpers.ts:131
 msgid "The installed version is ahead of the version currently published on the release channel."
@@ -6793,7 +6793,7 @@ msgstr "Mới nhất"
 #: client/pages/dashboard/settings/components/tabs/pages/updates/helpers.ts:153
 #: client/pages/dashboard/settings/components/tabs/pages/updates/helpers.ts:170
 msgid "PeakURL %s is the latest version"
-msgstr "PeakURL %s là phiên bản mới nhất"
+msgstr "Link.org.vn %s là phiên bản mới nhất"
 
 #: client/pages/dashboard/settings/components/tabs/pages/updates/helpers.ts:157
 msgid "This site is already on the latest version. Reinstall the latest package if you need to restore packaged files."
@@ -6805,7 +6805,7 @@ msgstr "Trang web này đã ở phiên bản mới nhất, nhưng cài đặt n�
 
 #: client/pages/dashboard/settings/components/tabs/pages/updates/helpers.ts:173
 msgid "This site is already running the latest known PeakURL version."
-msgstr "Trang web này hiện đang chạy phiên bản PeakURL mới nhất đã biết."
+msgstr "Trang web này hiện đang chạy phiên bản Link.org.vn mới nhất đã biết."
 
 #: client/pages/dashboard/settings/components/tabs/pages/updates/helpers.ts:188
 msgid "Attention Needed"
@@ -6830,7 +6830,7 @@ msgstr "Lược đồ cơ sở dữ liệu đã là mới nhất"
 
 #: client/pages/dashboard/settings/components/tabs/pages/updates/helpers.ts:211
 msgid "PeakURL has no outstanding schema repairs for this release."
-msgstr "PeakURL không có sửa chữa lược đồ nào còn tồn đọng cho bản phát hành này."
+msgstr "Link.org.vn không có sửa chữa lược đồ nào còn tồn đọng cho bản phát hành này."
 
 #: client/pages/dashboard/settings/components/tabs/pages/updates/releaseProgress.ts:20
 msgid "Restoring the latest version"
@@ -6866,11 +6866,11 @@ msgstr "Link.org.vn đang chuẩn bị mọi thứ."
 
 #: client/pages/dashboard/settings/components/tabs/pages/updates/releaseProgress.ts:85
 msgid "PeakURL is downloading the update."
-msgstr "PeakURL đang tải xuống bản cập nhật."
+msgstr "Link.org.vn đang tải xuống bản cập nhật."
 
 #: client/pages/dashboard/settings/components/tabs/pages/updates/releaseProgress.ts:87
 msgid "PeakURL is applying the included files and content updates."
-msgstr "PeakURL đang áp dụng các tệp đi kèm và cập nhật nội dung."
+msgstr "Link.org.vn đang áp dụng các tệp đi kèm và cập nhật nội dung."
 
 #: client/pages/dashboard/settings/components/tabs/pages/updates/releaseProgress.ts:90
 msgid "PeakURL is finishing up and getting the dashboard ready."
@@ -6882,7 +6882,7 @@ msgstr "Lược đồ cơ sở dữ liệu"
 
 #: client/pages/dashboard/settings/components/tabs/pages/updates/components/DatabaseSchema.tsx:40
 msgid "Keep the database structure compatible with this PeakURL release."
-msgstr "Giữ cho cấu trúc cơ sở dữ liệu tương thích với bản phát hành PeakURL này."
+msgstr "Giữ cho cấu trúc cơ sở dữ liệu tương thích với bản phát hành Link.org.vn này."
 
 #: client/pages/dashboard/settings/components/tabs/pages/updates/components/DatabaseSchema.tsx:72
 msgid "Run Database Upgrade"
@@ -8737,7 +8737,7 @@ msgstr "Thời gian lưu trữ phân tích & thùng rác"
 
 #: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:121
 msgid "PeakURL Version Check"
-msgstr "Kiểm tra phiên bản PeakURL"
+msgstr "Kiểm tra phiên bản Link.org.vn"
 
 #: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:122
 msgid "Webhook Delivery & Health"
@@ -10320,7 +10320,7 @@ msgstr "Đang làm mới…"
 
 #: client/pages/dashboard/plugins/components/AddNewPluginsView/AddNewPluginsView.tsx:517
 msgid "Unable to connect to the PeakURL.org directory."
-msgstr "Không thể kết nối với PeakURL.org."
+msgstr "Không thể kết nối với Link.org.vn."
 
 #: client/pages/dashboard/plugins/components/AddNewPluginsView/AddNewPluginsView.tsx:520
 msgid "Could not retrieve published plugins from the official directory service. Please check your internet connection."
@@ -10779,7 +10779,7 @@ msgstr "Giấy phép MIT"
 
 #: client/pages/dashboard/about/Overview.tsx:62
 msgid "PeakURL is released under the MIT License. You can use it for personal or commercial work, read the source, and make changes to suit your installation."
-msgstr "PeakURL được phát hành theo Giấy phép MIT. Bạn có thể sử dụng cho mục đích cá nhân hoặc thương mại, đọc mã nguồn và sửa đổi để phù hợp với nhu cầu cài đặt của mình."
+msgstr "Link.org.vn được phát hành theo Giấy phép MIT. Bạn có thể sử dụng cho mục đích cá nhân hoặc thương mại, đọc mã nguồn và sửa đổi để phù hợp với nhu cầu cài đặt của mình."
 
 #: client/pages/dashboard/about/Overview.tsx:72
 msgid "Read the license"
@@ -12924,3 +12924,69 @@ msgstr "Thêm tiện ích mở rộng"
 #: server/services/brand.json:2
 msgid "Shorten, track, and own every link."
 msgstr "Rút gọn, theo dõi và làm chủ mọi liên kết."
+
+msgid "Email, username and password are required."
+msgstr "Vui lòng nhập email, tên đăng nhập và mật khẩu."
+
+msgid "We could not create your account. Please try again."
+msgstr "Chưa tạo được tài khoản. Vui lòng thử lại."
+
+msgid "Create account"
+msgstr "Tạo tài khoản"
+
+msgid "Short links you can trust"
+msgstr "Link ngắn đáng tin cậy"
+
+msgid "Create memorable short links and QR codes, then see every click in real time."
+msgstr "Tạo link ngắn dễ nhớ và mã QR, theo dõi từng lượt nhấp theo thời gian thực."
+
+msgid "Your links stay private"
+msgstr "Link của bạn là riêng tư"
+
+msgid "Only you can see the links you create and their statistics."
+msgstr "Chỉ bạn xem được các link mình tạo và số liệu thống kê của chúng."
+
+msgid "It takes less than a minute to get started."
+msgstr "Chưa tới một phút là bạn có thể bắt đầu."
+
+msgid "Full name"
+msgstr "Họ và tên"
+
+msgid "Nguyen Van A"
+msgstr "Nguyễn Văn A"
+
+msgid "you@example.com"
+msgstr "ban@vidu.vn"
+
+msgid "e.g. nguyenvana"
+msgstr "ví dụ: nguyenvana"
+
+msgid "At least 8 characters"
+msgstr "Ít nhất 8 ký tự"
+
+msgid "Creating account…"
+msgstr "Đang tạo tài khoản…"
+
+msgid "Already have an account?"
+msgstr "Đã có tài khoản?"
+
+msgid "Don’t have an account?"
+msgstr "Chưa có tài khoản?"
+
+msgid "Create one"
+msgstr "Đăng ký ngay"
+
+msgid "Too many accounts were created from your network recently. Please try again later."
+msgstr "Mạng của bạn vừa tạo quá nhiều tài khoản. Vui lòng thử lại sau."
+
+msgid "Account created."
+msgstr "Đã tạo tài khoản."
+
+msgid "You can create up to %d links every 24 hours. Please try again later."
+msgstr "Bạn có thể tạo tối đa %d link trong 24 giờ. Vui lòng thử lại sau."
+
+msgid "View Links Across Accounts"
+msgstr "Xem link của tài khoản khác"
+
+msgid "Also see short links created by other users. Without it, users only see their own links. Requires View Links."
+msgstr "Xem cả link rút gọn do người dùng khác tạo. Nếu không có quyền này, người dùng chỉ thấy link của mình. Cần quyền Xem link."

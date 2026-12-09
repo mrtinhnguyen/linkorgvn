@@ -184,6 +184,15 @@ class Roles {
 			'applicable_roles' => array( 'admin', 'editor' ),
 			'protected_roles'  => array(),
 		),
+		'view_any_link'        => array(
+			'requires'         => 'view_links',
+			'label'            => 'View Links Across Accounts',
+			'description'      => 'Also see short links created by other users. Without it, users only see their own links. Requires View Links.',
+			'group'            => 'links',
+			'group_label'      => 'Links',
+			'applicable_roles' => array( 'admin', 'editor' ),
+			'protected_roles'  => array(),
+		),
 		'edit_links'           => array(
 			'label'            => 'Edit Own Links',
 			'description'      => 'Edit short links owned by your account.',

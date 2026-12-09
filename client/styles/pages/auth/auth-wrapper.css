@@ -199,10 +199,6 @@
 	.auth-page-status-link {
 		@apply mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent;
 	}
-
-	.auth-page-powered {
-		@apply mt-6 flex justify-center;
-	}
 }
 
 @media (min-width: 640px) {

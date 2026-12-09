@@ -4,12 +4,7 @@ import { test, expect } from "@playwright/test";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import {
-	LogoIcon,
-	Logo,
-	PoweredBy,
-	Wordmark,
-} from "../../client/components/shared";
+import { LogoIcon, Logo, Wordmark } from "../../client/components/shared";
 
 const canonicalSvgPath = path.resolve(
 	import.meta.dirname,
@@ -80,7 +75,7 @@ test.describe("Stage 3.2 Brand Assets, LogoIcon & Vector Wordmark", () => {
 		expect(reactWordmarkHtml).toContain('aria-hidden="true"');
 	});
 
-	test("Logo renders the site-name wordmark and PoweredBy keeps the vector wordmark", () => {
+	test("Logo renders the Link.org.vn mark and site-name wordmark", () => {
 		const iconOnlyLogoHtml = renderToStaticMarkup(
 			React.createElement(Logo, { showName: false, size: "sm" })
 		);
@@ -100,38 +95,32 @@ test.describe("Stage 3.2 Brand Assets, LogoIcon & Vector Wordmark", () => {
 		expect(namedLogoHtml).toContain("logo-wordmark-text");
 		expect(namedLogoHtml).toContain("Link.org.vn");
 		expect(namedLogoHtml).not.toContain("<img");
-
-		const poweredByHtml = renderToStaticMarkup(
-			React.createElement(PoweredBy, { inverse: true })
-		);
-		expect(poweredByHtml).toContain("powered-by-inverse");
-		expect(poweredByHtml).toContain("powered-by-mark");
-		expect(poweredByHtml).toContain("powered-by-wordmark");
-		expect(poweredByHtml).toContain("var(--logo-foreground, #126e68)");
-		expect(poweredByHtml).not.toContain("<img");
+		expect(namedLogoHtml).not.toContain("PeakURL");
 	});
 
-	test("default light and dark SVG favicons match the compact transparent Compression mark", () => {
-		const lightFavicon = fs.readFileSync(
+	test("default SVG favicons use the Link.org.vn mark", () => {
+		const mark = fs.readFileSync(
 			path.resolve(
 				import.meta.dirname,
-				"../../server/public/default-favicon-light.svg"
-			),
-			"utf8"
-		);
-		const darkFavicon = fs.readFileSync(
-			path.resolve(
-				import.meta.dirname,
-				"../../server/public/default-favicon-dark.svg"
+				"../../client/assets/brand/linkorgvn-mark.svg"
 			),
 			"utf8"
 		);
 
-		expect(lightFavicon).toContain('viewBox="18.5 19 59 59"');
-		expect(lightFavicon).toContain('fill="#126e68"');
-		expect(lightFavicon).toContain('fill="#17373b"');
-		expect(darkFavicon).toContain('viewBox="18.5 19 59 59"');
-		expect(darkFavicon).toContain('fill="#83dccc"');
-		expect(darkFavicon).toContain('fill="#ffffff"');
+		for (const name of [
+			"default-favicon.svg",
+			"default-favicon-light.svg",
+			"default-favicon-dark.svg",
+		]) {
+			const favicon = fs.readFileSync(
+				path.resolve(import.meta.dirname, "../../server/public", name),
+				"utf8"
+			);
+			expect(favicon).toBe(mark);
+		}
+
+		expect(mark).toContain('viewBox="0 0 64 64"');
+		expect(mark).toContain('fill="#0B4FA0"');
+		expect(mark).toContain('fill="#FFC20E"');
 	});
 });

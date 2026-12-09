@@ -217,48 +217,6 @@
 		@apply border-nav-selected-border bg-nav-selected-ink/10 text-nav-selected-ink;
 	}
 
-	.dashboard-sidebar-footer {
-		@apply shrink-0 space-y-0.5 border-t border-sidebar-border/80 px-3 py-1.5;
-	}
-
-	.dashboard-sidebar-about-panel {
-		@apply max-h-0 overflow-hidden opacity-0 transition-[max-height,opacity] duration-200 ease-in-out motion-reduce:transition-none;
-	}
-
-	.dashboard-sidebar-about-panel-open {
-		@apply max-h-40 opacity-100;
-	}
-
-	.dashboard-sidebar-about-panel-list {
-		@apply space-y-0.5 pb-1;
-	}
-
-	.dashboard-sidebar-about-link {
-		@apply flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-text-muted transition-colors hover:bg-sidebar-hover hover:text-heading focus:outline-none focus-visible:ring-2 focus-visible:ring-accent;
-	}
-
-	.dashboard-sidebar-about-link-active {
-		@apply bg-nav-selected text-nav-selected-ink ring-1 ring-inset ring-nav-selected-border shadow-2xs;
-	}
-
-	.dashboard-sidebar-about-link-active:hover {
-		@apply bg-nav-selected text-nav-selected-ink;
-	}
-
-	.dashboard-sidebar-about-link-icon {
-		@apply shrink-0;
-	}
-
-	.dashboard-sidebar-about-link-label {
-		@apply min-w-0 flex-1 whitespace-nowrap overflow-hidden text-start motion-safe:transition-opacity motion-safe:duration-200 ease-in-out;
-		max-width: 160px;
-		opacity: 1;
-	}
-
-	.dashboard-sidebar-about-link-meta {
-		@apply shrink-0 opacity-40;
-	}
-
 	@media (min-width: 1024px) {
 		.dashboard-sidebar,
 		html[dir="rtl"] .dashboard-sidebar {
@@ -396,8 +354,7 @@
 			display: block;
 		}
 
-		.dashboard-sidebar-collapsed .dashboard-sidebar-submenu-open,
-		.dashboard-sidebar-collapsed .dashboard-sidebar-about-panel-open {
+		.dashboard-sidebar-collapsed .dashboard-sidebar-submenu-open {
 			@apply fixed z-50 my-0 max-h-[50dvh] w-48 overflow-auto rounded-xl border border-stroke bg-surface p-1.5 shadow-xl;
 			inset-inline-start: calc(var(--dashboard-sidebar-width) - 0.25rem);
 		}
@@ -407,17 +364,12 @@
 			@apply font-semibold text-accent;
 		}
 
-		.dashboard-sidebar-collapsed .dashboard-sidebar-submenu-list,
-		.dashboard-sidebar-collapsed .dashboard-sidebar-about-panel-list {
+		.dashboard-sidebar-collapsed .dashboard-sidebar-submenu-list {
 			@apply m-0 border-0 p-0;
 		}
 
 		.dashboard-sidebar-collapsed .dashboard-sidebar-submenu-list::before {
 			display: none;
-		}
-
-		.dashboard-sidebar-collapsed .dashboard-sidebar-about-panel-open {
-			bottom: 0.25rem;
 		}
 
 		@supports (top: anchor(top)) {

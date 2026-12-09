@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "react-router";
 import { AlertCircle, CheckCircle2, Info, TriangleAlert } from "lucide-react";
 
@@ -8,7 +8,6 @@ import { cn } from "@/shared/formatting";
 import { isRelativeUrl, sanitizeUrl } from "@/shared/links";
 
 import type { AdminNoticeItem, NoticeActionProps, NoticeTone } from "../types";
-import UpdateDetailsModal from "./UpdateDetailsModal";
 
 const NOTICE_STYLES = {
 	error: {
@@ -32,6 +31,12 @@ const NOTICE_STYLES = {
 		icon: Info,
 	},
 };
+
+/**
+ * Upstream release notices are hidden because this fork does not install
+ * upstream releases from the dashboard.
+ */
+const HIDDEN_NOTICE_IDS = new Set(["update_available"]);
 
 function isNoticeTone(value: unknown): value is NoticeTone {
 	return (
@@ -76,32 +81,9 @@ export const AdminNotices = () => {
 	const direction = isRtl ? "rtl" : "ltr";
 	const { data } = useGetAdminNoticesQuery(undefined);
 	const items = data?.data?.items;
-	const notices = items ?? [];
-	const [updateModalOpen, setUpdateModalOpen] = useState(false);
-
-	const handleNoticeClick = useCallback(
-		(e: React.MouseEvent<HTMLDivElement>) => {
-			const target = e.target as HTMLElement;
-			// Handle legacy <a> tags from older translations or cached responses
-			const anchor = target.closest("a");
-			if (
-				anchor &&
-				anchor.href &&
-				anchor.href.includes("peakurl.org/release-notes")
-			) {
-				e.preventDefault();
-				setUpdateModalOpen(true);
-				return;
-			}
-
-			// Handle the new <button> element
-			const button = target.closest("button.js-update-details-trigger");
-			if (button) {
-				e.preventDefault();
-				setUpdateModalOpen(true);
-			}
-		},
-		[]
+	const notices = (items ?? []).filter(
+		(notice: AdminNoticeItem) =>
+			!HIDDEN_NOTICE_IDS.has(String(notice?.id ?? ""))
 	);
 
 	const noticesRef = useRef<HTMLDivElement | null>(null);
@@ -170,37 +152,7 @@ export const AdminNotices = () => {
 									<div className="dashboard-notice-icon">
 										<Icon size={18} />
 									</div>
-									<div
-										role="presentation"
-										className="dashboard-notice-copy"
-										onClick={handleNoticeClick}
-										onKeyDown={(event) => {
-											if (
-												"Enter" === event.key ||
-												" " === event.key
-											) {
-												const target =
-													event.target as HTMLElement;
-												const anchor =
-													target.closest("a");
-												const isReleaseNotesAnchor =
-													anchor &&
-													anchor.href &&
-													anchor.href.includes(
-														"peakurl.org/release-notes"
-													);
-												if (
-													isReleaseNotesAnchor ||
-													target.closest(
-														"button.js-update-details-trigger"
-													)
-												) {
-													event.preventDefault();
-													setUpdateModalOpen(true);
-												}
-											}
-										}}
-									>
+									<div className="dashboard-notice-copy">
 										{notice?.title ? (
 											<p className="dashboard-notice-title">
 												{notice.title}
@@ -226,11 +178,6 @@ export const AdminNotices = () => {
 					);
 				})}
 			</div>
-
-			<UpdateDetailsModal
-				open={updateModalOpen}
-				setOpen={setUpdateModalOpen}
-			/>
 		</>
 	);
 };

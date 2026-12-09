@@ -17,12 +17,4 @@
 		text-align: start;
 		unicode-bidi: plaintext;
 	}
-
-	.import-api-actions {
-		@apply mt-4;
-	}
-
-	.import-api-button-icon {
-		@apply h-3.5 w-3.5;
-	}
 }

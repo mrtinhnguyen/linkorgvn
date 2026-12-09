@@ -102,7 +102,8 @@ export const userApi = baseApi.injectEndpoints({
 				method: "POST",
 				body,
 			}),
-			invalidatesTags: USER_LIST_TAGS,
+			invalidatesTags: (result, error) =>
+				error ? [] : [...USER_LIST_TAGS, ...USER_PROFILE_TAGS],
 		}),
 		verifyEmail: build.mutation<
 			ApiDataResponse<UnknownBodyPayload>,

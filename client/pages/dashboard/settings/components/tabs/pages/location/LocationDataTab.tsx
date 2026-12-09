@@ -9,7 +9,6 @@ import {
 } from "lucide-react";
 
 import { Button, ConfirmDialog, Input, Skeleton } from "@/components";
-import { DocumentationLink } from "@/pages/dashboard/settings/components/DocumentationLink";
 import { SectionTitle } from "@/pages/dashboard/settings/components/SectionTitle";
 import { __ } from "@/i18n";
 import { isDocumentRtl } from "@/i18n/direction";
@@ -152,21 +151,9 @@ function LocationDataTab({
 					<StateCard
 						icon={AlertCircle}
 						title={__("MaxMind credentials recommended")}
-						description={
-							<span>
-								{__(
-									"PeakURL works out of the box using your local database. To keep location stats accurate as IP allocations shift, add your MaxMind credentials below so the weekly background job can automatically fetch updates."
-								)}{" "}
-								<a
-									href="https://go.peakurl.org/028e82"
-									target="_blank"
-									rel="noopener noreferrer"
-									className="underline font-medium hover:opacity-100"
-								>
-									{__("Setup guide")}
-								</a>
-							</span>
-						}
+						description={__(
+							"PeakURL works out of the box using your local database. To keep location stats accurate as IP allocations shift, add your MaxMind credentials below so the weekly background job can automatically fetch updates."
+						)}
 						variant="warning"
 					/>
 				);
@@ -281,10 +268,6 @@ function LocationDataTab({
 							)}
 						</p>
 					</div>
-					<DocumentationLink
-						href="https://go.peakurl.org/028e82"
-						label={__("How to get credentials")}
-					/>
 				</div>
 
 				{isPending ? (

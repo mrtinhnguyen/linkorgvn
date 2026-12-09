@@ -127,20 +127,6 @@ function getRouteTargets(
 			isAllowed: Boolean(capabilities.canManageUsers),
 		}),
 		createRouteTarget({
-			id: "about",
-			href: "/dashboard/about",
-			label: __("About PeakURL"),
-			description: __("About"),
-			section: "pages",
-			terms: [
-				__("About"),
-				__("About PeakURL"),
-				"about",
-				"version",
-				"peakurl",
-			],
-		}),
-		createRouteTarget({
 			id: "settings-general",
 			href: "/dashboard/settings/general",
 			label: __("General Settings"),
@@ -271,22 +257,6 @@ function getRouteTargets(
 				"redis",
 			],
 			isAllowed: Boolean(capabilities.canManagePerformance),
-		}),
-		createRouteTarget({
-			id: "settings-updates",
-			href: "/dashboard/settings/updates",
-			label: __("Updates"),
-			description: __("Settings"),
-			section: "pages",
-			terms: [
-				__("Updates"),
-				"updates",
-				"update",
-				"updater",
-				"release",
-				"upgrade",
-			],
-			isAllowed: Boolean(capabilities.canManageUpdates),
 		}),
 		createRouteTarget({
 			id: "users",

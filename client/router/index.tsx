@@ -4,7 +4,6 @@ import { Navigate, Outlet, Route, Routes, useLocation } from "react-router";
 import { useScrollToTop, useAdminAccess } from "@/hooks";
 import {
 	ActivityPage,
-	AboutPage,
 	AppLayout,
 	DashboardPage,
 	ExportPage,
@@ -13,6 +12,7 @@ import {
 	ImportTabPage,
 	LinksPage,
 	LoginPage,
+	RegisterPage,
 	NotFoundPage,
 	PluginAdminPageView,
 	PluginsPage,
@@ -160,6 +160,7 @@ function AppRouter() {
 					element={<Navigate replace to="/dashboard" />}
 				/>
 				<Route path="/login" element={<LoginPage />} />
+				<Route path="/register" element={<RegisterPage />} />
 				<Route
 					path="/oauth/authorize"
 					element={<OAuthConsentRoute />}
@@ -174,7 +175,10 @@ function AppRouter() {
 				/>
 				<Route path="/dashboard" element={<AppLayoutRoute />}>
 					<Route index element={<DashboardPage />} />
-					<Route path="about" element={<AboutPage />} />
+					<Route
+						path="about"
+						element={<Navigate replace to="/dashboard" />}
+					/>
 					<Route path="links" element={<LinksPage />} />
 					<Route path="tools" element={<ToolsLayoutRoute />}>
 						<Route index element={<ToolsIndexRoute />} />

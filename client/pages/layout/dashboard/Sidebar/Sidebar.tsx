@@ -1,14 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
 import { Link, useLocation } from "react-router";
-import {
-	ChevronDown,
-	X,
-	Info,
-	Heart,
-	Coffee,
-	ExternalLink,
-} from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 
 import type { NavigationItem } from "@/pages/dashboard/navigation";
 import {
@@ -21,7 +14,6 @@ import { useActiveIndicator, useAdminAccess } from "@/hooks";
 import { Logo } from "@/components";
 import { isDocumentRtl } from "@/i18n/direction";
 import { __ } from "@/i18n";
-import { SPONSOR_URL } from "@/constants";
 import { cn, formatCount } from "@/shared/formatting";
 
 import type { SidebarProps } from "../types";
@@ -68,19 +60,6 @@ const getLinkBadgeClassName = (isActive: boolean): string =>
 	cn(
 		"dashboard-sidebar-link-badge",
 		isActive && "dashboard-sidebar-link-badge-active"
-	);
-
-const getAboutPanelClassName = (isOpen: boolean): string =>
-	cn(
-		"dashboard-sidebar-about-panel",
-		isOpen && "dashboard-sidebar-about-panel-open"
-	);
-
-const getAboutLinkClassName = (isActive: boolean): string =>
-	cn(
-		"dashboard-sidebar-about-link",
-		isActive &&
-			"dashboard-sidebar-about-link-active navigation-active-indicator"
 	);
 
 function matchesNavigationPath(pathname: string, basePath: string | undefined) {
@@ -201,7 +180,6 @@ export const Sidebar = ({
 	onToggleCollapse,
 }: SidebarProps) => {
 	const isRtl = isDocumentRtl();
-	const direction = isRtl ? "rtl" : "ltr";
 	const location = useLocation();
 	const pathname = location.pathname.replace(/\/+$/, "") || "/";
 	const closeButton = useRef<HTMLButtonElement>(null);
@@ -235,8 +213,6 @@ export const Sidebar = ({
 	const [openSections, setOpenSections] = useState<Record<string, boolean>>(
 		{}
 	);
-	const [isAboutOpen, setIsAboutOpen] = useState(false);
-	const aboutRef = useRef<HTMLDivElement>(null);
 	const desktopTrack = useRef<HTMLDivElement>(null);
 	const desktopIndicator = useRef<HTMLSpanElement>(null);
 	const mobileTrack = useRef<HTMLDivElement>(null);
@@ -258,22 +234,6 @@ export const Sidebar = ({
 		isRail,
 		indicatorPosition
 	);
-
-	// Close when clicking anywhere outside the about panel
-	useEffect(() => {
-		if (!isAboutOpen) return;
-		const handler = (event: MouseEvent) => {
-			if (
-				aboutRef.current &&
-				event.target instanceof Node &&
-				!aboutRef.current.contains(event.target)
-			) {
-				setIsAboutOpen(false);
-			}
-		};
-		document.addEventListener("mousedown", handler);
-		return () => document.removeEventListener("mousedown", handler);
-	}, [isAboutOpen]);
 
 	const Panel = isDesktop ? "aside" : DialogPanel;
 	const sidebar = (
@@ -426,95 +386,6 @@ export const Sidebar = ({
 					})}
 				</div>
 			</nav>
-
-			<div ref={aboutRef} className="dashboard-sidebar-footer">
-				<div
-					className={getAboutPanelClassName(isAboutOpen)}
-					inert={!isAboutOpen}
-				>
-					<div className="dashboard-sidebar-about-panel-list">
-						<Link
-							to={`${base}/about`}
-							aria-current={
-								pathname === `${base}/about`
-									? "page"
-									: undefined
-							}
-							onClick={onMobileClose}
-							className={getAboutLinkClassName(
-								pathname === `${base}/about`
-							)}
-						>
-							<Info
-								size={15}
-								className="dashboard-sidebar-about-link-icon"
-							/>
-							<span className="dashboard-sidebar-about-link-label">
-								{__("About PeakURL")}
-							</span>
-						</Link>
-						<a
-							href={SPONSOR_URL}
-							target="_blank"
-							rel="noreferrer"
-							className="dashboard-sidebar-about-link"
-							dir={direction}
-						>
-							<Heart
-								size={15}
-								className="dashboard-sidebar-about-link-icon"
-							/>
-							<span className="dashboard-sidebar-about-link-label">
-								{__("Sponsor")}
-							</span>
-							<ExternalLink
-								size={12}
-								className="dashboard-sidebar-about-link-meta"
-							/>
-						</a>
-						<a
-							href="https://buymeacoffee.com/PeakURL"
-							target="_blank"
-							rel="noreferrer"
-							className="dashboard-sidebar-about-link"
-							dir={direction}
-						>
-							<Coffee
-								size={15}
-								className="dashboard-sidebar-about-link-icon"
-							/>
-							<span className="dashboard-sidebar-about-link-label">
-								{__("Buy Me a Coffee")}
-							</span>
-							<ExternalLink
-								size={12}
-								className="dashboard-sidebar-about-link-meta"
-							/>
-						</a>
-					</div>
-				</div>
-
-				<button
-					type="button"
-					onClick={() => setIsAboutOpen((prev) => !prev)}
-					aria-expanded={isAboutOpen}
-					className={getSectionToggleClassName(isAboutOpen)}
-					dir={direction}
-					title={isRail ? __("About PeakURL") : undefined}
-				>
-					<Info
-						size={18}
-						className={getSectionIconClassName(isAboutOpen)}
-					/>
-					<span className="dashboard-sidebar-section-label">
-						{__("About PeakURL")}
-					</span>
-					<ChevronDown
-						size={16}
-						className={getSectionCaretClassName(isAboutOpen)}
-					/>
-				</button>
-			</div>
 		</Panel>
 	);
 	if (isDesktop) return sidebar;

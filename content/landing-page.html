@@ -1,172 +1,455 @@
 <!doctype html>
-<html lang="en-US" dir="ltr" data-status-theme="auto">
+<html lang="vi" dir="ltr">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>PeakURL - Open-Source Self-Hosted URL Shortener</title>
-	<meta name="description" content="PeakURL is an open-source, self-hosted URL shortener built for speed, privacy, and control.">
+	<title>Link.org.vn - Rút gọn liên kết, mã QR và thống kê lượt nhấp</title>
+	<meta name="description" content="Link.org.vn là nền tảng rút gọn liên kết cho người Việt: tạo link ngắn dễ nhớ, mã QR, thống kê lượt nhấp theo thời gian thực, máy chủ đặt tại Việt Nam.">
+	<meta name="theme-color" content="#0B4FA0">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 	<style>
-		{{peakurl_brand_styles}}
+		:root {
+			--brand: #0B4FA0;
+			--brand-strong: #083A78;
+			--brand-soft: #E8F0FB;
+			--accent: #FFC20E;
+			--bg: #FFFFFF;
+			--bg-alt: #F5F8FC;
+			--surface: #FFFFFF;
+			--text: #33415C;
+			--heading: #0F1B2D;
+			--muted: #64748B;
+			--border: #E2E8F0;
+			--shadow: 0 1px 2px rgba(15, 27, 45, .06), 0 12px 32px rgba(15, 27, 45, .08);
+			--radius: 16px;
+			color-scheme: light dark;
+		}
+		@media (prefers-color-scheme: dark) {
+			:root {
+				--brand: #4C8EE6;
+				--brand-strong: #7AAEF0;
+				--brand-soft: #14243A;
+				--bg: #0B1220;
+				--bg-alt: #0F1829;
+				--surface: #131D30;
+				--text: #C4CFDF;
+				--heading: #F1F5FB;
+				--muted: #8C9AB0;
+				--border: #22314A;
+				--shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px rgba(0, 0, 0, .35);
+			}
+		}
 		*, *::before, *::after { box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
 		body {
 			margin: 0;
-			min-height: 100vh;
-			display: flex;
-			flex-direction: column;
-			background: var(--background);
+			background: var(--bg);
 			color: var(--text);
-			font: 1rem/1.6 system-ui, sans-serif;
+			font: 1.0625rem/1.65 "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif;
+			-webkit-font-smoothing: antialiased;
 		}
-		.page-width { width: min(72rem, 100% - 2 * clamp(1rem, 4vw, 3rem)); margin-inline: auto; }
-		.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
-		.header-content, .header-actions, .site-links, .brand-logo, .actions, .integration-links {
-			display: flex;
-			flex-wrap: wrap;
-			align-items: center;
-		}
-		.header-content { justify-content: space-between; gap: 0.5rem 1.75rem; padding-block: 1rem; }
-		.header-actions { gap: 0.75rem 1.25rem; margin-inline-start: auto; }
-		.status-theme-toggle {
-			display: grid;
-			place-items: center;
-			flex: none;
-			width: 40px;
-			height: 40px;
-			padding: 0;
-			border: 1px solid var(--border);
-			border-radius: 12px;
-			background: var(--surface);
-			color: var(--text-heading);
-			cursor: pointer;
-			transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
-		}
-		.status-theme-toggle:hover { border-color: var(--border-strong); background: var(--surface-muted); }
-		.status-theme-toggle:active { transform: scale(0.95); }
-		.status-theme-toggle:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-		.status-theme-icon-moon, html[data-status-theme="dark"] .status-theme-icon-sun { display: none; }
-		html[data-status-theme="dark"] .status-theme-icon-moon { display: block; }
-		@media (prefers-color-scheme: dark) {
-			html[data-status-theme="auto"] .status-theme-icon-sun { display: none; }
-			html[data-status-theme="auto"] .status-theme-icon-moon { display: block; }
-		}
-		.brand-logo { gap: 0.6rem; color: var(--text-heading); text-decoration: none; }
-		.brand-logo svg { display: block; }
-		.brand-logo .brand-wordmark { width: auto; height: 1.4rem; }
-		.site-links, .integration-links { gap: 0.4rem 1.25rem; }
-		a { color: var(--primary); text-underline-offset: 0.2em; }
-		a:hover { color: var(--primary-hover); }
-		a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; border-radius: 4px; }
-		.site-links a, .integration-links a { font-size: 0.9rem; font-weight: 600; }
-		.site-links a { color: var(--text-muted); text-decoration: none; }
-		.site-links a:hover { text-decoration: underline; color: var(--text-heading); }
-		main { flex: 1; }
-		.hero { border-bottom: 1px solid var(--border); }
-		.hero-layout {
-			display: grid;
-			grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-			align-items: center;
-			gap: clamp(1.5rem, 5vw, 4rem);
-			padding-block: clamp(3rem, 8vw, 7rem);
-		}
-		.eyebrow { margin: 0 0 0.75rem; color: var(--primary); font-size: 0.875rem; font-weight: 700; }
-		h1, h2 { margin: 0; color: var(--text-heading); line-height: 1.15; }
-		h1 { font-size: clamp(2.25rem, 5.5vw, 4.25rem); letter-spacing: -0.05em; text-wrap: balance; }
-		h2 { font-size: 1.25rem; letter-spacing: -0.02em; }
-		.lead, .customize p { color: var(--text-muted); max-width: 58ch; }
-		.lead { margin-block: 1.2rem 1.65rem; overflow-wrap: anywhere; }
-		.actions { gap: 0.75rem; }
-		.action {
-			display: inline-flex;
-			justify-content: center;
-			padding: 0.65rem 1rem;
-			min-height: 44px;
-			border: 1px solid var(--border);
-			border-radius: 0.55rem;
-			background: var(--surface);
-			color: var(--text-heading);
-			font-size: 0.925rem;
-			font-weight: 650;
-			text-decoration: none;
-			text-align: center;
-		}
-		.action:hover { background: var(--surface-muted); color: var(--text-heading); }
-		.action-primary { background: var(--primary); color: var(--primary-foreground); border-color: transparent; }
-		.action-primary:hover { background: var(--primary-hover); color: var(--primary-foreground); }
-		.hero-artwork { display: block; width: min(100%, 24rem); height: auto; margin-inline: auto; }
-		.details {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-			gap: clamp(1.5rem, 5vw, 4rem);
-			padding-block: clamp(2rem, 5vw, 3.5rem);
-		}
-		.integration-links { margin-block-start: 0.9rem; }
-		.customize p { font-size: 0.925rem; margin-block: 0.6rem 0.8rem; }
-		.customize code {
-			display: inline-block;
-			padding: 0.35rem 0.6rem;
-			border-radius: 0.35rem;
-			background: var(--surface-raised);
-			border: 1px solid var(--border);
-			font-size: 0.85rem;
-			overflow-wrap: anywhere;
-		}
-		.footer { border-top: 1px solid var(--border); text-align: center; padding-block: 1.25rem; }
-		@media (max-width: 48rem) {
-			.hero-layout, .details { grid-template-columns: minmax(0, 1fr); }
-			.hero-artwork { width: min(68%, 15rem); margin-inline: 0 auto; }
-		}
+		a { color: var(--brand); }
+		h1, h2, h3 { color: var(--heading); line-height: 1.2; margin: 0; letter-spacing: -0.02em; }
+		p { margin: 0; }
+		.wrap { width: min(72rem, 100% - 2 * clamp(1rem, 4vw, 2.5rem)); margin-inline: auto; }
+		.skip { position: absolute; left: -999px; }
+		.skip:focus { left: 1rem; top: 1rem; z-index: 10; background: var(--surface); padding: .5rem 1rem; border-radius: 8px; }
+		:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+		/* Header */
+		.site-header { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+		.header-row { display: flex; align-items: center; gap: 1.5rem; min-height: 68px; }
+		.brand-logo { display: inline-flex; align-items: center; gap: .6rem; color: var(--heading); text-decoration: none; }
+		.brand-logo svg { display: block; border-radius: 9px; }
+		.brand-logo .brand-name { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+		.nav { display: flex; gap: 1.5rem; margin-inline-start: auto; }
+		.nav a { color: var(--text); text-decoration: none; font-weight: 500; font-size: .98rem; }
+		.nav a:hover { color: var(--brand); }
+		.header-actions { display: flex; gap: .6rem; align-items: center; }
+		.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .7rem 1.25rem; border-radius: 12px; font-weight: 600; font-size: 1rem; text-decoration: none; border: 1px solid transparent; transition: transform .15s ease, background-color .2s ease, border-color .2s ease; white-space: nowrap; }
+		.btn:active { transform: scale(.98); }
+		.btn-primary { background: var(--brand); color: #fff; }
+		.btn-primary:hover { background: var(--brand-strong); }
+		.btn-ghost { color: var(--heading); border-color: var(--border); background: var(--surface); }
+		.btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
+		.btn-lg { padding: .9rem 1.6rem; font-size: 1.06rem; }
+		@media (max-width: 860px) { .nav { display: none; } .header-actions { margin-inline-start: auto; } }
+		@media (max-width: 420px) { .header-actions .btn-ghost { display: none; } }
+
+		/* Hero */
+		.hero { padding: clamp(3rem, 8vw, 6rem) 0 clamp(3rem, 7vw, 5rem); background: radial-gradient(60rem 30rem at 85% -10%, var(--brand-soft), transparent 70%); }
+		.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+		.eyebrow { display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .8rem; border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-weight: 600; font-size: .9rem; }
+		.eyebrow::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); }
+		.hero h1 { margin-top: 1.2rem; font-size: clamp(2.3rem, 5.2vw, 3.6rem); font-weight: 800; }
+		.hero h1 span { color: var(--brand); }
+		.hero .lead { margin-top: 1.2rem; font-size: clamp(1.08rem, 2vw, 1.22rem); color: var(--muted); max-width: 34rem; }
+		.hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+		.hero-points { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin: 1.8rem 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .95rem; }
+		.hero-points li::before { content: "✓"; color: var(--brand); font-weight: 700; margin-inline-end: .4rem; }
+		@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+
+		/* Product mock */
+		.mock { min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; box-shadow: var(--shadow); padding: 1.4rem; }
+		.mock-label { font-size: .82rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+		.mock-input { margin-top: .5rem; padding: .8rem 1rem; border: 1px solid var(--border); border-radius: 12px; color: var(--muted); font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: var(--bg-alt); }
+		.mock-result { margin-top: 1rem; display: flex; align-items: center; gap: 1rem; padding: 1rem; border-radius: 14px; background: var(--brand-soft); }
+		.mock-short { font-weight: 700; color: var(--brand); font-size: 1.15rem; }
+		.mock-sub { color: var(--muted); font-size: .88rem; }
+		.mock-qr { margin-inline-start: auto; width: 64px; height: 64px; border-radius: 10px; background: #fff; padding: 6px; flex: none; }
+		.mock-stats { margin-top: 1.2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+		.stat { padding: .8rem; border: 1px solid var(--border); border-radius: 12px; }
+		.stat b { display: block; color: var(--heading); font-size: 1.25rem; }
+		.stat span { color: var(--muted); font-size: .82rem; }
+		.bars { margin-top: 1.2rem; display: flex; align-items: flex-end; gap: 6px; height: 88px; }
+		.bars i { flex: 1; border-radius: 6px 6px 2px 2px; background: linear-gradient(var(--brand), color-mix(in srgb, var(--brand) 55%, transparent)); }
+		.bars i:nth-child(9) { background: var(--accent); }
+
+		/* Sections */
+		section { scroll-margin-top: 80px; }
+		.section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+		.section-alt { background: var(--bg-alt); }
+		.section-head { max-width: 44rem; margin-bottom: clamp(2rem, 5vw, 3rem); }
+		.section-head.center { margin-inline: auto; text-align: center; }
+		.kicker { color: var(--brand); font-weight: 700; font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; }
+		.section-head h2 { margin-top: .6rem; font-size: clamp(1.8rem, 3.6vw, 2.5rem); font-weight: 800; }
+		.section-head p { margin-top: .9rem; color: var(--muted); font-size: 1.1rem; }
+
+		.trust { border-block: 1px solid var(--border); padding: 1.3rem 0; }
+		.trust ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem 2.4rem; margin: 0; padding: 0; list-style: none; font-weight: 600; color: var(--heading); font-size: .98rem; }
+		.trust li { display: inline-flex; align-items: center; gap: .55rem; }
+		.trust svg { color: var(--brand); flex: none; }
+
+		.grid { display: grid; gap: 1.2rem; }
+		.grid-4 { grid-template-columns: repeat(4, 1fr); }
+		.grid-3 { grid-template-columns: repeat(3, 1fr); }
+		.grid-2 { grid-template-columns: repeat(2, 1fr); }
+		@media (max-width: 980px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } .grid-3 { grid-template-columns: 1fr; } }
+		@media (max-width: 620px) { .grid-4, .grid-2 { grid-template-columns: 1fr; } }
+
+		.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
+		.card h3 { font-size: 1.12rem; font-weight: 700; margin-top: 1rem; }
+		.card p { margin-top: .5rem; color: var(--muted); font-size: .98rem; }
+		.icon { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); }
+
+		.usecase { display: flex; gap: 1rem; align-items: flex-start; }
+		.usecase .icon { flex: none; }
+		.usecase h3 { margin-top: 0; }
+
+		.steps { counter-reset: step; }
+		.step { position: relative; padding-top: 3.6rem; }
+		.step::before { counter-increment: step; content: counter(step); position: absolute; top: 1.5rem; left: 1.5rem; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: #fff; font-weight: 700; }
+		.step h3 { margin-top: 1.4rem; }
+
+		.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+		@media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+		.checks { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; gap: 1rem; }
+		.checks li { display: flex; gap: .8rem; }
+		.checks li::before { content: ""; flex: none; margin-top: .3rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 70% no-repeat; }
+		.checks b { color: var(--heading); }
+		.shield { aspect-ratio: 1; max-width: 360px; margin-inline: auto; border-radius: 32px; display: grid; place-items: center; background: radial-gradient(circle at 30% 20%, var(--brand-soft), transparent 60%), var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); }
+
+		.faq { max-width: 50rem; margin-inline: auto; display: grid; gap: .8rem; }
+		.faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem 1.3rem; }
+		.faq summary { cursor: pointer; font-weight: 650; color: var(--heading); list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+		.faq summary::-webkit-details-marker { display: none; }
+		.faq summary::after { content: "+"; color: var(--brand); font-size: 1.4rem; line-height: 1; }
+		.faq details[open] summary::after { content: "–"; }
+		.faq details p { margin-top: .8rem; color: var(--muted); }
+
+		.cta { background: linear-gradient(135deg, #0B4FA0, #07325f); color: #fff; border-radius: 28px; padding: clamp(2.5rem, 6vw, 4rem); display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; position: relative; overflow: hidden; }
+		.cta h2 { color: #fff; font-size: clamp(1.8rem, 3.5vw, 2.4rem); font-weight: 800; }
+		.cta p { margin-top: .8rem; color: rgba(255, 255, 255, .82); font-size: 1.1rem; max-width: 36rem; }
+		.cta .btn-primary { background: #fff; color: #0B4FA0; }
+		.cta .btn-primary:hover { background: var(--accent); color: #0F1B2D; }
+		.cta .btn-ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .45); }
+		.cta .btn-ghost:hover { border-color: #fff; color: #fff; }
+		.cta-actions { display: flex; flex-wrap: wrap; gap: .8rem; position: relative; }
+		.cta-mark { position: absolute; right: -60px; bottom: -80px; width: 300px; opacity: .08; }
+		@media (max-width: 780px) { .cta { grid-template-columns: 1fr; } }
+
+		.footer { border-top: 1px solid var(--border); padding: 2.5rem 0; color: var(--muted); font-size: .95rem; }
+		.footer-row { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; }
+		.footer nav { display: flex; flex-wrap: wrap; gap: 1.3rem; }
+		.footer a { color: var(--muted); text-decoration: none; }
+		.footer a:hover { color: var(--brand); }
+
+		@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
 	</style>
-	<script>{{peakurl_artwork_theme_script}}</script>
 </head>
 <body>
+	<a class="skip" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
+
 	<header class="site-header">
-		<div class="page-width header-content">
-			<a class="brand-logo" href="https://peakurl.org?utm_source=peakurl_app&amp;utm_medium=landing_page" aria-label="PeakURL">
-				{{peakurl_brand_logo}}
-			</a>
+		<div class="wrap header-row">
+			<a class="brand-logo" href="/" aria-label="{{peakurl_site_name}} - Trang chủ">{{peakurl_brand_logo}}</a>
+			<nav class="nav" aria-label="Điều hướng chính">
+				<a href="#tinh-nang">Tính năng</a>
+				<a href="#ung-dung">Ứng dụng</a>
+				<a href="#huong-dan">Hướng dẫn</a>
+				<a href="#bao-mat">Bảo mật</a>
+				<a href="#hoi-dap">Hỏi đáp</a>
+			</nav>
 			<div class="header-actions">
-				<nav class="site-links" aria-label="{{peakurl_resources}}">
-					<a href="https://peakurl.org?utm_source=peakurl_app&amp;utm_medium=landing_page">Website</a>
-					<a href="https://go.peakurl.org/repo">GitHub</a>
-				</nav>
-				{{peakurl_theme_toggle}}
+				<a class="btn btn-ghost" href="{{peakurl_login_url}}">Đăng nhập</a>
+				<a class="btn btn-primary" href="/register">Đăng ký</a>
 			</div>
 		</div>
 	</header>
-	<main>
-		<section class="hero" aria-labelledby="page-heading">
-			<div class="page-width hero-layout">
+
+	<main id="noi-dung">
+		<section class="hero" aria-labelledby="tieu-de">
+			<div class="wrap hero-grid">
 				<div>
-					<p class="eyebrow">{{peakurl_self_hosted}}</p>
-					<h1 id="page-heading">{{peakurl_tagline}}</h1>
-					<p class="lead">{{peakurl_welcome}}</p>
-					<div class="actions">
-						<a class="action action-primary" href="{{peakurl_login_url}}">Dashboard Login</a>
-						<a class="action" href="https://peakurl.org/docs?utm_source=peakurl_app&amp;utm_medium=landing_page">Read the docs</a>
+					<span class="eyebrow">Nền tảng rút gọn liên kết cho người Việt</span>
+					<h1 id="tieu-de">Link ngắn, dễ nhớ. <span>Biết rõ từng lượt nhấp.</span></h1>
+					<p class="lead">Link.org.vn biến những đường dẫn dài thành link gọn gàng, đáng tin cậy, kèm mã QR và số liệu theo thời gian thực, để thông điệp của bạn đến đúng người, đúng lúc.</p>
+					<div class="hero-actions">
+						<a class="btn btn-primary btn-lg" href="/register">Tạo tài khoản</a>
+						<a class="btn btn-ghost btn-lg" href="#tinh-nang">Xem tính năng</a>
+					</div>
+					<ul class="hero-points">
+						<li>Giao diện tiếng Việt</li>
+						<li>Máy chủ đặt tại Việt Nam</li>
+						<li>Bảo mật HTTPS</li>
+					</ul>
+				</div>
+
+				<div class="mock" role="img" aria-label="Minh họa: một đường dẫn dài được rút gọn thành link.org.vn/tuyen-sinh-2027, kèm mã QR và biểu đồ lượt nhấp">
+					<div class="mock-label">Đường dẫn gốc</div>
+					<div class="mock-input">https://truong-thpt-vi-du.edu.vn/thong-bao/2026/12/ke-hoach-tuyen-sinh-lop-10-nam-hoc-2027-2028</div>
+					<div class="mock-result">
+						<div>
+							<div class="mock-short">link.org.vn/tuyen-sinh-2027</div>
+							<div class="mock-sub">Đã tạo · Sẵn sàng chia sẻ</div>
+						</div>
+						<svg class="mock-qr" viewBox="0 0 21 21" aria-hidden="true"><path fill="#0F1B2D" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zm1 1v5h5V1zm1 1h3v3h-3zM0 14h7v7H0zm1 1v5h5v-5zm1 1h3v3H2zM8 0h1v2H8zm2 1h2v1h-2zm-2 2h2v2H8zm3 1h2v3h-2zM8 8h2v1H8zm3 0h1v2h-1zm2 1h2v1h-2zm3-1h2v2h-2zm3 0h2v1h-2zM8 10h1v2H8zm2 1h3v1h-3zm4 0h2v2h-2zm4 0h3v1h-3zM0 8h2v2H0zm3 1h3v1H3zm-3 2h1v2H0zm2 1h2v1H2zm3-1h2v2H5zM8 13h2v2H8zm3 1h2v1h-2zm3-1h1v3h-1zm2 1h3v1h-3zm4-1h1v2h-1zM8 16h1v2H8zm2 1h2v2h-2zm3-1h3v1h-3zm4 1h2v2h-2zm2-1h2v1h-2zM8 19h2v2H8zm5 0h3v2h-3zm6 0h2v2h-2z"/></svg>
+					</div>
+					<div class="mock-stats">
+						<div class="stat"><b>12.480</b><span>Lượt nhấp</span></div>
+						<div class="stat"><b>8.912</b><span>Người xem</span></div>
+						<div class="stat"><b>64%</b><span>Từ điện thoại</span></div>
+					</div>
+					<div class="bars" aria-hidden="true">
+						<i style="height:28%"></i><i style="height:40%"></i><i style="height:34%"></i><i style="height:52%"></i><i style="height:46%"></i><i style="height:61%"></i><i style="height:58%"></i><i style="height:72%"></i><i style="height:100%"></i><i style="height:84%"></i><i style="height:76%"></i><i style="height:69%"></i>
 					</div>
 				</div>
-				<img class="hero-artwork" data-status-illustration="installation" src="{{peakurl_installation_artwork}}" width="360" height="280" alt="">
 			</div>
 		</section>
-		<div class="page-width details">
-			<section aria-labelledby="integrations-heading">
-				<h2 id="integrations-heading">{{peakurl_integrations}}</h2>
-				<div class="integration-links">
-					<a href="https://go.peakurl.org/get-wordpress-plugin">WordPress</a>
-					<a href="https://go.peakurl.org/get-chrome-extension">Chrome</a>
-					<a href="https://go.peakurl.org/get-firefox-addon">Firefox</a>
-					<a href="https://go.peakurl.org/docker">Docker</a>
-					<a href="https://go.peakurl.org/cli">CLI</a>
-				</div>
-			</section>
-			<section class="customize" aria-labelledby="customize-heading">
-				<h2 id="customize-heading">Customize This Page</h2>
-				<p>{{peakurl_customize_description}}</p>
-				<code>content/landing-page.html</code>
-				<p>{{peakurl_customize_note}}</p>
-			</section>
+
+		<div class="trust">
+			<div class="wrap">
+				<ul>
+					<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Kết nối HTTPS cho mọi link</li>
+					<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Máy chủ tại Việt Nam</li>
+					<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Xác thực hai lớp</li>
+					<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Chuyển hướng tốc độ cao</li>
+				</ul>
+			</div>
 		</div>
+
+		<section id="tinh-nang" class="section" aria-labelledby="tinh-nang-tieu-de">
+			<div class="wrap">
+				<div class="section-head center">
+					<span class="kicker">Tính năng</span>
+					<h2 id="tinh-nang-tieu-de">Mọi thứ bạn cần để chia sẻ liên kết chuyên nghiệp</h2>
+					<p>Từ một đường link thông báo đến cả chiến dịch truyền thông, Link.org.vn giúp bạn tạo, quản lý và đo lường trong một nơi.</p>
+				</div>
+				<div class="grid grid-4">
+					<article class="card">
+						<div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+						<h3>Link tùy chỉnh dễ nhớ</h3>
+						<p>Đặt đuôi link theo ý muốn như <b>link.org.vn/hoi-nghi</b>, dễ đọc, dễ gõ, dễ đọc qua loa.</p>
+					</article>
+					<article class="card">
+						<div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 17h3v3h-3z"/></svg></div>
+						<h3>Mã QR tức thì</h3>
+						<p>Mỗi link đi kèm mã QR để in lên băng rôn, tờ rơi, thư mời hay bảng thông báo.</p>
+					</article>
+					<article class="card">
+						<div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+						<h3>Thống kê theo thời gian thực</h3>
+						<p>Số lượt nhấp, người xem duy nhất, nguồn truy cập, thiết bị, trình duyệt và vị trí địa lý.</p>
+					</article>
+					<article class="card">
+						<div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+						<h3>Mật khẩu và hạn dùng</h3>
+						<p>Khóa link bằng mật khẩu cho tài liệu nội bộ, hoặc đặt ngày hết hạn cho link sự kiện.</p>
+					</article>
+					<article class="card">
+						<div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+						<h3>Gắn mã chiến dịch (UTM)</h3>
+						<p>Thêm UTM vào link chỉ với vài lựa chọn, đo đúng hiệu quả của từng kênh truyền thông.</p>
+					</article>
+					<article class="card">
+						<div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg></div>
+						<h3>Xem trước khi chia sẻ</h3>
+						<p>Tùy chỉnh tiêu đề, mô tả và hình ảnh hiển thị khi link được gửi qua Zalo, Facebook, Messenger.</p>
+					</article>
+					<article class="card">
+						<div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+						<h3>Làm việc nhóm, phân quyền</h3>
+						<p>Mời đồng nghiệp, phân vai trò quản trị hoặc biên tập, theo dõi nhật ký thay đổi rõ ràng.</p>
+					</article>
+					<article class="card">
+						<div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+						<h3>API, Webhook, nhập/xuất</h3>
+						<p>Tích hợp vào hệ thống sẵn có qua API, nhận sự kiện qua Webhook, nhập và xuất dữ liệu CSV.</p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section id="ung-dung" class="section section-alt" aria-labelledby="ung-dung-tieu-de">
+			<div class="wrap">
+				<div class="section-head">
+					<span class="kicker">Ứng dụng</span>
+					<h2 id="ung-dung-tieu-de">Phù hợp với cách bạn đang làm việc</h2>
+					<p>Dù là thông báo của nhà trường, chiến dịch của doanh nghiệp hay một sự kiện cuối tuần, link ngắn luôn giúp thông tin lan tỏa nhanh hơn.</p>
+				</div>
+				<div class="grid grid-2">
+					<article class="card usecase">
+						<div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></div>
+						<div>
+							<h3>Cơ quan, trường học, tổ chức</h3>
+							<p>Rút gọn link biểu mẫu khảo sát, văn bản, lịch họp; in mã QR lên thông báo; biết bao nhiêu người đã mở.</p>
+						</div>
+					</article>
+					<article class="card usecase">
+						<div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg></div>
+						<div>
+							<h3>Doanh nghiệp và marketing</h3>
+							<p>Gắn UTM cho từng kênh, so sánh hiệu quả bài đăng Facebook, Zalo OA, email và tin nhắn SMS.</p>
+						</div>
+					</article>
+					<article class="card usecase">
+						<div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+						<div>
+							<h3>Sự kiện, hội thảo</h3>
+							<p>Một mã QR cho đăng ký, tài liệu, khảo sát sau sự kiện; đặt hạn dùng để link tự đóng khi kết thúc.</p>
+						</div>
+					</article>
+					<article class="card usecase">
+						<div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></div>
+						<div>
+							<h3>Cá nhân và nhà sáng tạo</h3>
+							<p>Chia sẻ link đẹp trên trang cá nhân, video, bài viết và biết nội dung nào được quan tâm nhất.</p>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section id="huong-dan" class="section" aria-labelledby="huong-dan-tieu-de">
+			<div class="wrap">
+				<div class="section-head center">
+					<span class="kicker">Hướng dẫn</span>
+					<h2 id="huong-dan-tieu-de">Bắt đầu chỉ với 3 bước</h2>
+				</div>
+				<div class="grid grid-3 steps">
+					<article class="card step">
+						<h3>Tạo tài khoản</h3>
+						<p>Đăng ký tại <b>link.org.vn/register</b> chỉ với email, tên đăng nhập và mật khẩu. Toàn bộ giao diện bằng tiếng Việt.</p>
+					</article>
+					<article class="card step">
+						<h3>Dán đường dẫn, đặt tên link</h3>
+						<p>Dán đường dẫn dài, chọn đuôi link dễ nhớ, thêm mật khẩu, hạn dùng hoặc UTM nếu cần.</p>
+					</article>
+					<article class="card step">
+						<h3>Chia sẻ và theo dõi</h3>
+						<p>Sao chép link hoặc tải mã QR, gửi đi và xem số liệu cập nhật ngay trên bảng điều khiển.</p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section id="bao-mat" class="section section-alt" aria-labelledby="bao-mat-tieu-de">
+			<div class="wrap split">
+				<div>
+					<span class="kicker">Bảo mật và dữ liệu</span>
+					<h2 id="bao-mat-tieu-de" style="margin-top:.6rem;font-size:clamp(1.8rem,3.6vw,2.5rem);font-weight:800">An tâm khi chia sẻ, chủ động với dữ liệu</h2>
+					<ul class="checks">
+						<li><div><b>Máy chủ đặt tại Việt Nam.</b> Dữ liệu link và thống kê được lưu trên hạ tầng trong nước.</div></li>
+						<li><div><b>Xác thực hai lớp (2FA).</b> Bảo vệ tài khoản bằng mã xác thực trên điện thoại.</div></li>
+						<li><div><b>Chống bot, chống spam.</b> Hỗ trợ Cloudflare Turnstile và Google reCAPTCHA.</div></li>
+						<li><div><b>Nhật ký hoạt động.</b> Mọi thay đổi link, đăng nhập, khóa API đều được ghi lại.</div></li>
+						<li><div><b>Thùng rác an toàn.</b> Link lỡ xóa có thể khôi phục cùng toàn bộ số liệu.</div></li>
+					</ul>
+				</div>
+				<div class="shield" aria-hidden="true">
+					<svg width="58%" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#0B4FA0"/><g transform="rotate(-45 32 32)" fill="none" stroke="#fff" stroke-width="5.5"><rect x="9" y="24.5" width="27" height="15" rx="7.5"/><rect x="28" y="24.5" width="27" height="15" rx="7.5"/></g><circle cx="49.5" cy="49.5" r="5" fill="#FFC20E"/></svg>
+				</div>
+			</div>
+		</section>
+
+		<section id="hoi-dap" class="section" aria-labelledby="hoi-dap-tieu-de">
+			<div class="wrap">
+				<div class="section-head center">
+					<span class="kicker">Hỏi đáp</span>
+					<h2 id="hoi-dap-tieu-de">Câu hỏi thường gặp</h2>
+				</div>
+				<div class="faq">
+					<details>
+						<summary>Link rút gọn có hết hạn không?</summary>
+						<p>Không. Link hoạt động lâu dài cho đến khi bạn tắt, xóa hoặc tự đặt ngày hết hạn cho link đó.</p>
+					</details>
+					<details>
+						<summary>Tôi có đổi được đường dẫn đích sau khi đã chia sẻ link không?</summary>
+						<p>Có. Bạn có thể sửa đường dẫn đích bất cứ lúc nào, link ngắn và mã QR đã in vẫn giữ nguyên.</p>
+					</details>
+					<details>
+						<summary>Thống kê cho tôi biết những gì?</summary>
+						<p>Tổng lượt nhấp, số người xem duy nhất, thời gian, nguồn truy cập, loại thiết bị, hệ điều hành, trình duyệt và vị trí địa lý gần đúng.</p>
+					</details>
+					<details>
+						<summary>Mã QR có dùng để in ấn được không?</summary>
+						<p>Được. Bạn tải mã QR về và dùng cho băng rôn, tờ rơi, thư mời. Khi đổi đường dẫn đích, không cần in lại mã.</p>
+					</details>
+					<details>
+						<summary>Dữ liệu của tôi được lưu ở đâu?</summary>
+						<p>Toàn bộ dữ liệu được lưu trên máy chủ đặt tại Việt Nam, kết nối được mã hóa bằng HTTPS.</p>
+					</details>
+					<details>
+						<summary>Người khác có xem được link tôi tạo không?</summary>
+						<p>Không. Mỗi tài khoản chỉ thấy link và số liệu của chính mình. Người nhận link chỉ được chuyển tới đường dẫn đích.</p>
+					</details>
+					<details>
+						<summary>Tôi có thể dùng Link.org.vn cùng đồng nghiệp không?</summary>
+						<p>Có. Quản trị viên có thể thêm thành viên, phân vai trò và theo dõi nhật ký hoạt động của nhóm.</p>
+					</details>
+				</div>
+			</div>
+		</section>
+
+		<section id="lien-he" class="section" aria-labelledby="lien-he-tieu-de" style="padding-top:0">
+			<div class="wrap">
+				<div class="cta">
+					<svg class="cta-mark" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-45 32 32)" fill="none" stroke="#fff" stroke-width="5.5"><rect x="9" y="24.5" width="27" height="15" rx="7.5"/><rect x="28" y="24.5" width="27" height="15" rx="7.5"/></g></svg>
+					<div>
+						<h2 id="lien-he-tieu-de">Sẵn sàng rút gọn link đầu tiên?</h2>
+						<p>Tạo tài khoản trong chưa tới một phút để rút gọn link, tạo mã QR và theo dõi lượt nhấp ngay hôm nay.</p>
+					</div>
+					<div class="cta-actions">
+						<a class="btn btn-primary btn-lg" href="/register">Tạo tài khoản</a>
+						<a class="btn btn-ghost btn-lg" href="{{peakurl_login_url}}">Đăng nhập</a>
+					</div>
+				</div>
+			</div>
+		</section>
 	</main>
-	<footer class="footer">{{peakurl_powered_by}}</footer>
+
+	<footer class="footer">
+		<div class="wrap footer-row">
+			<div>© 2026 Link.org.vn · Vận hành bởi TicketX</div>
+			<nav aria-label="Liên kết chân trang">
+				<a href="#tinh-nang">Tính năng</a>
+				<a href="#huong-dan">Hướng dẫn</a>
+				<a href="#hoi-dap">Hỏi đáp</a>
+				<a href="/register">Đăng ký</a>
+				<a href="{{peakurl_login_url}}">Đăng nhập</a>
+			</nav>
+		</div>
+	</footer>
 </body>
 </html>

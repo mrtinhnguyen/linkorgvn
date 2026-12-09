@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Download, ExternalLink } from "lucide-react";
+import { Download } from "lucide-react";
 
 import { API_ROUTES } from "@/api";
 import { Button, PageHeader, useNotification } from "@/components";
@@ -125,17 +125,6 @@ function ExportPage() {
 				description={__(
 					"Export your short links dataset in CSV, JSON, or XML formats for offline analysis, migration, or programmatic backups."
 				)}
-				docsLink={
-					<a
-						href="https://go.peakurl.org/979434"
-						target="_blank"
-						rel="noopener noreferrer"
-						className="page-header-docs-link"
-					>
-						{__("Read documentation")}{" "}
-						<ExternalLink size={14} aria-hidden="true" />
-					</a>
-				}
 			/>
 
 			<div className="export-page-intro">
@@ -195,16 +184,6 @@ function ExportPage() {
 							)}
 						</p>
 					</div>
-					<a
-						href="https://go.peakurl.org/979434"
-						target="_blank"
-						rel="noopener noreferrer"
-						className="shrink-0"
-					>
-						<Button size="sm" icon={ExternalLink}>
-							{__("Read Export Guide")}
-						</Button>
-					</a>
 				</div>
 
 				<div className="export-page-api-grid">

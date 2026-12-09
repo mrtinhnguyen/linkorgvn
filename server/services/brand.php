@@ -37,11 +37,8 @@ class Brand {
 	 * @return string Escaped, accessible badge markup.
 	 */
 	public static function get_powered_by_badge(): string {
-		$logo     = Logo::get_inline_svg( 20, 'powered-by-mark' );
-		$wordmark = self::get_wordmark_svg( 'powered-by-wordmark' );
-		$label    = htmlspecialchars( function_exists( '__' ) ? __( 'Powered by', 'peakurl' ) : 'Powered by', ENT_QUOTES, 'UTF-8' );
-
-		return '<a class="powered-by" href="https://peakurl.org?utm_source=peakurl_public&amp;utm_medium=public_page&amp;utm_campaign=powered_by" target="_blank" rel="noopener noreferrer"><span>' . $label . '</span><span class="powered-by-brand">' . $logo . $wordmark . '<span class="powered-by-sr">PeakURL</span></span></a>';
+		// Link.org.vn shows no upstream attribution badge on public pages.
+		return '';
 	}
 
 	/**
@@ -72,6 +69,30 @@ class Brand {
 	}
 
 	/**
+	 * Get the site logo: the Link.org.vn mark followed by the site name as text.
+	 *
+	 * @param string $site_name  Site name; falls back to the default brand name.
+	 * @param string $mark_class Optional CSS class for the mark SVG.
+	 * @param string $name_class Optional CSS class for the name span.
+	 * @param int    $size       Mark width and height in pixels.
+	 * @return string Trusted inline SVG plus an escaped name span.
+	 * @since 1.9.3
+	 */
+	public static function get_site_logo( string $site_name = '', string $mark_class = '', string $name_class = '', int $size = 34 ): string {
+		$site_name = '' !== trim( $site_name ) ? trim( $site_name ) : \PeakURL\Core\Config\Constants::DEFAULT_SITE_NAME;
+		$path      = \PeakURL\Core\Config\Environment::get_instance()->get_brand_mark_path();
+		$svg       = is_readable( $path ) ? file_get_contents( $path ) : false;
+		$mark      = false !== $svg && '' !== trim( $svg )
+			? Logo::prepare_decorative_svg( $svg, $mark_class, $size )
+			: '';
+		$name_attr = '' !== trim( $name_class )
+			? ' class="' . htmlspecialchars( trim( $name_class ), ENT_QUOTES, 'UTF-8' ) . '"'
+			: '';
+
+		return $mark . '<span' . $name_attr . '>' . htmlspecialchars( $site_name, ENT_QUOTES, 'UTF-8' ) . '</span>';
+	}
+
+	/**
 	 * Render the canonical vector Plus Jakarta Sans Bold (700) PeakURL wordmark.
 	 *
 	 * Falls back to a plain span if the bundled vector file is unavailable during
@@ -89,7 +110,7 @@ class Brand {
 			$class_attr = '' !== trim( $class_name )
 				? ' class="' . htmlspecialchars( trim( $class_name ), ENT_QUOTES, 'UTF-8' ) . '"'
 				: '';
-			return '<span' . $class_attr . '>PeakURL</span>';
+			return '<span' . $class_attr . '>' . htmlspecialchars( \PeakURL\Core\Config\Constants::DEFAULT_SITE_NAME, ENT_QUOTES, 'UTF-8' ) . '</span>';
 		}
 
 		return Logo::prepare_decorative_svg( $svg, $class_name );

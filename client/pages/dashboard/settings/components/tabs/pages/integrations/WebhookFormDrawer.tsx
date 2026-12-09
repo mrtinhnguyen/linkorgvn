@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { DialogBackdrop, DialogPanel, DialogTitle } from "@headlessui/react";
 import {
-	ExternalLink,
 	Link2,
 	Plus,
 	Save,
@@ -565,17 +564,7 @@ function FormInner({
 			</div>
 
 			{/* Drawer Footer */}
-			<div className="drawer-footer webhook-drawer-footer">
-				<a
-					href="https://go.peakurl.org/5f866a"
-					target="_blank"
-					rel="noopener noreferrer"
-					dir={direction}
-					className="inline-flex items-center gap-1.5 text-xs font-medium text-accent hover:underline"
-				>
-					<ExternalLink size={12} className="shrink-0" />
-					{__("Payload format & signature docs")}
-				</a>
+			<div className="drawer-footer webhook-drawer-footer justify-end">
 				<div className="flex items-center gap-2">
 					<Button
 						variant="secondary"

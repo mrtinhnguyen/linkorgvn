@@ -224,6 +224,25 @@ if ( ! function_exists( 'get_landing_page_html' ) ) {
 			);
 		}
 
+		// Open Graph / Twitter card metadata for link previews (kept when the template defines its own).
+		if ( 1 !== preg_match( '/<meta\s+property=["\']og:image["\']/i', $html ) ) {
+			$site_url  = rtrim( (string) \get_site_url(), '/' );
+			$og_image  = $escape( $site_url . '/assets/default-og-image.png' );
+			$og_locale = $escape( str_replace( '-', '_', (string) ( $view_data['htmlLang'] ?? '' ) ) );
+			$og_tags   = '<meta property="og:type" content="website">' . "\n" .
+				'<meta property="og:site_name" content="' . $escape( (string) ( $view_data['siteName'] ?? '' ) ) . '">' . "\n" .
+				'<meta property="og:title" content="' . $escape( (string) ( $view_data['title'] ?? '' ) ) . '">' . "\n" .
+				'<meta property="og:description" content="' . $escape( (string) ( $view_data['metaDescription'] ?? '' ) ) . '">' . "\n" .
+				'<meta property="og:url" content="' . $escape( $site_url . '/' ) . '">' . "\n" .
+				( '' !== $og_locale ? '<meta property="og:locale" content="' . $og_locale . '">' . "\n" : '' ) .
+				'<meta property="og:image" content="' . $og_image . '">' . "\n" .
+				'<meta property="og:image:width" content="1200">' . "\n" .
+				'<meta property="og:image:height" content="630">' . "\n" .
+				'<meta name="twitter:card" content="summary_large_image">' . "\n" .
+				'<meta name="twitter:image" content="' . $og_image . '">' . "\n";
+			$html      = preg_replace( '/<\/head>/i', $og_tags . '</head>', $html, 1 ) ?? $html;
+		}
+
 		// Localize standard navigation links.
 		$html = str_replace( '>Website<', '>' . htmlspecialchars( (string) $view_data['website'], ENT_QUOTES, 'UTF-8' ) . '<', $html );
 		$html = str_replace( '>Documentation<', '>' . htmlspecialchars( (string) $view_data['documentation'], ENT_QUOTES, 'UTF-8' ) . '<', $html );
@@ -276,7 +295,8 @@ if ( ! function_exists( 'get_landing_page_html' ) ) {
 			'/\{\{peakurl_([a-z_]+)\}\}/',
 			static fn( array $parts ): string => match ( $parts[1] ) {
 				'logo_url'              => $escape( Logo::get_data_url() ),
-				'brand_logo'            => Logo::get_inline_svg( 34 ) . Brand::get_wordmark_svg( 'brand-wordmark' ),
+				'brand_logo'            => Brand::get_site_logo( (string) ( $view_data['siteName'] ?? '' ), 'brand-mark', 'brand-name' ),
+				'site_name'             => $escape( (string) ( $view_data['siteName'] ?? '' ) ),
 				'brand_styles'          => file_get_contents( __DIR__ . '/brand-tokens.css' ) . Brand::get_badge_styles(),
 				'artwork_theme_script'  => Illustration::get_theme_script(),
 				'installation_artwork'  => $escape( Illustration::get_data_url( 'installation' ) ),

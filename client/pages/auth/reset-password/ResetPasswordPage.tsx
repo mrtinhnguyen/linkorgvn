@@ -11,7 +11,6 @@ import {
 	LockKeyhole,
 } from "lucide-react";
 
-import { RESET_PASSWORD_LOGO_URL } from "@constants";
 import { isDocumentRtl } from "@/i18n/direction";
 import { AuthLayout } from "@/pages/layout";
 import {
@@ -119,7 +118,6 @@ function ResetPasswordPage() {
 			illustration="password-reset"
 			badgeIcon={LockKeyhole}
 			badgeLabel={__("Secure Reset")}
-			brandHref={RESET_PASSWORD_LOGO_URL}
 			showcaseTitle={__("Keep your account secure")}
 			showcaseCopy={__(
 				"Choose a password you don’t use elsewhere. Your previous sessions will be signed out."

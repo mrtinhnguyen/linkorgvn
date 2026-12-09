@@ -69,6 +69,9 @@ export interface PeakURLData {
 
 	/** Public CAPTCHA configuration, if enabled. */
 	captcha?: CaptchaChallenge | null;
+
+	/** Whether visitors may create their own account. */
+	allowRegistration?: boolean;
 }
 
 declare global {
@@ -145,6 +148,10 @@ export function toPeakURLData(value: unknown): PeakURLData {
 
 	if ("boolean" === typeof data.debug) {
 		peakurlData.debug = data.debug;
+	}
+
+	if ("boolean" === typeof data.allowRegistration) {
+		peakurlData.allowRegistration = data.allowRegistration;
 	}
 
 	if ("rtl" === data.textDirection || "ltr" === data.textDirection) {

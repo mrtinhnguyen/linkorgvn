@@ -16,7 +16,6 @@ export function useSettingsAccess() {
 			performance: access.canManagePerformance,
 			email: access.canManageMailDelivery,
 			location: access.canManageLocationData,
-			updates: access.canManageUpdates,
 		} satisfies Record<SettingsTabId, boolean>,
 	};
 }

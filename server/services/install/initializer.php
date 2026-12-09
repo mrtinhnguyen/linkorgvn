@@ -323,25 +323,25 @@ class Initializer {
 
 		$starter_links = array(
 			array(
-				'title'          => 'Welcome to PeakURL',
-				'destinationUrl' => 'https://peakurl.org/?utm_source=peakurl&utm_medium=installation&utm_campaign=welcome',
-				'utmSource'      => 'peakurl',
+				'title'          => 'Chào mừng đến với Link.org.vn',
+				'destinationUrl' => 'https://link.org.vn/?utm_source=linkorgvn&utm_medium=installation&utm_campaign=welcome',
+				'utmSource'      => 'linkorgvn',
 				'utmMedium'      => 'installation',
 				'utmCampaign'    => 'welcome',
 			),
 			array(
-				'title'          => 'PeakURL Documentation',
-				'destinationUrl' => 'https://peakurl.org/docs/?utm_source=peakurl&utm_medium=installation&utm_campaign=documentation',
-				'utmSource'      => 'peakurl',
+				'title'          => 'Hướng dẫn sử dụng Link.org.vn',
+				'destinationUrl' => 'https://link.org.vn/?utm_source=linkorgvn&utm_medium=installation&utm_campaign=documentation#huong-dan',
+				'utmSource'      => 'linkorgvn',
 				'utmMedium'      => 'installation',
 				'utmCampaign'    => 'documentation',
 			),
 			array(
-				'title'          => 'PeakURL Blog',
-				'destinationUrl' => 'https://peakurl.org/blog/?utm_source=peakurl&utm_medium=installation&utm_campaign=blog',
-				'utmSource'      => 'peakurl',
+				'title'          => 'Câu hỏi thường gặp về Link.org.vn',
+				'destinationUrl' => 'https://link.org.vn/?utm_source=linkorgvn&utm_medium=installation&utm_campaign=faq#hoi-dap',
+				'utmSource'      => 'linkorgvn',
 				'utmMedium'      => 'installation',
-				'utmCampaign'    => 'blog',
+				'utmCampaign'    => 'faq',
 			),
 		);
 

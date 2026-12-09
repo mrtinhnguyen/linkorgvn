@@ -15,5 +15,4 @@ export type * from "./types";
 export { PageHeader, type PageHeaderProps } from "./PageHeader";
 export { RefreshButton, type RefreshButtonProps } from "./RefreshButton";
 
-export { PoweredBy } from "./PoweredBy";
 export { PageIllustration } from "./PageIllustration";

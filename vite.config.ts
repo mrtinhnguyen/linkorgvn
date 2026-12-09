@@ -11,6 +11,7 @@ const client = path.resolve(import.meta.dirname, "client");
 const excludedProxyPaths = [
 	"dashboard",
 	"login",
+	"register",
 	"forgot-password",
 	"reset-password",
 	"api",

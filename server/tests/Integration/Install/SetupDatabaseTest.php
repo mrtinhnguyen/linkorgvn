@@ -107,9 +107,9 @@ class SetupDatabaseTest extends TestCase {
 		$this->assertCount( 3, $links );
 
 		$titles = array_column( $links, 'title' );
-		$this->assertContains( 'Welcome to PeakURL', $titles );
-		$this->assertContains( 'PeakURL Documentation', $titles );
-		$this->assertContains( 'PeakURL Blog', $titles );
+		$this->assertContains( 'Chào mừng đến với Link.org.vn', $titles );
+		$this->assertContains( 'Hướng dẫn sử dụng Link.org.vn', $titles );
+		$this->assertContains( 'Câu hỏi thường gặp về Link.org.vn', $titles );
 
 		foreach ( $links as $link ) {
 			$this->assertNotEmpty( $link['short_code'] );
@@ -118,9 +118,9 @@ class SetupDatabaseTest extends TestCase {
 		}
 
 		$destinations = array_column( $links, 'destination_url' );
-		$this->assertContains( 'https://peakurl.org/?utm_source=peakurl&utm_medium=installation&utm_campaign=welcome', $destinations );
-		$this->assertContains( 'https://peakurl.org/docs/?utm_source=peakurl&utm_medium=installation&utm_campaign=documentation', $destinations );
-		$this->assertContains( 'https://peakurl.org/blog/?utm_source=peakurl&utm_medium=installation&utm_campaign=blog', $destinations );
+		$this->assertContains( 'https://link.org.vn/?utm_source=linkorgvn&utm_medium=installation&utm_campaign=welcome', $destinations );
+		$this->assertContains( 'https://link.org.vn/?utm_source=linkorgvn&utm_medium=installation&utm_campaign=documentation#huong-dan', $destinations );
+		$this->assertContains( 'https://link.org.vn/?utm_source=linkorgvn&utm_medium=installation&utm_campaign=faq#hoi-dap', $destinations );
 	}
 
 	public function test_missing_owner_config_fails_cleanly(): void {
@@ -153,7 +153,7 @@ class SetupDatabaseTest extends TestCase {
 		$canonical_version = trim( (string) file_get_contents( $version_path ) );
 
 		$generator_tag = \get_generator_tag();
-		$this->assertSame( '<meta name="generator" content="PeakURL ' . $canonical_version . '">', $generator_tag );
+		$this->assertSame( '<meta name="generator" content="Link.org.vn ' . $canonical_version . '">', $generator_tag );
 	}
 
 	/**

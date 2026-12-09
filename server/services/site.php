@@ -432,6 +432,7 @@ if ( ! function_exists( 'get_peakurl_data' ) ) {
 			'timeFormat'    => $time_format,
 			'favicon'       => $favicon,
 			'captcha'       => $captcha,
+			'allowRegistration' => \peakurl_registration_enabled(),
 			'i18n'          => $catalog,
 		);
 		$filtered = apply_filters( 'dashboard_data', $data, $args );
@@ -460,7 +461,7 @@ if ( ! function_exists( 'get_generator_tag' ) ) {
 			return '';
 		}
 
-		return '<meta name="generator" content="PeakURL ' . $version . '">';
+		return '<meta name="generator" content="' . htmlspecialchars( \PeakURL\Core\Config\Constants::DEFAULT_SITE_NAME, ENT_QUOTES, 'UTF-8' ) . ' ' . $version . '">';
 	}
 }
 

@@ -23,7 +23,7 @@ class LandingPageGeneratorTagTest extends TestCase {
 			$html = \get_landing_page_html( $temp_file );
 
 			$this->assertSame( 1, substr_count( $html, '<meta name="generator"' ) );
-			$this->assertMatchesRegularExpression( '/<meta name="generator" content="PeakURL [^"]+">/', $html );
+			$this->assertMatchesRegularExpression( '/<meta name="generator" content="Link.org.vn [^"]+">/', $html );
 		} finally {
 			if ( file_exists( $temp_file ) ) {
 				unlink( $temp_file );
@@ -42,7 +42,7 @@ class LandingPageGeneratorTagTest extends TestCase {
 
 			$this->assertSame( 1, substr_count( $html, '<meta name="generator"' ) );
 			$this->assertStringNotContainsString( 'Old-Version', $html );
-			$this->assertMatchesRegularExpression( '/<meta name="generator" content="PeakURL [^"]+">/', $html );
+			$this->assertMatchesRegularExpression( '/<meta name="generator" content="Link.org.vn [^"]+">/', $html );
 		} finally {
 			if ( file_exists( $temp_file ) ) {
 				unlink( $temp_file );
@@ -83,11 +83,14 @@ class LandingPageGeneratorTagTest extends TestCase {
 	public function test_default_page_uses_local_brand_assets_and_prefixed_login(): void {
 		$html = \get_landing_page_html( login_path: '/tools/login' );
 
-		$this->assertStringContainsString( '<h1 id="page-heading">Shorten, track, and own every link.</h1>', $html );
+		$this->assertStringContainsString( '<h1 id="tieu-de">', $html );
 		$this->assertStringContainsString( 'href="/tools/login"', $html );
-		$this->assertStringContainsString( 'data-status-theme="auto"', $html );
-		$this->assertStringContainsString( 'data-status-illustration="installation" src="data:image/svg+xml;base64,', $html );
-		$this->assertStringContainsString( 'class="brand-wordmark"', $html );
+		$this->assertStringContainsString( 'class="brand-mark"', $html );
+		$this->assertStringContainsString( 'class="brand-name"', $html );
+		$this->assertStringContainsString( '<meta property="og:image" content="', $html );
+		$this->assertStringContainsString( '/assets/default-og-image.png"', $html );
+		$this->assertStringNotContainsString( 'peakurl.org', $html );
+		$this->assertStringNotContainsString( 'github', strtolower( $html ) );
 		$this->assertStringNotContainsString( '{{peakurl_', $html );
 		$this->assertStringNotContainsString( 'cdn.jsdelivr.net', $html );
 		$this->assertStringNotContainsString( 'fonts.googleapis.com', $html );

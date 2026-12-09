@@ -104,19 +104,19 @@ class StarterLinksInstallTest extends TestCase {
 
 		$expected = array(
 			array(
-				'title'    => 'Welcome to PeakURL',
-				'url'      => 'https://peakurl.org/?utm_source=peakurl&utm_medium=installation&utm_campaign=welcome',
+				'title'    => 'Chào mừng đến với Link.org.vn',
+				'url'      => 'https://link.org.vn/?utm_source=linkorgvn&utm_medium=installation&utm_campaign=welcome',
 				'campaign' => 'welcome',
 			),
 			array(
-				'title'    => 'PeakURL Documentation',
-				'url'      => 'https://peakurl.org/docs/?utm_source=peakurl&utm_medium=installation&utm_campaign=documentation',
+				'title'    => 'Hướng dẫn sử dụng Link.org.vn',
+				'url'      => 'https://link.org.vn/?utm_source=linkorgvn&utm_medium=installation&utm_campaign=documentation#huong-dan',
 				'campaign' => 'documentation',
 			),
 			array(
-				'title'    => 'PeakURL Blog',
-				'url'      => 'https://peakurl.org/blog/?utm_source=peakurl&utm_medium=installation&utm_campaign=blog',
-				'campaign' => 'blog',
+				'title'    => 'Câu hỏi thường gặp về Link.org.vn',
+				'url'      => 'https://link.org.vn/?utm_source=linkorgvn&utm_medium=installation&utm_campaign=faq#hoi-dap',
+				'campaign' => 'faq',
 			),
 		);
 
@@ -141,7 +141,7 @@ class StarterLinksInstallTest extends TestCase {
 			$this->assertNotEmpty( $match['id'] );
 
 			// Structured UTM metadata assertions
-			$this->assertSame( 'peakurl', $match['utm_source'] );
+			$this->assertSame( 'linkorgvn', $match['utm_source'] );
 			$this->assertSame( 'installation', $match['utm_medium'] );
 			$this->assertSame( $item['campaign'], $match['utm_campaign'] );
 			$this->assertNull( $match['utm_term'] );
@@ -257,15 +257,15 @@ class StarterLinksInstallTest extends TestCase {
 		$links_api  = new LinksApi( $db );
 		$repository = new LinksRepository( $db, $links_api );
 
-		// Fetch the 'Welcome to PeakURL' starter link via domain repository.
+		// Fetch the 'Chào mừng đến với Link.org.vn' starter link via domain repository.
 		$link = $db->get_row(
-			"SELECT * FROM {$this->isolated_prefix}urls WHERE title = 'Welcome to PeakURL' LIMIT 1"
+			"SELECT * FROM {$this->isolated_prefix}urls WHERE title = 'Chào mừng đến với Link.org.vn' LIMIT 1"
 		);
 		$this->assertIsArray( $link );
 		$link_id = (string) $link['id'];
 
 		// 1. Edit the link: change title and destination URL through domain repository.
-		$updated_title = 'Welcome to PeakURL (Customized)';
+		$updated_title = 'Chào mừng đến với Link.org.vn (Đã sửa)';
 		$updated_dest  = 'https://peakurl.org/welcome-custom';
 		$repository->update_url_fields(
 			$link_id,
@@ -329,8 +329,8 @@ class StarterLinksInstallTest extends TestCase {
 			// First link succeeds
 			$creator->create(
 				array(
-					'title'          => 'Welcome to PeakURL',
-					'destinationUrl' => 'https://peakurl.org/?utm_source=peakurl&utm_medium=installation&utm_campaign=welcome',
+					'title'          => 'Chào mừng đến với Link.org.vn',
+					'destinationUrl' => 'https://link.org.vn/?utm_source=linkorgvn&utm_medium=installation&utm_campaign=welcome',
 				),
 				$owner['id']
 			);

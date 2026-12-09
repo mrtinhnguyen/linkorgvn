@@ -109,6 +109,12 @@ class Constants {
 	public const string SITE_LANGUAGE = 'PEAKURL_SITE_LANGUAGE';
 	/** Install site timezone key. */
 	public const string SITE_TIMEZONE = 'PEAKURL_SITE_TIMEZONE';
+	/** Whether visitors may create their own account ("true" to enable). */
+	public const string ALLOW_REGISTRATION = 'PEAKURL_ALLOW_REGISTRATION';
+	/** Maximum accounts registered from one IP address per hour (0 = unlimited). */
+	public const string REGISTRATIONS_PER_IP_HOUR = 'PEAKURL_REGISTRATIONS_PER_IP_HOUR';
+	/** Maximum links a non-admin account may create per 24 hours (0 = unlimited). */
+	public const string DAILY_LINK_LIMIT = 'PEAKURL_DAILY_LINK_LIMIT';
 	/** Install site name key. */
 	public const string WORKSPACE_NAME = 'PEAKURL_WORKSPACE_NAME';
 	/** Install site slug key. */
@@ -198,6 +204,8 @@ class Constants {
 	public const string DEFAULT_LOCALE = 'en_US';
 	/** Locale a new site uses when none is configured (falls back to DEFAULT_LOCALE when its pack is missing). */
 	public const string SITE_DEFAULT_LOCALE = 'vi_VN';
+	/** Environment variable that overrides SITE_DEFAULT_LOCALE (the test suite sets en_US). */
+	public const string SITE_DEFAULT_LOCALE_ENV = 'PEAKURL_DEFAULT_SITE_LOCALE';
 	/** Site name shown when none is configured. */
 	public const string DEFAULT_SITE_NAME = 'Link.org.vn';
 	/** Default site timezone. */

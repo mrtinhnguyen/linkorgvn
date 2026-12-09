@@ -10,7 +10,6 @@ import {
 	Mail,
 } from "lucide-react";
 
-import { FORGOT_PASSWORD_LOGO_URL } from "@constants";
 import { isDocumentRtl } from "@/i18n/direction";
 import { AuthLayout } from "@/pages/layout";
 import {
@@ -80,7 +79,6 @@ function ForgotPasswordPage() {
 			illustration="account-recovery"
 			badgeIcon={KeyRound}
 			badgeLabel={__("Account Recovery")}
-			brandHref={FORGOT_PASSWORD_LOGO_URL}
 			showcaseTitle={__("Secure account recovery")}
 			showcaseCopy={__(
 				"Get back to your links with a password reset link sent to your account email."

@@ -104,6 +104,8 @@ verify_release_package() {
 		assets/default-favicon-dark.svg \
 		assets/default-favicon.png \
 		assets/default-app-icon.png \
+		assets/default-og-image.png \
+		assets/linkorgvn-mark.svg \
 		assets/default-site.webmanifest \
 		content/index.php \
 		services/default-landing-page.html \
@@ -330,6 +332,9 @@ cp "$ROOT_DIR/server/public/default-favicon-light.svg" "$RELEASE_DIR/assets/defa
 cp "$ROOT_DIR/server/public/default-favicon-dark.svg" "$RELEASE_DIR/assets/default-favicon-dark.svg"
 cp "$ROOT_DIR/server/public/default-favicon.png" "$RELEASE_DIR/assets/default-favicon.png"
 cp "$ROOT_DIR/server/public/default-app-icon.png" "$RELEASE_DIR/assets/default-app-icon.png"
+cp "$ROOT_DIR/server/public/default-og-image.png" "$RELEASE_DIR/assets/default-og-image.png"
+cp "$ROOT_DIR/client/assets/brand/linkorgvn-mark.svg" "$RELEASE_DIR/assets/linkorgvn-mark.svg"
+cp "$ROOT_DIR/client/assets/brand/linkorgvn-logo.svg" "$RELEASE_DIR/assets/linkorgvn-logo.svg"
 cp "$ROOT_DIR/server/public/default-site.webmanifest" "$RELEASE_DIR/assets/default-site.webmanifest"
 
 # 3. Server Runtime Allowlist (Flattened into release root, excluding dev tests & caches)

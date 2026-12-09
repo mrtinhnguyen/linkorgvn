@@ -391,7 +391,8 @@ class Service {
 			);
 		}
 
-		if ( ! $row ) {
+		// Links owned by other accounts look missing unless the user may view any link.
+		if ( ! $row || ! $this->repository->can_view_link_row( $user, $row ) ) {
 			return null;
 		}
 
@@ -467,7 +468,7 @@ class Service {
 		$user = $this->auth_service->get_current_user( $request );
 		$row  = $this->repository->find_url_row( $id );
 
-		if ( ! $row ) {
+		if ( ! $row || ! $this->repository->can_view_link_row( $user, $row ) ) {
 			throw new ApiException(
 				__( 'That short link does not exist.', 'peakurl' ),
 				404
@@ -592,6 +593,7 @@ class Service {
 			'create_links',
 			__( 'You do not have permission to create links.', 'peakurl' ),
 		);
+		$this->enforce_daily_link_limit( $user, 1 );
 
 		$payload = $this->filter_link_payload(
 			'pre_create_link',
@@ -683,6 +685,38 @@ class Service {
 	}
 
 	/**
+	 * Reject link creation above the per-account 24-hour quota (admins exempt).
+	 *
+	 * @param array<string, mixed> $user      Current user row.
+	 * @param int                  $requested Number of links about to be created.
+	 * @return void
+	 *
+	 * @throws ApiException When the quota would be exceeded (429).
+	 * @since 1.9.3
+	 */
+	private function enforce_daily_link_limit( array $user, int $requested ): void {
+		$limit = \peakurl_config_int( \PeakURL\Core\Config\Constants::DAILY_LINK_LIMIT, 0 );
+
+		if ( $limit <= 0 || $this->authorization->is_admin( $user ) ) {
+			return;
+		}
+
+		$since = gmdate( 'Y-m-d H:i:s', time() - 86400 );
+		$used  = $this->repository->count_links_created_since( (string) ( $user['id'] ?? '' ), $since );
+
+		if ( $used + max( 1, $requested ) > $limit ) {
+			throw new ApiException(
+				sprintf(
+					/* translators: %d: maximum number of links per 24 hours. */
+					__( 'You can create up to %d links every 24 hours. Please try again later.', 'peakurl' ),
+					$limit,
+				),
+				429,
+			);
+		}
+	}
+
+	/**
 	 * Bulk-create short URLs from an array of payloads.
 	 *
 	 * @param Request              $request Incoming HTTP request.
@@ -698,6 +732,10 @@ class Service {
 			$user,
 			'create_links',
 			__( 'You do not have permission to create links.', 'peakurl' ),
+		);
+		$this->enforce_daily_link_limit(
+			$user,
+			is_array( $payload['urls'] ?? null ) ? count( $payload['urls'] ) : 1,
 		);
 
 		if ( empty( $payload['urls'] ) || ! is_array( $payload['urls'] ) ) {

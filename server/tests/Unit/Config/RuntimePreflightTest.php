@@ -47,8 +47,8 @@ class RuntimePreflightTest extends TestCase {
 		$this->assertStringContainsString( 'status-container', $contents );
 		$this->assertStringContainsString( 'status-hero', $contents );
 		$this->assertStringContainsString( 'status-artwork', $contents );
-		$this->assertStringContainsString( 'powered-by', $contents );
-		$this->assertStringContainsString( 'https://peakurl.org/docs/getting-started#installation', $contents );
+		$this->assertStringNotContainsString( 'class="powered-by"', $contents );
+		$this->assertStringNotContainsString( 'peakurl.org', $contents );
 	}
 
 	public function test_json_error_structure(): void {

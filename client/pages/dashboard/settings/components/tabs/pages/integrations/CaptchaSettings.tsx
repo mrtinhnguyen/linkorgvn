@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import {
-	ExternalLink,
 	Pencil,
 	Save,
 	Trash2,
@@ -18,7 +17,6 @@ import {
 	Skeleton,
 	type SelectOption,
 } from "@/components";
-import { DocumentationLink } from "@/pages/dashboard/settings/components/DocumentationLink";
 import { SectionTitle } from "@/pages/dashboard/settings/components/SectionTitle";
 import {
 	useGetCaptchaStatusQuery,
@@ -95,24 +93,6 @@ function maskCaptchaKey(value?: string | null): string {
 	return `${key.slice(0, 4)}${"•".repeat(6)}${key.slice(-4)}`;
 }
 
-function getProviderDocs(provider: CaptchaActiveProvider) {
-	if (provider === "recaptcha") {
-		return {
-			href: "https://go.peakurl.org/358a93",
-			label: __("reCAPTCHA v3 docs"),
-		};
-	}
-
-	if (provider === "turnstile") {
-		return {
-			href: "https://go.peakurl.org/617969",
-			label: __("Turnstile docs"),
-		};
-	}
-
-	return null;
-}
-
 function CaptchaSettings({ notification }: IntegrationsTabProps) {
 	const { data, isLoading, error } = useGetCaptchaStatusQuery();
 	const status = data?.data || null;
@@ -163,7 +143,6 @@ function CaptchaSettingsContent({
 	const savedConfigured = Boolean(savedActiveProvider && status?.configured);
 	const showingSavedKeys =
 		form.enabled && savedConfigured && !editingKeys && !providerChanged;
-	const providerDocs = getProviderDocs(form.provider);
 	const providerNote =
 		form.provider === "recaptcha"
 			? __(
@@ -289,7 +268,6 @@ function CaptchaSettingsContent({
 					</p>
 				</div>
 				<div className="settings-section-tools">
-					<DocumentationLink href="https://go.peakurl.org/7dcc41" />
 					<div className="integrations-tab-controls">
 						<div className="integrations-tab-toggle-group">
 							<span className="integrations-tab-status-pill">
@@ -431,24 +409,7 @@ function CaptchaSettingsContent({
 								</div>
 							</div>
 
-							<div className="integrations-tab-captcha-card-footer">
-								{providerDocs ? (
-									<a
-										href={providerDocs.href}
-										target="_blank"
-										rel="noreferrer"
-										className="integrations-tab-docs-link"
-									>
-										<span>{providerDocs.label}</span>
-										<ExternalLink
-											size={13}
-											aria-hidden="true"
-										/>
-									</a>
-								) : (
-									<div />
-								)}
-
+							<div className="integrations-tab-captcha-card-footer sm:justify-end">
 								<div className="integrations-tab-captcha-footer-actions">
 									<Button
 										size="sm"
@@ -534,24 +495,7 @@ function CaptchaSettingsContent({
 								/>
 							</div>
 
-							<div className="integrations-tab-captcha-footer">
-								{providerDocs ? (
-									<a
-										href={providerDocs.href}
-										target="_blank"
-										rel="noreferrer"
-										className="integrations-tab-docs-link"
-									>
-										<span>{providerDocs.label}</span>
-										<ExternalLink
-											size={13}
-											aria-hidden="true"
-										/>
-									</a>
-								) : (
-									<div />
-								)}
-
+							<div className="integrations-tab-captcha-footer sm:justify-end">
 								<div className="integrations-tab-captcha-footer-actions">
 									{savedConfigured ? (
 										<Button

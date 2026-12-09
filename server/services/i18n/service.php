@@ -163,14 +163,18 @@ class I18n {
 	/**
 	 * Get the locale a site uses when no language is configured.
 	 *
-	 * Returns Constants::SITE_DEFAULT_LOCALE when its language pack is
-	 * installed, otherwise the built-in source locale.
+	 * Returns Constants::SITE_DEFAULT_LOCALE (or the PEAKURL_DEFAULT_SITE_LOCALE
+	 * environment override) when its language pack is installed, otherwise the
+	 * built-in source locale.
 	 *
 	 * @return string
 	 * @since 1.9.3
 	 */
 	public function get_site_default_locale(): string {
-		$locale = $this->locale_helper->canonicalize_locale( Constants::SITE_DEFAULT_LOCALE );
+		$override = getenv( Constants::SITE_DEFAULT_LOCALE_ENV );
+		$locale   = $this->locale_helper->canonicalize_locale(
+			is_string( $override ) && '' !== trim( $override ) ? $override : Constants::SITE_DEFAULT_LOCALE
+		);
 
 		if ( '' !== $locale && $this->is_locale_available( $locale ) ) {
 			return $locale;

@@ -11,7 +11,6 @@ import {
 	UserRound,
 } from "lucide-react";
 
-import { LOGIN_LOGO_URL, LOGIN_POWERED_BY_URL } from "@constants";
 import {
 	ApiErrorPage,
 	Button,
@@ -20,6 +19,7 @@ import {
 	PageLoader,
 	VerificationCodeInput,
 } from "@/components";
+import { getPeakURLData } from "@/data";
 import { __ } from "@/i18n";
 import { isDocumentRtl } from "@/i18n/direction";
 import { AuthLayout } from "@/pages/layout";
@@ -136,8 +136,6 @@ function LoginPage() {
 					? __("Two-Factor Check")
 					: __("Link Management")
 			}
-			brandHref={LOGIN_LOGO_URL}
-			poweredByHref={LOGIN_POWERED_BY_URL}
 			illustration={twoFactorRequired ? "verification" : "sign-in"}
 			showcaseTitle={
 				twoFactorRequired ? (
@@ -336,6 +334,15 @@ function LoginPage() {
 							? __("Verify & continue")
 							: __("Sign in")}
 				</Button>
+
+				{!twoFactorRequired && getPeakURLData().allowRegistration ? (
+					<p className="register-page-signin">
+						{__("Don’t have an account?")}{" "}
+						<Link to="/register" className="login-page-link">
+							{__("Create one")}
+						</Link>
+					</p>
+				) : null}
 
 				{twoFactorRequired ? (
 					<div className="login-page-actions">

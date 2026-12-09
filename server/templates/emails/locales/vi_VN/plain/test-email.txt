@@ -1,0 +1,12 @@
+Xin chào {{recipient}},
+
+Đây là email thử nghiệm từ {{site_name}}.
+
+Cấu hình gửi thư của bạn đã gửi được email bằng {{mail_driver}}.
+
+Quay lại Cấu hình email: {{dashboard_url}}
+
+Gửi lúc {{sent_at}}.
+
+Trân trọng,
+Đội ngũ {{site_name}}

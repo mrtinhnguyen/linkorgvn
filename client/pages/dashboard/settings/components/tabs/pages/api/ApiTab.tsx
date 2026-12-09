@@ -1,7 +1,6 @@
 import { Plus, Info, Key, Copy } from "lucide-react";
 
 import { Skeleton, Button, Input } from "@/components";
-import { DocumentationLink } from "@/pages/dashboard/settings/components/DocumentationLink";
 import { SectionTitle } from "@/pages/dashboard/settings/components/SectionTitle";
 import { __ } from "@/i18n";
 import { isDocumentRtl } from "@/i18n/direction";
@@ -33,7 +32,6 @@ function ApiTab({
 								)}
 							</p>
 						</div>
-						<DocumentationLink href="https://go.peakurl.org/d373f6" />
 					</div>
 					<div className="settings-api-endpoint">
 						<Input

@@ -59,6 +59,7 @@ import type {
 	StatusView,
 	SystemCheck,
 } from "../types";
+import { PEAKURL_SITE_NAME } from "@/constants";
 import { BackgroundJobsSummary } from "./components";
 
 function hasValue(value: unknown) {
@@ -1040,7 +1041,7 @@ function SystemStatusPage() {
 	];
 
 	const infoSections: InfoSectionData[] = [
-		{ id: "peakurl", title: "PeakURL", items: peakurlItems },
+		{ id: "peakurl", title: PEAKURL_SITE_NAME, items: peakurlItems },
 		{
 			id: "directories",
 			title: __("Directories and Sizes"),

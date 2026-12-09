@@ -2,8 +2,7 @@ import { useRef } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 
-import { DEFAULT_AUTH_LOGO_URL } from "@constants";
-import { Logo, PageIllustration, PoweredBy, ThemeToggle } from "@/components";
+import { Logo, PageIllustration, ThemeToggle } from "@/components";
 import { useFloatingArtwork, useRevealSequence } from "@/hooks";
 import { __ } from "@/i18n";
 import { isDocumentRtl } from "@/i18n/direction";
@@ -25,11 +24,6 @@ const AUTH_REVEAL_GROUPS = [
 			".auth-page-card-header, .auth-page-card-title, .auth-page-card-copy, .auth-page-form, .auth-page-status, .auth-page-alert, .auth-page-status-actions",
 		to: { duration: 0.34, stagger: 0.04, delay: 0.07 },
 	},
-	{
-		selector: ".auth-page-powered",
-		from: { y: 6, opacity: 0 },
-		to: { duration: 0.32, delay: 0.2 },
-	},
 ];
 
 function AuthLayout({
@@ -37,14 +31,12 @@ function AuthLayout({
 	backTo = "/login",
 	badgeIcon: BadgeIcon,
 	badgeLabel,
-	brandHref = DEFAULT_AUTH_LOGO_URL,
 	cardCopy,
 	cardTitle,
 	children,
 	illustration,
 	noteCopy,
 	noteTitle,
-	poweredByHref,
 	showcaseCopy,
 	showcaseFooter,
 	showcaseTitle,
@@ -103,11 +95,7 @@ function AuthLayout({
 						aria-labelledby="page-heading"
 					>
 						<header className="auth-page-card-header">
-							<Logo
-								size="md"
-								href={brandHref}
-								className="auth-page-logo"
-							/>
+							<Logo size="md" className="auth-page-logo" />
 							{backTo && (
 								<Link
 									to={backTo}
@@ -127,9 +115,6 @@ function AuthLayout({
 						{children}
 					</section>
 				</div>
-				<footer className="auth-page-powered">
-					<PoweredBy href={poweredByHref} />
-				</footer>
 			</div>
 		</main>
 	);

@@ -60,18 +60,47 @@ class Controller extends BaseController {
 	}
 
 	/**
-	 * Reject public registration for self-hosted installs.
+	 * Create an account from the public sign-up form when registration is enabled.
+	 *
+	 * Guarded by the PEAKURL_ALLOW_REGISTRATION switch, the configured CAPTCHA,
+	 * a honeypot field and a per-IP hourly limit. New accounts get the Editor
+	 * role and only see their own links unless granted "View Links Across Accounts".
 	 *
 	 * @param Request $request Incoming HTTP request.
-	 * @return array<string, mixed> Error response.
+	 * @return array<string, mixed> Created user or error response.
 	 * @since 1.0.0
+	 * @since 1.9.3 Opt-in public registration.
 	 */
 	public function register( Request $request ): array {
-		unset( $request );
+		if ( ! \peakurl_registration_enabled() ) {
+			return $this->error_response(
+				__( 'Public registration is disabled on this self-hosted release.', 'peakurl' ),
+				403,
+			);
+		}
 
-		return $this->error_response(
-			__( 'Public registration is disabled on this self-hosted release.', 'peakurl' ),
-			403,
+		// Bots fill every field; people never see this one.
+		if ( '' !== trim( (string) $request->get_body_param( 'website', '' ) ) ) {
+			return $this->error_response(
+				__( 'We could not create your account. Please try again.', 'peakurl' ),
+				422,
+			);
+		}
+
+		$this->verify_captcha_token( $request );
+
+		$per_ip_limit = \peakurl_config_int( \PeakURL\Core\Config\Constants::REGISTRATIONS_PER_IP_HOUR, 3 );
+		if ( $per_ip_limit > 0 && $this->auth_service->count_recent_registrations_from_ip( $request->get_ip_address(), 3600 ) >= $per_ip_limit ) {
+			return $this->error_response(
+				__( 'Too many accounts were created from your network recently. Please try again later.', 'peakurl' ),
+				429,
+			);
+		}
+
+		return $this->success_response(
+			$this->auth_service->register( $request, $request->get_body_params() ),
+			__( 'Account created.', 'peakurl' ),
+			201,
 		);
 	}
 

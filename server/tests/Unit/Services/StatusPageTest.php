@@ -47,7 +47,7 @@ class StatusPageTest extends TestCase {
 			$this->assertSame( $status, $response['status'], $state );
 			$this->assertSame( 'text/html; charset=utf-8', $response['headers']['Content-Type'] );
 			$this->assertStringContainsString( 'data:image/svg+xml;base64,', $html );
-			$this->assertStringContainsString( 'class="powered-by"', $html );
+			$this->assertStringNotContainsString( 'class="powered-by"', $html );
 			$this->assertStringContainsString( Brand::get_tagline(), $html );
 			$this->assertStringNotContainsString( '<img src=x', $html );
 			$this->assertStringContainsString( 'data-status-illustration="' . $illustration . '"', $html );
@@ -112,11 +112,12 @@ class StatusPageTest extends TestCase {
 		);
 		$this->assertStringContainsString( '<html lang="ar" dir="rtl"', $html );
 		$this->assertSame( 1, substr_count( $html, '<meta name="generator"' ) );
-		$this->assertStringContainsString( 'content="PeakURL 9.9.9"', $html );
+		$this->assertStringContainsString( 'content="Link.org.vn 9.9.9"', $html );
 		$this->assertStringContainsString( '--background:', $html );
-		$this->assertStringContainsString( 'status-brand-wordmark', $html );
-		$this->assertStringContainsString( 'powered-by-wordmark', $html );
+		$this->assertStringContainsString( 'status-brand-name', $html );
+		$this->assertStringNotContainsString( 'class="powered-by-wordmark', $html );
 		$this->assertStringNotContainsString( 'PlusJakartaSans', $html );
-		$this->assertStringContainsString( 'var(--logo-foreground, #126e68)', $html );
+		$this->assertStringContainsString( 'fill="#0B4FA0"', $html );
+		$this->assertStringNotContainsString( 'peakurl.org', $html );
 	}
 }

@@ -1,11 +1,11 @@
 {
-	"name": "PeakURL",
-	"short_name": "PeakURL",
+	"name": "Link.org.vn",
+	"short_name": "Link.org.vn",
 	"start_url": "./dashboard",
 	"scope": "./",
 	"display": "standalone",
 	"background_color": "#0E1312",
-	"theme_color": "#17373B",
+	"theme_color": "#0B4FA0",
 	"icons": [
 		{
 			"src": "./favicon.svg",

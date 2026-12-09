@@ -24,7 +24,6 @@ import {
 	Skeleton,
 } from "@/components";
 import { SectionTitle } from "@/pages/dashboard/settings/components/SectionTitle";
-import { DocumentationLink } from "@/pages/dashboard/settings/components/DocumentationLink";
 import {
 	useDeleteWebhookMutation,
 	useGetWebhookEventsQuery,
@@ -310,7 +309,6 @@ function IntegrationsTab({ notification }: IntegrationsTabProps) {
 					</div>
 
 					<div className="settings-section-tools">
-						<DocumentationLink href="https://go.peakurl.org/5f866a" />
 						<div className="integrations-tab-controls">
 							{isWebhooksEnabled && webhooks.length > 0 && (
 								<Button

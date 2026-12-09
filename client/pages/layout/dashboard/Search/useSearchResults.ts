@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
-import { Heart, Link2, Search, User } from "lucide-react";
+import { Link2, Search, User } from "lucide-react";
 import { dashboardPageIcons } from "@/pages/dashboard/navigation";
 
 import { useAdminAccess } from "@/hooks";
-import { SPONSOR_URL } from "@/constants";
 import { __, sprintf } from "@/i18n";
 import { getLinkDisplayTitle, getShortUrl } from "@/shared/links";
 import { useGetAllUsersQuery, useGetUrlsQuery } from "@/state/slices/api";
@@ -95,28 +94,6 @@ export function useSearchResults(query: string, open: boolean) {
 			})),
 		},
 	];
-	const sponsorTerms = [
-		__("Sponsor"),
-		__("Support PeakURL"),
-		"sponsor",
-		"support",
-		"donate",
-	];
-	if (
-		sponsorTerms.some((term) =>
-			term.toLowerCase().includes(trimmedQuery.toLowerCase())
-		)
-	) {
-		groups[0]?.items.push({
-			id: "sponsor",
-			title: __("Sponsor PeakURL"),
-			description: __("Support the project"),
-			href: SPONSOR_URL,
-			icon: Heart,
-			external: true,
-		});
-	}
-
 	if (canSearch && access.canViewLinks) {
 		groups.push({
 			id: "links",

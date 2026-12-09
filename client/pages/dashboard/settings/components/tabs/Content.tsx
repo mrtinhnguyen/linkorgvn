@@ -21,11 +21,6 @@ import {
 	useSaveMailConfigurationMutation,
 	useSendTestEmailMutation,
 	useDownloadGeoipDatabaseMutation,
-	useGetUpdateStatusQuery,
-	useCheckForUpdatesMutation,
-	useApplyUpdateMutation,
-	useReinstallUpdateMutation,
-	useUpgradeDatabaseSchemaMutation,
 } from "@/state/slices/api";
 import { __, sprintf } from "@/i18n";
 import { updatePeakURLData } from "@/data";
@@ -44,7 +39,6 @@ import type {
 	GeoipConfigurationPayload,
 	MailConfigurationPayload,
 	ProfileUser,
-	ReleaseAction,
 } from "./types";
 import {
 	ApiKeyModals,
@@ -55,11 +49,8 @@ import {
 	LocationDataTab,
 	McpTab,
 	PerformanceTab,
-	ReleaseInstallProgress,
 	SecurityTab,
-	UpdatesTab,
 	type SecurityFormState,
-	useReleaseInstallProgress,
 } from "./pages";
 
 const createGeneralForm = (user?: ProfileUser | null): GeneralFormState => ({
@@ -162,23 +153,6 @@ const Content = ({ activeTab }: ContentProps) => {
 		useSendTestEmailMutation();
 	const [downloadGeoipDatabase, { isLoading: isDownloadingGeoipDatabase }] =
 		useDownloadGeoipDatabaseMutation();
-	const {
-		data: updateStatus,
-		error: updateError,
-		isFetching: isFetchingUpdateStatus,
-	} = useGetUpdateStatusQuery(undefined, {
-		skip: activeTab !== "updates",
-	});
-	const [checkForUpdates, { isLoading: isCheckingForUpdates }] =
-		useCheckForUpdatesMutation();
-	const [applyUpdate, { isLoading: isApplyingUpdate }] =
-		useApplyUpdateMutation();
-	const [reinstallUpdate, { isLoading: isReinstallingUpdate }] =
-		useReinstallUpdateMutation();
-	const [upgradeDatabaseSchema, { isLoading: isUpgradingDatabaseSchema }] =
-		useUpgradeDatabaseSchemaMutation();
-	const updateStatusData = updateStatus?.data || null;
-	const isInstallingRelease = isApplyingUpdate || isReinstallingUpdate;
 
 	const user = userData?.data || authUser || null;
 	const isLoadingProfile = isLoadingUser && !user;
@@ -197,16 +171,6 @@ const Content = ({ activeTab }: ContentProps) => {
 		useState<ApiKeySummary | null>(null);
 	const [keyLabel, setKeyLabel] = useState("");
 	const [newApiBaseUrl, setNewApiBaseUrl] = useState("");
-	const {
-		pendingReleaseAction,
-		setPendingReleaseAction,
-		activeReleaseInstallAction,
-		releaseInstallProgress,
-		startReleaseInstallProgress,
-		startReleaseInstallCompletion,
-		resetReleaseInstallProgress,
-		closePendingReleaseAction,
-	} = useReleaseInstallProgress();
 
 	const handleGeneralSubmit = async (generalForm: GeneralFormPayload) => {
 		const {
@@ -487,43 +451,6 @@ const Content = ({ activeTab }: ContentProps) => {
 		setNewApiBaseUrl("");
 	};
 
-	const handleCheckForUpdates = async () => {
-		try {
-			const result = await checkForUpdates(undefined).unwrap();
-			const latestVersion = result?.data?.latestVersion;
-			const currentVersion = result?.data?.currentVersion;
-
-			if (result?.data?.updateAvailable && latestVersion) {
-				notification.success(
-					__("Update available"),
-					sprintf(
-						__("PeakURL %s is ready to install."),
-						latestVersion
-					)
-				);
-				return;
-			}
-
-			notification.success(
-				__("Up to date"),
-				currentVersion
-					? sprintf(
-							__("PeakURL %s is already on the latest version."),
-							currentVersion
-						)
-					: __("PeakURL is already on the latest version.")
-			);
-		} catch (err) {
-			notification.error(
-				__("Update check failed"),
-				getErrorMessage(
-					err,
-					__("PeakURL could not reach the update service.")
-				)
-			);
-		}
-	};
-
 	const handleSaveGeoipConfiguration = async (
 		values: GeoipConfigurationPayload
 	) => {
@@ -607,79 +534,6 @@ const Content = ({ activeTab }: ContentProps) => {
 				getErrorMessage(
 					err,
 					__("PeakURL could not send the test email.")
-				)
-			);
-		}
-	};
-
-	const runReleaseInstall = async (action: ReleaseAction) => {
-		const isReinstall = action === "reinstall";
-		const installRelease = isReinstall ? reinstallUpdate : applyUpdate;
-		startReleaseInstallProgress(action);
-
-		try {
-			const result = await installRelease(undefined).unwrap();
-			const appliedVersion = result?.data?.currentVersion;
-			startReleaseInstallCompletion(action, appliedVersion, () => {
-				notification.success(
-					isReinstall
-						? __("Release reinstalled")
-						: __("Update installed"),
-					appliedVersion
-						? sprintf(
-								isReinstall
-									? __("PeakURL %s has been reinstalled.")
-									: __("PeakURL %s is now installed."),
-								appliedVersion
-							)
-						: isReinstall
-							? __("The latest version has been reinstalled.")
-							: __("The latest version is now installed.")
-				);
-			});
-		} catch (err) {
-			notification.error(
-				isReinstall ? __("Reinstall failed") : __("Update failed"),
-				getErrorMessage(
-					err,
-					isReinstall
-						? __("PeakURL could not reinstall the latest version.")
-						: __("PeakURL could not apply the update.")
-				)
-			);
-			resetReleaseInstallProgress();
-		}
-	};
-
-	const handleApplyUpdate = async () => {
-		setPendingReleaseAction(null);
-		await runReleaseInstall("install");
-	};
-
-	const handleReinstallUpdate = async () => {
-		setPendingReleaseAction(null);
-		await runReleaseInstall("reinstall");
-	};
-
-	const handleUpgradeDatabase = async () => {
-		try {
-			const result = await upgradeDatabaseSchema(undefined).unwrap();
-			const issuesCount = Number(result?.data?.issuesCount || 0);
-
-			notification.success(
-				__("Database updated"),
-				issuesCount > 0
-					? __(
-							"PeakURL repaired the database schema. Review any remaining warnings below."
-						)
-					: __("The database schema is now current.")
-			);
-		} catch (err) {
-			notification.error(
-				__("Database upgrade failed"),
-				getErrorMessage(
-					err,
-					__("PeakURL could not repair the database schema.")
 				)
 			);
 		}
@@ -807,22 +661,6 @@ const Content = ({ activeTab }: ContentProps) => {
 				/>
 			)}
 
-			{activeTab === "updates" && (
-				<UpdatesTab
-					status={updateStatusData}
-					errorMessage={extractErrorMessage(updateError)}
-					isLoading={isFetchingUpdateStatus}
-					isChecking={isCheckingForUpdates}
-					isApplying={isApplyingUpdate}
-					isReinstalling={isReinstallingUpdate}
-					isRepairing={isUpgradingDatabaseSchema}
-					onCheck={handleCheckForUpdates}
-					onApply={() => setPendingReleaseAction("install")}
-					onReinstall={() => setPendingReleaseAction("reinstall")}
-					onRepair={handleUpgradeDatabase}
-				/>
-			)}
-
 			<ApiKeyModals
 				showCreateModal={showCreateModal}
 				setShowCreateModal={setShowCreateModal}
@@ -862,57 +700,6 @@ const Content = ({ activeTab }: ContentProps) => {
 				onConfirm={handleDeleteKey}
 				loading={isDeletingKey}
 			/>
-			<ConfirmDialog
-				open={Boolean(pendingReleaseAction)}
-				onClose={closePendingReleaseAction}
-				title={sprintf(
-					pendingReleaseAction === "reinstall"
-						? __("Reinstall PeakURL %s?")
-						: __("Install PeakURL %s?"),
-					updateStatusData?.latestVersion ||
-						updateStatusData?.currentVersion ||
-						__("update")
-				)}
-				description={
-					releaseInstallProgress
-						? ""
-						: pendingReleaseAction === "reinstall"
-							? __(
-									"PeakURL will restore the latest version and refresh the included files."
-								)
-							: __(
-									"PeakURL will install the latest version and refresh the included files."
-								)
-				}
-				confirmText={
-					pendingReleaseAction === "reinstall"
-						? __("Reinstall latest version")
-						: __("Install update")
-				}
-				cancelText={__("Cancel")}
-				onConfirm={
-					pendingReleaseAction === "reinstall"
-						? handleReinstallUpdate
-						: handleApplyUpdate
-				}
-				loading={isInstallingRelease}
-			/>
-			<ConfirmDialog
-				open={Boolean(
-					activeReleaseInstallAction && releaseInstallProgress
-				)}
-				onClose={() => {}}
-				title=""
-				onConfirm={() => {}}
-				hideActions
-			>
-				{releaseInstallProgress ? (
-					<ReleaseInstallProgress
-						progress={releaseInstallProgress}
-						compact
-					/>
-				) : null}
-			</ConfirmDialog>
 		</div>
 	);
 };

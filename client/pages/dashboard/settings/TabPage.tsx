@@ -4,10 +4,8 @@ import { PageHeader } from "@/components";
 import { __ } from "@/i18n";
 import NotFoundPage from "@/pages/NotFoundPage";
 import { getSettingsLabels, isValidSettingsTab } from "@/router/tabs";
-import type { SettingsTabId } from "@/router/tabs";
 
 import { Content } from "./components";
-import { DocumentationLink } from "./components/DocumentationLink";
 import { useSettingsAccess } from "./components/layout";
 
 function getSettingsDescriptions() {
@@ -36,9 +34,6 @@ function getSettingsDescriptions() {
 		location: __(
 			"Enable country and city analytics with a local MaxMind GeoLite2 City database stored in your persistent content folder."
 		),
-		updates: __(
-			"Check for application updates and manage your installation’s database schema."
-		),
 	};
 }
 
@@ -58,13 +53,6 @@ export default function TabPage() {
 		return null;
 	}
 
-	const documentation: Partial<Record<SettingsTabId, string>> = {
-		mcp: "https://peakurl.org/docs/mcp",
-		performance: "https://go.peakurl.org/227c49",
-		email: "https://go.peakurl.org/d80593",
-	};
-	const documentationHref = documentation[tab];
-
 	return (
 		<div className="settings-tab-page">
 			<PageHeader
@@ -78,20 +66,6 @@ export default function TabPage() {
 					) : undefined
 				}
 				description={<bdi>{getSettingsDescriptions()[tab]}</bdi>}
-				actions={
-					documentationHref && (
-						<div className="settings-page-actions">
-							<DocumentationLink
-								href={documentationHref}
-								label={
-									tab === "mcp"
-										? __("MCP Documentation")
-										: undefined
-								}
-							/>
-						</div>
-					)
-				}
 			/>
 			<Content activeTab={tab} />
 		</div>

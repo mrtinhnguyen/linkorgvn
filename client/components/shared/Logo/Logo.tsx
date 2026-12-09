@@ -2,14 +2,13 @@ import { Link } from "react-router";
 import { PEAKURL_SITE_NAME } from "@/constants";
 import { cn } from "@/shared/formatting";
 import type { LogoProps } from "../types";
-import { LogoIcon } from "./LogoIcon";
+import { BrandMark } from "./BrandMark";
 
-/** Shared Compression mark followed by the site name as a text wordmark. */
+/** Link.org.vn mark followed by the site name as a text wordmark. */
 export function Logo({
 	size = "md",
 	tone = "light",
 	showName = true,
-	loop = false,
 	className,
 	to,
 	href,
@@ -18,7 +17,7 @@ export function Logo({
 	const label = showName ? undefined : PEAKURL_SITE_NAME;
 	const artwork = (
 		<>
-			<LogoIcon size={72} className="logo-mark" loop={loop} />
+			<BrandMark size={72} className="logo-mark" />
 			{showName && (
 				<span className="logo-name">
 					<span className="logo-wordmark-text">

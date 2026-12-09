@@ -901,7 +901,7 @@ class LinksDatabasePersistenceTest extends TestCase {
 		$this->assertSame( 2, (int) $stmt->fetchColumn(), 'Empty Trash denial must produce zero database mutations.' );
 	}
 
-	public function test_editor_can_view_administrator_created_link_in_database(): void {
+	public function test_editor_cannot_view_administrator_created_link_in_database(): void {
 		$admin_alias = $this->test_prefix . 'view-admin';
 		$res_admin   = $this->dispatch(
 			$this->admin_request(
@@ -917,10 +917,13 @@ class LinksDatabasePersistenceTest extends TestCase {
 		);
 		$admin_id    = $res_admin['body']['data']['id'];
 
-		// Editor can view administrator-created link
+		// Editors only see their own links: another account's link looks missing.
 		$view_res = $this->dispatch( $this->editor_request( 'GET', '/api/v1/urls/' . $admin_id ) );
-		$this->assertSame( 200, $view_res['status'] );
-		$this->assertSame( 'Admin Created Link', $view_res['body']['data']['title'] );
+		$this->assertSame( 404, $view_res['status'] );
+
+		$admin_view = $this->dispatch( $this->admin_request( 'GET', '/api/v1/urls/' . $admin_id ) );
+		$this->assertSame( 200, $admin_view['status'] );
+		$this->assertSame( 'Admin Created Link', $admin_view['body']['data']['title'] );
 	}
 
 	public function test_editor_can_edit_administrator_created_link_in_database(): void {
@@ -2066,52 +2069,42 @@ class LinksDatabasePersistenceTest extends TestCase {
 		$this->assertSame( 200, $admin_sort_uniq['status'] );
 		$this->assertSame( $id_a, $admin_sort_uniq['body']['data']['items'][0]['id'] );
 
-		// 4. Editor B Request (view_links=true, view_analytics=true):
-		// Sees all 3 inventory rows, but ONLY B's metrics are numeric. Link A and Link C have clicks=null and uniqueClicks=null.
+		// 4. Editor B Request (view_links=true, view_analytics=true, no view_any_link):
+		// Sees only the link it owns, with its metrics.
 		$editor_list_req = $this->editor_request( 'GET', '/api/v1/urls', array( 'search' => $this->test_prefix ) );
 		$editor_list_res = $this->dispatch( $editor_list_req );
 		$this->assertSame( 200, $editor_list_res['status'] );
 		$editor_items = array_column( $editor_list_res['body']['data']['items'], null, 'id' );
 
-		// Non-owned Link A: clicks and uniqueClicks are null
-		$this->assertNull( $editor_items[ $id_a ]['clicks'] );
-		$this->assertNull( $editor_items[ $id_a ]['uniqueClicks'] );
-
-		// Non-owned Link C: clicks and uniqueClicks are null
-		$this->assertNull( $editor_items[ $id_c ]['clicks'] );
-		$this->assertNull( $editor_items[ $id_c ]['uniqueClicks'] );
+		// Links owned by other accounts are not listed at all.
+		$this->assertArrayNotHasKey( $id_a, $editor_items );
+		$this->assertArrayNotHasKey( $id_c, $editor_items );
 
 		// Owned Link B: metrics retained
 		$this->assertSame( 3, $editor_items[ $id_b ]['clicks'] );
 		$this->assertSame( 2, $editor_items[ $id_b ]['uniqueClicks'] );
 
-		// Aggregates for Editor B: ONLY Link B's clicks (3 total, 2 unique), while general inventory count is site-wide (3 active)
+		// Aggregates for Editor B cover only Link B (3 total, 2 unique, 1 active).
 		$this->assertSame( 3, $editor_list_res['body']['data']['meta']['totalClicks'] );
 		$this->assertSame( 2, $editor_list_res['body']['data']['meta']['uniqueClicks'] );
-		$this->assertSame( 3, $editor_list_res['body']['data']['meta']['activeLinks'] );
+		$this->assertSame( 1, $editor_list_res['body']['data']['meta']['activeLinks'] );
 
 		// 5. Editor B Export Request:
 		$editor_export_res = $this->dispatch( $this->editor_request( 'GET', '/api/v1/urls/export', array( 'search' => $this->test_prefix ) ) );
 		$this->assertSame( 200, $editor_export_res['status'] );
 		$export_items = array_column( $editor_export_res['body']['data']['items'], null, 'id' );
 
-		$this->assertNull( $export_items[ $id_a ]['clicks'] );
-		$this->assertNull( $export_items[ $id_a ]['uniqueClicks'] );
-		$this->assertNull( $export_items[ $id_c ]['clicks'] );
-		$this->assertNull( $export_items[ $id_c ]['uniqueClicks'] );
+		$this->assertArrayNotHasKey( $id_a, $export_items );
+		$this->assertArrayNotHasKey( $id_c, $export_items );
 		$this->assertSame( 3, $export_items[ $id_b ]['clicks'] );
 		$this->assertSame( 2, $export_items[ $id_b ]['uniqueClicks'] );
 
 		// 6. Editor B Single-Link Details:
 		$detail_a = $this->dispatch( $this->editor_request( 'GET', "/api/v1/urls/{$id_a}" ) );
-		$this->assertSame( 200, $detail_a['status'] );
-		$this->assertNull( $detail_a['body']['data']['clicks'] );
-		$this->assertNull( $detail_a['body']['data']['uniqueClicks'] );
+		$this->assertSame( 404, $detail_a['status'] );
 
 		$detail_c = $this->dispatch( $this->editor_request( 'GET', "/api/v1/urls/{$id_c}" ) );
-		$this->assertSame( 200, $detail_c['status'] );
-		$this->assertNull( $detail_c['body']['data']['clicks'] );
-		$this->assertNull( $detail_c['body']['data']['uniqueClicks'] );
+		$this->assertSame( 404, $detail_c['status'] );
 
 		$detail_b = $this->dispatch( $this->editor_request( 'GET', "/api/v1/urls/{$id_b}" ) );
 		$this->assertSame( 200, $detail_b['status'] );
@@ -2246,7 +2239,7 @@ class LinksDatabasePersistenceTest extends TestCase {
 		$this->assertSame( 200, $no_analytics_list['status'] );
 		$this->assertNull( $no_analytics_list['body']['data']['meta']['totalClicks'] );
 		$this->assertNull( $no_analytics_list['body']['data']['meta']['uniqueClicks'] );
-		$this->assertSame( 3, $no_analytics_list['body']['data']['meta']['activeLinks'] );
+		$this->assertSame( 1, $no_analytics_list['body']['data']['meta']['activeLinks'] );
 
 		foreach ( $no_analytics_list['body']['data']['items'] as $item ) {
 			$this->assertNull( $item['clicks'] );
@@ -2636,5 +2629,132 @@ class LinksDatabasePersistenceTest extends TestCase {
 		$this->pdo->exec(
 			"DELETE FROM peakurl_settings WHERE setting_key = '" . Constants::SETTING_ROLE_CAPABILITIES . "'"
 		);
+	}
+
+	private function register_request( array $body, string $ip = '203.0.113.10' ): Request {
+		return new Request(
+			'POST',
+			'/api/v1/auth/register',
+			array(),
+			$body,
+			array(),
+			array(),
+			array(
+				'REMOTE_ADDR' => $ip,
+				'HTTP_ORIGIN' => 'https://peakurl.dev',
+			)
+		);
+	}
+
+	private function delete_users_by_prefix( string $prefix ): void {
+		$stmt = $this->pdo->prepare( 'DELETE FROM peakurl_users WHERE username LIKE :prefix' );
+		$stmt->execute( array( 'prefix' => $prefix . '%' ) );
+	}
+
+	public function test_public_registration_is_disabled_by_default(): void {
+		$res = $this->dispatch(
+			$this->register_request(
+				array(
+					'email'    => 'nobody@example.com',
+					'username' => 'nobody',
+					'password' => 'Str0ng-Passw0rd!',
+				)
+			)
+		);
+
+		$this->assertSame( 403, $res['status'] );
+	}
+
+	public function test_public_registration_creates_editor_and_rejects_honeypot_and_ip_floods(): void {
+		$prefix = 'reg' . bin2hex( random_bytes( 3 ) );
+		\add_filter( 'registration_enabled', static fn(): bool => true );
+		\add_filter(
+			'peakurl_config_int',
+			static fn( int $value, string $key ): int => Constants::REGISTRATIONS_PER_IP_HOUR === $key ? 1 : $value,
+			10,
+			2
+		);
+
+		try {
+			$bot = $this->dispatch(
+				$this->register_request(
+					array(
+						'email'    => $prefix . 'bot@example.com',
+						'username' => $prefix . 'bot',
+						'password' => 'Str0ng-Passw0rd!',
+						'website'  => 'https://spam.example',
+					)
+				)
+			);
+			$this->assertSame( 422, $bot['status'] );
+
+			$ip    = '198.51.100.' . random_int( 1, 254 );
+			$first = $this->dispatch(
+				$this->register_request(
+					array(
+						'email'    => $prefix . 'a@example.com',
+						'username' => $prefix . 'a',
+						'password' => 'Str0ng-Passw0rd!',
+					),
+					$ip
+				)
+			);
+			$this->assertSame( 201, $first['status'] );
+
+			$stmt = $this->pdo->prepare( 'SELECT role FROM peakurl_users WHERE username = :username' );
+			$stmt->execute( array( 'username' => $prefix . 'a' ) );
+			$this->assertSame( 'editor', $stmt->fetchColumn() );
+
+			$second = $this->dispatch(
+				$this->register_request(
+					array(
+						'email'    => $prefix . 'b@example.com',
+						'username' => $prefix . 'b',
+						'password' => 'Str0ng-Passw0rd!',
+					),
+					$ip
+				)
+			);
+			$this->assertSame( 429, $second['status'] );
+		} finally {
+			\remove_all_filters( 'registration_enabled' );
+			\remove_all_filters( 'peakurl_config_int' );
+			$this->delete_users_by_prefix( $prefix );
+		}
+	}
+
+	public function test_daily_link_limit_blocks_editor_but_not_admin(): void {
+		$stmt = $this->pdo->prepare( 'SELECT COUNT(*) FROM peakurl_urls WHERE user_id = 9999 AND created_at >= :since' );
+		$stmt->execute( array( 'since' => gmdate( 'Y-m-d H:i:s', time() - 86400 ) ) );
+		$limit = (int) $stmt->fetchColumn() + 1;
+
+		\add_filter(
+			'peakurl_config_int',
+			static fn( int $value, string $key ): int => Constants::DAILY_LINK_LIMIT === $key ? $limit : $value,
+			10,
+			2
+		);
+
+		try {
+			$create = function ( callable $request_factory, string $suffix ): array {
+				return $this->dispatch(
+					$request_factory(
+						'POST',
+						'/api/v1/urls',
+						array(),
+						array(
+							'destinationUrl' => 'https://example.com/quota-' . $suffix,
+							'alias'          => $this->test_prefix . 'quota-' . $suffix,
+						)
+					)
+				);
+			};
+
+			$this->assertSame( 201, $create( array( $this, 'editor_request' ), 'one' )['status'] );
+			$this->assertSame( 429, $create( array( $this, 'editor_request' ), 'two' )['status'] );
+			$this->assertSame( 201, $create( array( $this, 'admin_request' ), 'admin' )['status'] );
+		} finally {
+			\remove_all_filters( 'peakurl_config_int' );
+		}
 	}
 }

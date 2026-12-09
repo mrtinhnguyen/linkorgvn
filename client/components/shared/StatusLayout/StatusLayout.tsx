@@ -7,7 +7,6 @@ import { getBrandTagline } from "@/shared/branding";
 
 import { Logo } from "../Logo";
 import { PageIllustration } from "../PageIllustration";
-import { PoweredBy } from "../PoweredBy";
 import { ThemeToggle } from "../ThemeToggle";
 
 interface StatusLayoutProps {
@@ -86,9 +85,6 @@ export function StatusLayout({
 					</section>
 					{children}
 				</main>
-				<footer className="status-footer">
-					<PoweredBy />
-				</footer>
 			</div>
 		</div>
 	);

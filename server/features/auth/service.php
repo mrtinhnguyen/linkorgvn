@@ -435,6 +435,7 @@ class Service {
 				'last_name'                     => trim( (string) ( $payload['lastName'] ?? '' ) ),
 				'username'                      => $username,
 				'email'                         => $email,
+				'role'                          => 'editor',
 				'password_hash'                 => password_hash( $password, PASSWORD_DEFAULT ),
 				'email_verification_token'      => $verification_token['hash'],
 				'email_verification_expires_at' => gmdate(
@@ -476,6 +477,40 @@ class Service {
 		}
 
 		return $this->format_user( $user, $request );
+	}
+
+	/**
+	 * Count accounts registered from an IP address within a recent window.
+	 *
+	 * Uses the session opened at registration, so no extra table is needed.
+	 *
+	 * @param string $ip_address Client IP address.
+	 * @param int    $seconds    Look-back window in seconds.
+	 * @return int
+	 * @since 1.9.3
+	 */
+	public function count_recent_registrations_from_ip( string $ip_address, int $seconds ): int {
+		$ip_address = trim( $ip_address );
+
+		if ( '' === $ip_address ) {
+			return 0;
+		}
+
+		$since = gmdate( 'Y-m-d H:i:s', time() - max( 1, $seconds ) );
+
+		return (int) $this->db->get_var(
+			'SELECT COUNT(DISTINCT u.id)
+			FROM users u
+			INNER JOIN sessions s ON s.user_id = u.id
+			WHERE s.ip_address = :ip_address
+			AND u.created_at >= :users_since
+			AND s.created_at >= :sessions_since',
+			array(
+				'ip_address'     => $ip_address,
+				'users_since'    => $since,
+				'sessions_since' => $since,
+			),
+		);
 	}
 
 	/**

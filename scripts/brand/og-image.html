@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="vi">
+	<head>
+		<meta charset="utf-8" />
+		<style>
+			* {
+				box-sizing: border-box;
+				margin: 0;
+			}
+			body {
+				width: 1200px;
+				height: 630px;
+				overflow: hidden;
+				position: relative;
+				font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+				color: #fff;
+				background:
+					radial-gradient(
+						circle at 85% 20%,
+						#1a6fd1 0%,
+						transparent 45%
+					),
+					linear-gradient(135deg, #0b4fa0 0%, #07325f 100%);
+			}
+			.bg-mark {
+				position: absolute;
+				right: -90px;
+				bottom: -110px;
+				width: 560px;
+				opacity: 0.09;
+			}
+			.wrap {
+				position: absolute;
+				inset: 72px 80px;
+				display: flex;
+				flex-direction: column;
+			}
+			.brand {
+				display: flex;
+				align-items: center;
+				gap: 22px;
+			}
+			.brand svg {
+				width: 88px;
+				height: 88px;
+				border-radius: 21px;
+				box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+			}
+			.brand-name {
+				font-size: 54px;
+				font-weight: 700;
+				letter-spacing: -1px;
+			}
+			.brand-name span {
+				color: #ffc20e;
+				font-weight: 600;
+			}
+			h1 {
+				margin-top: 56px;
+				font-size: 64px;
+				line-height: 1.12;
+				font-weight: 700;
+				letter-spacing: -1.5px;
+				max-width: 900px;
+			}
+			p {
+				margin-top: 22px;
+				font-size: 29px;
+				color: rgba(255, 255, 255, 0.82);
+			}
+			.demo {
+				margin-top: auto;
+				display: flex;
+				align-items: center;
+				gap: 20px;
+				font-size: 26px;
+			}
+			.long {
+				color: rgba(255, 255, 255, 0.55);
+				text-decoration: line-through;
+				text-decoration-color: rgba(255, 194, 14, 0.8);
+			}
+			.arrow {
+				color: #ffc20e;
+				font-weight: 700;
+			}
+			.short {
+				background: #fff;
+				color: #0b4fa0;
+				font-weight: 700;
+				padding: 12px 26px;
+				border-radius: 999px;
+			}
+		</style>
+	</head>
+	<body>
+		<svg class="bg-mark" viewBox="0 0 64 64">
+			<g
+				transform="rotate(-45 32 32)"
+				fill="none"
+				stroke="#fff"
+				stroke-width="5.5"
+			>
+				<rect x="9" y="24.5" width="27" height="15" rx="7.5" />
+				<rect x="28" y="24.5" width="27" height="15" rx="7.5" />
+			</g>
+		</svg>
+		<div class="wrap">
+			<div class="brand">
+				<svg viewBox="0 0 64 64">
+					<rect width="64" height="64" fill="#0B4FA0" />
+					<g
+						transform="rotate(-45 32 32)"
+						fill="none"
+						stroke="#fff"
+						stroke-width="5.5"
+					>
+						<rect x="9" y="24.5" width="27" height="15" rx="7.5" />
+						<rect x="28" y="24.5" width="27" height="15" rx="7.5" />
+					</g>
+					<circle cx="49.5" cy="49.5" r="5" fill="#FFC20E" />
+				</svg>
+				<div class="brand-name">Link<span>.org.vn</span></div>
+			</div>
+			<h1>Rút gọn liên kết, theo dõi mọi lượt nhấp</h1>
+			<p>
+				Nền tảng rút gọn link cho người Việt · Mã QR · Thống kê theo
+				thời gian thực
+			</p>
+			<div class="demo">
+				<span class="long"
+					>https://vi-du.vn/tin-tuc/2026/12/bai-viet-rat-dai</span
+				>
+				<span class="arrow">→</span>
+				<span class="short">link.org.vn/abc123</span>
+			</div>
+		</div>
+	</body>
+</html>

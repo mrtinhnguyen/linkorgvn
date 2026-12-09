@@ -86,8 +86,8 @@ class InstallLocaleTest extends TestCase {
 			'xx-YY,zz-ZZ;q=0.8',
 		);
 
-		$this->assertSame( Constants::SITE_DEFAULT_LOCALE, $installer_locale->get_locale() );
-		$this->assertSame( 'vi-VN', $installer_locale->get_html_lang() );
+		$this->assertSame( Constants::DEFAULT_LOCALE, $installer_locale->get_locale() );
+		$this->assertSame( 'en-US', $installer_locale->get_html_lang() );
 		$this->assertSame( 'ltr', $installer_locale->get_text_direction() );
 	}
 
@@ -98,7 +98,23 @@ class InstallLocaleTest extends TestCase {
 			'',
 		);
 
-		$this->assertSame( Constants::SITE_DEFAULT_LOCALE, $installer_locale->get_locale() );
+		$this->assertSame( Constants::DEFAULT_LOCALE, $installer_locale->get_locale() );
+	}
+
+	public function test_vietnamese_is_the_site_default_without_override(): void {
+		$previous = getenv( Constants::SITE_DEFAULT_LOCALE_ENV );
+		putenv( Constants::SITE_DEFAULT_LOCALE_ENV );
+
+		try {
+			$installer_locale = new InstallLocale( $this->root_path, null, '' );
+
+			$this->assertSame( Constants::SITE_DEFAULT_LOCALE, $installer_locale->get_locale() );
+			$this->assertSame( 'vi-VN', $installer_locale->get_html_lang() );
+		} finally {
+			if ( false !== $previous ) {
+				putenv( Constants::SITE_DEFAULT_LOCALE_ENV . '=' . $previous );
+			}
+		}
 	}
 
 	public function test_rtl_locale_produces_rtl_direction(): void {

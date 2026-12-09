@@ -5,7 +5,6 @@ import {
 	ChevronDown,
 	ChevronUp,
 	Clock,
-	ExternalLink,
 	History,
 	RefreshCw,
 	RotateCcw,
@@ -1017,20 +1016,7 @@ export function WebhookDeliveryDrawer({
 							</div>
 
 							{/* Drawer Footer */}
-							<div className="drawer-footer webhook-drawer-footer">
-								<a
-									href="https://go.peakurl.org/5f866a"
-									target="_blank"
-									rel="noopener noreferrer"
-									dir={direction}
-									className="inline-flex items-center gap-1.5 text-xs font-medium text-accent hover:underline"
-								>
-									<ExternalLink
-										size={12}
-										className="shrink-0"
-									/>
-									{__("Webhook delivery & retry guide")}
-								</a>
+							<div className="drawer-footer webhook-drawer-footer justify-end">
 								<Button
 									variant="secondary"
 									size="sm"

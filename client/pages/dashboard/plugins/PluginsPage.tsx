@@ -1,32 +1,19 @@
 import { useState } from "react";
-import {
-	ArrowLeft,
-	ExternalLink,
-	Package,
-	Plus,
-	ShieldCheck,
-	Upload,
-} from "lucide-react";
-import { useLocation, useNavigate } from "react-router";
+import { Package, ShieldCheck, Upload } from "lucide-react";
 
 import { Button, PageHeader } from "@/components";
-import { SUBMIT_PLUGIN_URL } from "@/constants";
 import { useAdminAccess } from "@/hooks";
 import { __ } from "@/i18n";
 import { useGetInstalledPluginsQuery } from "@/state/slices/api/system";
 
 import {
-	AddNewPluginsView,
 	InstalledPluginsTable,
 	PluginTabs,
+	PluginUploadPanel,
 } from "./components";
 import type { PluginTabItem, TabId } from "./types";
 
 function PluginsPage() {
-	const location = useLocation();
-	const navigate = useNavigate();
-	const isAddNew = location.pathname === "/dashboard/plugins/add";
-
 	const { canManagePlugins, isLoading: isAuthLoading } = useAdminAccess();
 	const [userSelectedTab, setUserSelectedTab] = useState<TabId | null>(null);
 	const [showUpload, setShowUpload] = useState(false);
@@ -109,81 +96,35 @@ function PluginsPage() {
 			{/* Page Header */}
 			<PageHeader
 				className="plugins-page-header"
-				title={isAddNew ? __("Add New Plugin") : __("Plugins")}
-				description={
-					isAddNew
-						? __(
-								"Browse available plugins or upload a ZIP file to install one."
-							)
-						: __("Manage the plugins installed on this server.")
-				}
+				title={__("Plugins")}
+				description={__("Manage the plugins installed on this server.")}
 				actions={
-					isAddNew ? (
-						<div className="plugins-page-actions">
-							<Button
-								variant="outline"
-								onClick={() => navigate("/dashboard/plugins")}
-								className="plugins-page-action inline-flex items-center gap-1.5"
-							>
-								<ArrowLeft size={16} />
-								<span>{__("Installed Plugins")}</span>
-							</Button>
-							<a
-								href={SUBMIT_PLUGIN_URL}
-								target="_blank"
-								rel="noopener noreferrer"
-								className="button button-outline button-md plugins-page-action inline-flex items-center gap-1.5"
-							>
-								<ExternalLink size={16} />
-								<span>{__("Submit a Plugin")}</span>
-							</a>
-							<Button
-								variant={showUpload ? "secondary" : "primary"}
-								onClick={() => setShowUpload((prev) => !prev)}
-								className="plugins-page-action inline-flex items-center gap-1.5"
-							>
-								<Upload size={16} />
-								<span>
-									{showUpload
-										? __("Close Uploader")
-										: __("Upload Plugin")}
-								</span>
-							</Button>
-						</div>
-					) : (
-						<div className="plugins-page-actions">
-							<a
-								href={SUBMIT_PLUGIN_URL}
-								target="_blank"
-								rel="noopener noreferrer"
-								className="button button-outline button-md plugins-page-action inline-flex items-center gap-1.5"
-							>
-								<ExternalLink size={16} />
-								<span>{__("Submit a Plugin")}</span>
-							</a>
-							<Button
-								onClick={() =>
-									navigate("/dashboard/plugins/add")
-								}
-								className="plugins-page-action inline-flex items-center gap-1.5"
-							>
-								<Plus size={16} />
-								<span>{__("Add New")}</span>
-							</Button>
-						</div>
-					)
+					<div className="plugins-page-actions">
+						<Button
+							variant={showUpload ? "secondary" : "primary"}
+							onClick={() => setShowUpload((prev) => !prev)}
+							className="plugins-page-action inline-flex items-center gap-1.5"
+						>
+							<Upload size={16} />
+							<span>
+								{showUpload
+									? __("Close Uploader")
+									: __("Upload Plugin")}
+							</span>
+						</Button>
+					</div>
 				}
 			/>
 
-			{/* Main Content */}
-			{isAddNew ? (
-				/* Add New Directory View */
-				<AddNewPluginsView
-					showUpload={showUpload}
-					onToggleUpload={setShowUpload}
+			{showUpload && (
+				<PluginUploadPanel
 					uploadLimit={pluginsPayload?.uploadLimit}
+					onInstalled={() => setShowUpload(false)}
 				/>
-			) : isPluginsLoading ? (
+			)}
+
+			{/* Main Content */}
+			{isPluginsLoading ? (
 				<InstalledPluginsTable
 					plugins={regularPlugins}
 					type="regular"
@@ -212,28 +153,19 @@ function PluginsPage() {
 						{__("No plugins installed yet")}
 					</h3>
 					<p className="mt-2 text-xs sm:text-sm text-text-muted leading-relaxed">
-						{__(
-							"Browse available plugins or upload a ZIP file to get started."
-						)}
+						{__("Upload a plugin ZIP file to get started.")}
 					</p>
-					<div className="mt-5 flex flex-col items-stretch justify-center gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
-						<Button
-							onClick={() => navigate("/dashboard/plugins/add")}
-							className="plugins-page-action inline-flex items-center gap-1.5"
-						>
-							<Plus size={16} />
-							<span>{__("Add Plugin")}</span>
-						</Button>
-						<a
-							href={SUBMIT_PLUGIN_URL}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="button button-outline button-md plugins-page-action inline-flex items-center gap-1.5"
-						>
-							<ExternalLink size={16} />
-							<span>{__("Submit a Plugin")}</span>
-						</a>
-					</div>
+					{!showUpload && (
+						<div className="mt-5 flex flex-col items-stretch justify-center gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
+							<Button
+								onClick={() => setShowUpload(true)}
+								className="plugins-page-action inline-flex items-center gap-1.5"
+							>
+								<Upload size={16} />
+								<span>{__("Upload Plugin")}</span>
+							</Button>
+						</div>
+					)}
 				</div>
 			) : (
 				/* Populated Views */

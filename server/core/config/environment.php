@@ -400,6 +400,17 @@ class Environment {
 	 *
 	 * @return string
 	 */
+	public function get_brand_mark_path(): string {
+		return $this->is_development
+			? $this->source_root . '/client/assets/brand/linkorgvn-mark.svg'
+			: $this->source_root . '/assets/linkorgvn-mark.svg';
+	}
+
+	/**
+	 * Return the bundled upstream PeakURL mark (kept for "Powered by" attribution).
+	 *
+	 * @return string
+	 */
 	public function get_logo_path(): string {
 		return $this->is_development
 			? $this->source_root . '/client/assets/logo/peakurl.svg'

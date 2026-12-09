@@ -1,0 +1,16 @@
+Xin chào {{recipient}},
+
+Trang {{site_name}} của bạn đã được cài đặt và sẵn sàng sử dụng.
+
+Trang web: {{site_url}}
+Bảng điều khiển: {{dashboard_url}}
+Tên đăng nhập: {{username}}
+
+Đăng nhập: {{login_url}}
+Hướng dẫn bắt đầu: {{docs_url}}
+Liên hệ hỗ trợ: {{support_url}}
+
+Nếu bạn không thực hiện việc cài đặt này, hãy kiểm tra lại quyền truy cập máy chủ và tài khoản đã cài đặt.
+
+Trân trọng,
+Đội ngũ {{site_name}}

@@ -24,8 +24,6 @@ import type {
 	PluginActionInvalidationTarget,
 	PluginExtensionsPayload,
 	PluginPageDescriptor,
-	PublishedPluginsQueryParams,
-	PublishedPluginsResponse,
 } from "@/api";
 
 import baseApi from "./base";
@@ -47,7 +45,6 @@ import type {
 	SystemStatusResponse,
 	UpdateStatusPayload,
 	UpgradeDatabaseResponse,
-	ReleaseNotesResponse,
 	McpConnectionsResponse,
 	McpSettings,
 	McpToolsResponse,
@@ -253,34 +250,6 @@ export const systemApi = baseApi.injectEndpoints({
 			query: () => API_ROUTES.system.plugins,
 			providesTags: PLUGINS_TAGS,
 		}),
-		getPublishedPlugins: build.query<
-			PublishedPluginsResponse,
-			PublishedPluginsQueryParams | void
-		>({
-			query: (params) => {
-				const queryParams = new URLSearchParams();
-				if (params?.q?.trim()) {
-					queryParams.set("q", params.q.trim());
-				}
-				if (params?.sort) {
-					queryParams.set("sort", params.sort);
-				}
-				if (params?.page) {
-					queryParams.set("page", String(params.page));
-				}
-				if (params?.limit) {
-					queryParams.set("limit", String(params.limit));
-				}
-				if (params?.tag) {
-					queryParams.set("tag", params.tag);
-				}
-				const qs = queryParams.toString();
-				return {
-					url: `https://api.peakurl.org/v1/plugins${qs ? `?${qs}` : ""}`,
-					credentials: "omit",
-				};
-			},
-		}),
 		activatePlugin: build.mutation<
 			ApiDataResponse<{
 				id: string;
@@ -330,17 +299,6 @@ export const systemApi = baseApi.injectEndpoints({
 				url: API_ROUTES.system.pluginsUpload,
 				method: "POST",
 				body: formData,
-			}),
-			invalidatesTags: PLUGINS_TAGS,
-		}),
-		installDirectoryPlugin: build.mutation<
-			ApiDataResponse<InstalledPlugin>,
-			{ slug: string; version: string }
-		>({
-			query: (release) => ({
-				url: API_ROUTES.system.pluginsInstall,
-				method: "POST",
-				body: release,
 			}),
 			invalidatesTags: PLUGINS_TAGS,
 		}),
@@ -534,48 +492,6 @@ export const systemApi = baseApi.injectEndpoints({
 			}),
 			invalidatesTags: DATABASE_UPDATE_TAGS,
 		}),
-		getReleaseNotes: build.query<ReleaseNotesResponse, void>({
-			queryFn: async (_arg, api) => {
-				// <-- grab `api` from the arguments
-				try {
-					const response = await fetch(
-						"https://api.peakurl.org/v1/release-notes",
-						{
-							signal: api.signal, // <-- pass the signal to native fetch
-						}
-					);
-					if (!response.ok) {
-						return {
-							error: {
-								status: response.status,
-								data: "Failed to fetch release notes",
-							},
-						};
-					}
-					const data = await response.json();
-					return { data };
-				} catch (err: unknown) {
-					// Check if the error is just an AbortError (from component unmounting)
-					if (err instanceof Error && err.name === "AbortError") {
-						return {
-							error: {
-								status: "FETCH_ERROR",
-								error: "Request aborted",
-							},
-						};
-					}
-					return {
-						error: {
-							status: "FETCH_ERROR",
-							error:
-								err instanceof Error
-									? err.message
-									: "An unknown error occurred",
-						},
-					};
-				}
-			},
-		}),
 		getCronStatus: build.query<CronStatusResponse, void>({
 			query: () => API_ROUTES.system.cron,
 			transformResponse: (
@@ -734,12 +650,10 @@ export const {
 	useGetGeneralSettingsQuery,
 	useGetSystemStatusQuery,
 	useGetInstalledPluginsQuery,
-	useGetPublishedPluginsQuery,
 	useActivatePluginMutation,
 	useDeactivatePluginMutation,
 	useDeletePluginMutation,
 	useUploadPluginMutation,
-	useInstallDirectoryPluginMutation,
 	useGetPluginExtensionsQuery,
 	useGetPluginPageQuery,
 	useGetPluginSettingsQuery,
@@ -762,7 +676,6 @@ export const {
 	useApplyUpdateMutation,
 	useReinstallUpdateMutation,
 	useUpgradeDatabaseSchemaMutation,
-	useGetReleaseNotesQuery,
 	useGetCronStatusQuery,
 	useRunDueJobsMutation,
 	useRunCronJobMutation,

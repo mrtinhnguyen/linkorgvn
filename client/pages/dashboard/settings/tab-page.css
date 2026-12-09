@@ -6,8 +6,4 @@
 	.settings-page-header {
 		max-inline-size: 70rem;
 	}
-
-	.settings-page-actions {
-		@apply flex flex-wrap items-center gap-2;
-	}
 }

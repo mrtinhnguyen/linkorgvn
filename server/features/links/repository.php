@@ -151,6 +151,49 @@ class Repository {
 	}
 
 	/**
+	 * Whether the user may see links owned by other accounts.
+	 *
+	 * @param array<string, mixed> $user Current user row.
+	 * @return bool
+	 * @since 1.9.3
+	 */
+	public function can_view_any_link( array $user ): bool {
+		return $this->authorization->is_admin( $user ) ||
+			$this->authorization->has_capability( $user, 'view_any_link' );
+	}
+
+	/**
+	 * Whether the user may view one link row (their own, or any with view_any_link).
+	 *
+	 * @param array<string, mixed> $user Current user row.
+	 * @param array<string, mixed> $row  Link row.
+	 * @return bool
+	 * @since 1.9.3
+	 */
+	public function can_view_link_row( array $user, array $row ): bool {
+		return $this->can_view_any_link( $user ) ||
+			(string) ( $row['user_id'] ?? '' ) === (string) ( $user['id'] ?? '' );
+	}
+
+	/**
+	 * Count links a user created since a point in time (trashed included).
+	 *
+	 * @param string $user_id User primary ID.
+	 * @param string $since   UTC datetime (Y-m-d H:i:s).
+	 * @return int
+	 * @since 1.9.3
+	 */
+	public function count_links_created_since( string $user_id, string $since ): int {
+		return (int) $this->db->get_var(
+			'SELECT COUNT(*) FROM urls WHERE user_id = :user_id AND created_at >= :since',
+			array(
+				'user_id' => $user_id,
+				'since'   => $since,
+			),
+		);
+	}
+
+	/**
 	 * Validate that the current user has permission to view links.
 	 *
 	 * @param array<string, mixed> $user Current user row.
@@ -266,6 +309,11 @@ class Repository {
 			$filter_callback( $user, $conditions, $params, 'u' );
 		} else {
 			$this->validate_link_access( $user );
+		}
+
+		if ( ! $this->can_view_any_link( $user ) ) {
+			$conditions[]                  = 'u.user_id = :scope_owner_user_id';
+			$params['scope_owner_user_id'] = (string) ( $user['id'] ?? '' );
 		}
 
 		return array(

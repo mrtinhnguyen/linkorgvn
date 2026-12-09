@@ -1,6 +1,3 @@
-import { ExternalLink } from "lucide-react";
-
-import { Button } from "@/components";
 import { API_ROUTES } from "@/api";
 import { API_SERVER_BASE_URL } from "@/constants";
 import { __ } from "@/i18n";
@@ -74,18 +71,6 @@ Content-Type: application/json
 }`}</code>
 					</pre>
 				</div>
-			</div>
-			<div className="import-api-actions">
-				<a
-					href="https://go.peakurl.org/979434"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					<Button size="sm">
-						<ExternalLink className="import-api-button-icon" />
-						{__("Read Import Guide")}
-					</Button>
-				</a>
 			</div>
 		</div>
 	);

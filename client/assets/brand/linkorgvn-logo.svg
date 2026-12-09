@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="64" viewBox="0 0 300 64" role="img" aria-label="Link.org.vn">
+ <title>Link.org.vn</title>
+ <rect width="64" height="64" rx="15" fill="#0B4FA0"/>
+ <g transform="rotate(-45 32 32)" fill="none" stroke="#FFFFFF" stroke-width="5.5">
+  <rect x="9" y="24.5" width="27" height="15" rx="7.5"/>
+  <rect x="28" y="24.5" width="27" height="15" rx="7.5"/>
+ </g>
+ <circle cx="49.5" cy="49.5" r="5" fill="#FFC20E"/>
+ <text x="80" y="44" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.5" fill="#0F1B2D">Link<tspan fill="#0B4FA0" font-weight="600">.org.vn</tspan></text>
+</svg>

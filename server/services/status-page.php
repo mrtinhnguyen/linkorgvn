@@ -120,8 +120,15 @@ class StatusPage {
 		$language       = self::escape( $metadata['htmlLang'] ?? ( function_exists( 'get_html_lang_attribute' ) ? get_html_lang_attribute() : 'en' ) );
 		$direction      = 'rtl' === ( $metadata['textDirection'] ?? ( function_exists( 'get_text_direction' ) ? get_text_direction() : 'ltr' ) ) ? 'rtl' : 'ltr';
 		$generator      = function_exists( 'get_generator_tag' ) ? get_generator_tag( $metadata['version'] ?? null ) : '';
-		$logo           = Logo::get_inline_svg( 34, 'status-brand-mark' );
-		$wordmark       = Brand::get_wordmark_svg( 'status-brand-wordmark' );
+		$site_name      = \PeakURL\Core\Config\Constants::DEFAULT_SITE_NAME;
+		try {
+			$site_name = function_exists( 'get_site_name' ) ? get_site_name() : $site_name;
+		} catch ( \Throwable $exception ) {
+			$site_name = \PeakURL\Core\Config\Constants::DEFAULT_SITE_NAME;
+		}
+		$logo           = Brand::get_site_logo( $site_name, 'status-brand-mark', 'status-brand-name' );
+		$wordmark       = '';
+		$site_title     = self::escape( $site_name );
 		$is_compact     = $compact || null === $illustration;
 		$page_class     = $is_compact ? 'status-page status-page-compact' : 'status-page';
 		$artwork_html   = self::format_illustration( $illustration, $is_compact );
@@ -141,13 +148,13 @@ class StatusPage {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 {$generator}
-<title>{$title} — PeakURL</title>
+<title>{$title} — {$site_title}</title>
 <style>{$styles}</style>
 <script>{$artwork_script}</script>
 </head>
 <body class="{$page_class}">
 <div class="status-container">
-<header class="status-header"><div class="status-brand-group"><div class="status-brand">{$logo}{$wordmark}<span class="powered-by-sr">PeakURL</span></div><span class="status-tagline">{$tagline}</span></div>{$theme_toggle}</header>
+<header class="status-header"><div class="status-brand-group"><div class="status-brand">{$logo}{$wordmark}</div><span class="status-tagline">{$tagline}</span></div>{$theme_toggle}</header>
 <main class="status-main"><section class="status-hero" aria-labelledby="page-heading"><div class="status-copy">{$access_artwork}{$content_html}</div>{$hero_artwork}</section>{$support_html}</main>
 <footer class="status-footer">{$powered}</footer>
 </div>

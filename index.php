@@ -296,7 +296,7 @@ $favicon_markup = static function (
 /**
  * Decide whether a request path should serve the React dashboard app.
  *
- * Matches `/`, `/login`, `/forgot-password`, `/reset-password/*`,
+ * Matches `/`, `/login`, `/register`, `/forgot-password`, `/reset-password/*`,
  * `/dashboard`, and `/dashboard/*`.
  *
  * @param string $relative_path Root-relative request path.
@@ -307,6 +307,7 @@ $is_dashboard_path = static function ( string $relative_path ): bool {
 	if (
 		'/' === $relative_path ||
 		'/login' === $relative_path ||
+		'/register' === $relative_path ||
 		'/forgot-password' === $relative_path ||
 		'/reset-password' === $relative_path ||
 		Str::starts_with( $relative_path, '/reset-password/' )

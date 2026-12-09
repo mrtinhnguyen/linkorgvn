@@ -323,6 +323,21 @@ class Configuration {
 				$file_values,
 				'',
 			),
+			Constants::ALLOW_REGISTRATION       => self::get_value(
+				Constants::ALLOW_REGISTRATION,
+				$file_values,
+				'false',
+			),
+			Constants::REGISTRATIONS_PER_IP_HOUR => self::get_value(
+				Constants::REGISTRATIONS_PER_IP_HOUR,
+				$file_values,
+				'3',
+			),
+			Constants::DAILY_LINK_LIMIT         => self::get_value(
+				Constants::DAILY_LINK_LIMIT,
+				$file_values,
+				'0',
+			),
 		);
 	}
 

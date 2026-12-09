@@ -118,7 +118,7 @@ class Notifications {
 		$site_url      = \get_site_url();
 		$login_url     = \get_site_url( 'login' );
 		$dashboard_url = \get_site_url( 'dashboard/settings?tab=security' );
-		$support_url   = 'https://peakurl.org/contact';
+		$support_url   = rtrim( (string) $site_url, '/' ) . '/#lien-he';
 		$display_name  = \get_user_display_name( $user );
 		$changed_at    = gmdate( DATE_ATOM );
 		$subject       = (string) \apply_filters(
@@ -192,9 +192,9 @@ class Notifications {
 		$site_url      = \get_site_url();
 		$login_url     = \get_site_url( 'login' );
 		$dashboard_url = \get_site_url( 'dashboard' );
-		$docs_url      = 'https://go.peakurl.org/getting-started';
-		$api_docs_url  = 'https://peakurl.org/docs/api';
-		$support_url   = 'https://peakurl.org/contact';
+		$docs_url      = rtrim( (string) $site_url, '/' ) . '/#huong-dan';
+		$api_docs_url  = rtrim( (string) $site_url, '/' ) . '/#hoi-dap';
+		$support_url   = rtrim( (string) $site_url, '/' ) . '/#lien-he';
 		$display_name  = \get_user_display_name( $user );
 		$username      = trim( (string) ( $user['username'] ?? '' ) );
 		$subject       = (string) \apply_filters(
@@ -212,6 +212,7 @@ class Notifications {
 			'install_welcome_email_context',
 			array(
 				'recipient'     => $display_name,
+				'site_name'     => $site_name,
 				'site_url'      => $site_url,
 				'dashboard_url' => $dashboard_url,
 				'username'      => $username,

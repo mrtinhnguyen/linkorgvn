@@ -9,7 +9,6 @@ const VALID_SETTINGS_TABS = [
 	"performance",
 	"email",
 	"location",
-	"updates",
 ] as const;
 
 export type SettingsTabId = (typeof VALID_SETTINGS_TABS)[number];
@@ -33,7 +32,6 @@ export function getSettingsLabels() {
 		performance: __("Performance"),
 		email: __("Email SMTP"),
 		location: __("Location Data"),
-		updates: __("Updates"),
 	} satisfies Record<SettingsTabId, string>;
 }
 

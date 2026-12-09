@@ -597,7 +597,7 @@ test.describe("Frontend API Client Contracts", () => {
 			expect(isValidSettingsTab("performance")).toBe(true);
 			expect(isValidSettingsTab("email")).toBe(true);
 			expect(isValidSettingsTab("location")).toBe(true);
-			expect(isValidSettingsTab("updates")).toBe(true);
+			expect(isValidSettingsTab("updates")).toBe(false);
 
 			expect(isValidSettingsTab("invalid")).toBe(false);
 			expect(isValidSettingsTab("")).toBe(false);

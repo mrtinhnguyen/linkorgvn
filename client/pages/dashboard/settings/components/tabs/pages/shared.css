@@ -3,8 +3,7 @@
 	.settings-api,
 	.settings-email,
 	.settings-location,
-	.settings-performance,
-	.settings-updates {
+	.settings-performance {
 		@apply space-y-5;
 	}
 
@@ -14,10 +13,6 @@
 
 	.settings-section {
 		@apply flex min-w-0 flex-col gap-4 rounded-lg border border-stroke bg-surface p-4 sm:p-5;
-	}
-
-	.settings-documentation-link {
-		@apply inline-flex h-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-stroke bg-surface px-3 text-xs font-medium text-accent transition-colors hover:bg-selected focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
 	}
 
 	.settings-section-header {
@@ -123,9 +118,6 @@
 		@apply mt-2 text-lg font-semibold text-heading;
 	}
 
-	.settings-updates-divider {
-		@apply mt-5 space-y-3 border-t border-stroke pt-5;
-	}
 	.settings-notice {
 		@apply rounded-lg border-s-2 p-4;
 	}
