@@ -13005,3 +13005,195 @@ msgstr "và"
 
 msgid "Privacy Policy"
 msgstr "Chính sách quyền riêng tư"
+
+msgid "Phishing or impersonation"
+msgstr "Lừa đảo, giả mạo (phishing)"
+
+msgid "Scam or fraud"
+msgstr "Lừa đảo chiếm đoạt tài sản"
+
+msgid "Malware or harmful download"
+msgstr "Mã độc hoặc tệp tải về nguy hiểm"
+
+msgid "Illegal content"
+msgstr "Nội dung vi phạm pháp luật"
+
+msgid "Spam"
+msgstr "Thư rác, tin nhắn rác"
+
+msgid "Something else"
+msgstr "Lý do khác"
+
+msgid "Enter the short link you want to report."
+msgstr "Nhập link rút gọn bạn muốn báo cáo."
+
+msgid "Choose what is wrong with this link."
+msgstr "Chọn lý do báo cáo link này."
+
+msgid "We could not send your report. Please try again."
+msgstr "Chưa gửi được báo cáo. Vui lòng thử lại."
+
+msgid "Report a link"
+msgstr "Báo cáo link"
+
+msgid "Help keep short links safe"
+msgstr "Cùng giữ an toàn cho link rút gọn"
+
+msgid "Tell us about short links used for phishing, scams, malware or other harmful content. You do not need an account."
+msgstr "Báo cho chúng tôi những link rút gọn dùng để lừa đảo, giả mạo, phát tán mã độc hoặc nội dung độc hại. Bạn không cần tài khoản."
+
+msgid "What happens next"
+msgstr "Điều gì xảy ra tiếp theo"
+
+msgid "Our team reviews every report and disables links that break the Terms of Use. Your email and IP address are never shown to the link owner."
+msgstr "Chúng tôi xem xét mọi báo cáo và vô hiệu hóa link vi phạm Điều khoản sử dụng. Email và địa chỉ IP của bạn không bao giờ được hiển thị cho chủ sở hữu link."
+
+msgid "Report a harmful link"
+msgstr "Báo cáo link vi phạm"
+
+msgid "Paste the short link and tell us what is wrong."
+msgstr "Dán link rút gọn và cho chúng tôi biết vấn đề."
+
+msgid "Thank you. Your report has been sent."
+msgstr "Cảm ơn bạn. Báo cáo đã được gửi."
+
+msgid "We will review it as soon as possible. If you left an email address, we may contact you for more details."
+msgstr "Chúng tôi sẽ xem xét sớm nhất có thể. Nếu bạn để lại email, chúng tôi có thể liên hệ để hỏi thêm thông tin."
+
+msgid "Report another link"
+msgstr "Báo cáo link khác"
+
+msgid "Short link"
+msgstr "Link rút gọn"
+
+msgid "What is wrong?"
+msgstr "Vấn đề là gì?"
+
+msgid "Choose a reason"
+msgstr "Chọn lý do"
+
+msgid "Details (optional)"
+msgstr "Mô tả thêm (không bắt buộc)"
+
+msgid "For example: the page pretends to be a bank login and asks for an OTP code."
+msgstr "Ví dụ: trang giả giao diện đăng nhập ngân hàng và đòi mã OTP."
+
+msgid "Your email (optional)"
+msgstr "Email của bạn (không bắt buộc)"
+
+msgid "Sending…"
+msgstr "Đang gửi…"
+
+msgid "Send report"
+msgstr "Gửi báo cáo"
+
+msgid "What content is not allowed?"
+msgstr "Những nội dung nào bị cấm?"
+
+msgid "You have sent several reports recently. Please try again later."
+msgstr "Bạn vừa gửi nhiều báo cáo. Vui lòng thử lại sau."
+
+msgid "We could not find that short link on this site."
+msgstr "Không tìm thấy link rút gọn này trên hệ thống."
+
+msgid "Enter a valid email address or leave it empty."
+msgstr "Nhập email hợp lệ hoặc để trống."
+
+msgid "You do not have permission to manage reports."
+msgstr "Bạn không có quyền quản lý báo cáo."
+
+msgid "Unknown report action."
+msgstr "Thao tác không hợp lệ."
+
+msgid "That report does not exist."
+msgstr "Báo cáo không tồn tại."
+
+msgid "Link disabled and report resolved."
+msgstr "Đã vô hiệu hóa link và xử lý báo cáo."
+
+msgid "Report dismissed."
+msgstr "Đã bỏ qua báo cáo."
+
+msgid "New abuse report"
+msgstr "Có báo cáo link vi phạm mới"
+
+msgid "A short link was reported.\n\nLink: %1$s\nDestination: %2$s\nCategory: %3$s\nDetails: %4$s\n\nReview it: %5$s"
+msgstr "Có một link rút gọn vừa bị báo cáo.\n\nLink: %1$s\nĐích: %2$s\nLý do: %3$s\nMô tả: %4$s\n\nXem và xử lý: %5$s"
+
+msgid "Abuse reports"
+msgstr "Báo cáo vi phạm"
+
+msgid "Waiting"
+msgstr "Chờ xử lý"
+
+msgid "Link disabled"
+msgstr "Đã vô hiệu hóa"
+
+msgid "Dismissed"
+msgstr "Đã bỏ qua"
+
+msgid "Could not update the report."
+msgstr "Không cập nhật được báo cáo."
+
+msgid "Only administrators can review reports."
+msgstr "Chỉ quản trị viên mới xem được báo cáo."
+
+msgid "Reports about harmful short links sent through the public report form. Disable links that break the Terms of Use."
+msgstr "Báo cáo về link rút gọn độc hại gửi qua biểu mẫu công khai. Vô hiệu hóa các link vi phạm Điều khoản sử dụng."
+
+msgid "Refresh reports"
+msgstr "Làm mới danh sách báo cáo"
+
+msgid "Could not load reports."
+msgstr "Không tải được danh sách báo cáo."
+
+msgid "Loading reports…"
+msgstr "Đang tải báo cáo…"
+
+msgid "No reports here."
+msgstr "Không có báo cáo nào."
+
+msgid "Not active"
+msgstr "Không hoạt động"
+
+msgid "Deleted"
+msgstr "Đã xóa"
+
+msgid "Owner"
+msgstr "Chủ sở hữu"
+
+msgid "Reporter"
+msgstr "Người báo cáo"
+
+msgid "Anonymous"
+msgstr "Ẩn danh"
+
+msgid "Outcome"
+msgstr "Kết quả"
+
+msgid "Link disabled by %1$s on %2$s"
+msgstr "%1$s đã vô hiệu hóa link lúc %2$s"
+
+msgid "Dismissed by %1$s on %2$s"
+msgstr "%1$s đã bỏ qua lúc %2$s"
+
+msgid "Disable link"
+msgstr "Vô hiệu hóa link"
+
+msgid "Mark resolved"
+msgstr "Đánh dấu đã xử lý"
+
+msgid "Dismiss"
+msgstr "Bỏ qua"
+
+msgid "Disable this link?"
+msgstr "Vô hiệu hóa link này?"
+
+msgid "Dismiss this report?"
+msgstr "Bỏ qua báo cáo này?"
+
+msgid "Visitors will no longer be redirected. The owner can see that the link is inactive."
+msgstr "Người truy cập sẽ không được chuyển hướng nữa. Chủ sở hữu sẽ thấy link ở trạng thái không hoạt động."
+
+msgid "The report will be closed without changing the link."
+msgstr "Báo cáo sẽ được đóng mà không thay đổi link."

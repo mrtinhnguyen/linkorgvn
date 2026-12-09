@@ -55,6 +55,21 @@ class LegalPagesTest extends TestCase {
 		$this->assertSame( '', \get_legal_page_html( '../../index.php' ) );
 	}
 
+	public function test_report_page_slug_is_reserved(): void {
+		$this->assertTrue( ( new \PeakURL\Features\Links\Validator() )->is_reserved_code( 'bao-cao' ) );
+	}
+
+	public function test_short_code_is_extracted_from_urls_and_paths(): void {
+		$service = ( new \ReflectionClass( \PeakURL\Features\Reports\Service::class ) )->newInstanceWithoutConstructor();
+
+		$this->assertSame( 'abc123', $service->extract_short_code( 'abc123' ) );
+		$this->assertSame( 'abc123', $service->extract_short_code( '/abc123' ) );
+		$this->assertSame( 'abc-123', $service->extract_short_code( '  abc-123  ' ) );
+		$this->assertSame( '', $service->extract_short_code( 'https://evil.example/abc123' ) );
+		$this->assertSame( '', $service->extract_short_code( 'not a code!' ) );
+		$this->assertSame( '', $service->extract_short_code( '' ) );
+	}
+
 	public function test_legal_slugs_are_reserved_short_link_aliases(): void {
 		$validator = new \PeakURL\Features\Links\Validator();
 

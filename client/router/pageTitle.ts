@@ -127,6 +127,10 @@ export function getPageTitle(pathname: string): string {
 		return withSiteTitleSuffix(__("Export"));
 	}
 
+	if ("/dashboard/tools/reports" === pathname) {
+		return withSiteTitleSuffix(__("Abuse reports"));
+	}
+
 	if ("/dashboard/tools/scheduled-jobs" === pathname) {
 		return withSiteTitleSuffix(__("Scheduled Jobs"));
 	}

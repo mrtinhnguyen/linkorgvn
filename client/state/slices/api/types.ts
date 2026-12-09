@@ -115,7 +115,8 @@ export type ApiTagType =
 	| "McpSettings"
 	| "McpConnections"
 	| "McpTools"
-	| "Plugins";
+	| "Plugins"
+	| "Reports";
 
 /**
  * Ordered list of RTK Query cache tags registered on the base API instance.
@@ -148,6 +149,7 @@ export const API_TAG_TYPES: ApiTagType[] = [
 	"McpConnections",
 	"McpTools",
 	"Plugins",
+	"Reports",
 ];
 
 /**

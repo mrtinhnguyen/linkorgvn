@@ -12,6 +12,7 @@ const excludedProxyPaths = [
 	"dashboard",
 	"login",
 	"register",
+	"bao-cao",
 	"forgot-password",
 	"reset-password",
 	"api",

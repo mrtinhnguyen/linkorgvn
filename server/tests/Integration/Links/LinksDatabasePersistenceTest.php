@@ -2770,4 +2770,115 @@ class LinksDatabasePersistenceTest extends TestCase {
 			\remove_all_filters( 'peakurl_config_int' );
 		}
 	}
+
+	private function report_request( array $body, string $ip ): Request {
+		return new Request(
+			'POST',
+			'/api/v1/reports',
+			array(),
+			$body,
+			array(),
+			array(),
+			array(
+				'REMOTE_ADDR' => $ip,
+				'HTTP_ORIGIN' => 'https://peakurl.dev',
+			)
+		);
+	}
+
+	public function test_abuse_report_flow_hides_reporter_and_lets_admin_disable_link(): void {
+		$alias = $this->test_prefix . 'reported';
+		$ip    = '192.0.2.' . random_int( 1, 254 );
+		$link  = $this->dispatch(
+			$this->editor_request(
+				'POST',
+				'/api/v1/urls',
+				array(),
+				array(
+					'destinationUrl' => 'https://example.com/fake-bank-login',
+					'alias'          => $alias,
+				)
+			)
+		);
+		$this->assertSame( 201, $link['status'] );
+		$link_id = $link['body']['data']['id'];
+
+		try {
+			// Honeypot, unknown link, foreign host and missing category are rejected.
+			$this->assertSame( 422, $this->dispatch( $this->report_request( array( 'url' => $alias, 'category' => 'phishing', 'website' => 'x' ), $ip ) )['status'] );
+			$this->assertSame( 422, $this->dispatch( $this->report_request( array( 'url' => 'no-such-' . $alias, 'category' => 'phishing' ), $ip ) )['status'] );
+			$this->assertSame( 422, $this->dispatch( $this->report_request( array( 'url' => 'https://evil.example/' . $alias, 'category' => 'phishing' ), $ip ) )['status'] );
+			$this->assertSame( 422, $this->dispatch( $this->report_request( array( 'url' => $alias ), $ip ) )['status'] );
+
+			$created = $this->dispatch(
+				$this->report_request(
+					array(
+						'url'      => '/' . $alias,
+						'category' => 'phishing',
+						'details'  => 'Asks for OTP',
+						'email'    => 'reporter@example.com',
+					),
+					$ip
+				)
+			);
+			$this->assertSame( 201, $created['status'] );
+			$report_id = $created['body']['data']['id'];
+
+			// Stored without link_id so the owner's activity feed never shows the reporter.
+			$stmt = $this->pdo->prepare( 'SELECT link_id, user_id, metadata FROM peakurl_audit_logs WHERE id = :id' );
+			$stmt->execute( array( 'id' => $report_id ) );
+			$row = $stmt->fetch( \PDO::FETCH_ASSOC );
+			$this->assertNull( $row['link_id'] );
+			$this->assertNull( $row['user_id'] );
+			$this->assertSame( $link_id, json_decode( $row['metadata'], true )['linkId'] );
+
+			// Editors (including the link owner) cannot read reports.
+			$this->assertSame( 403, $this->dispatch( $this->editor_request( 'GET', '/api/v1/reports' ) )['status'] );
+			$activity = $this->dispatch( $this->editor_request( 'GET', '/api/v1/activity' ) );
+			$this->assertStringNotContainsString( 'reporter@example.com', (string) json_encode( $activity['body'] ) );
+
+			$list = $this->dispatch( $this->admin_request( 'GET', '/api/v1/reports', array( 'status' => 'open' ) ) );
+			$this->assertSame( 200, $list['status'] );
+			$found = array_values( array_filter( $list['body']['data']['items'], static fn( array $item ): bool => $item['id'] === $report_id ) );
+			$this->assertCount( 1, $found );
+			$this->assertSame( 'reporter@example.com', $found[0]['reporterEmail'] );
+			$this->assertSame( 'active', $found[0]['link']['status'] );
+
+			$resolved = $this->dispatch( $this->admin_request( 'POST', '/api/v1/reports/' . $report_id . '/resolve', array(), array( 'action' => 'disable' ) ) );
+			$this->assertSame( 200, $resolved['status'] );
+			$this->assertSame( 'resolved', $resolved['body']['data']['status'] );
+			$this->assertSame( 'inactive', $resolved['body']['data']['link']['status'] );
+
+			$this->assertSame( 403, $this->dispatch( $this->editor_request( 'POST', '/api/v1/reports/' . $report_id . '/resolve', array(), array( 'action' => 'dismiss' ) ) )['status'] );
+		} finally {
+			$cleanup = $this->pdo->prepare( "DELETE FROM peakurl_audit_logs WHERE type = 'abuse_report' AND metadata LIKE :needle" );
+			$cleanup->execute( array( 'needle' => '%' . $alias . '%' ) );
+		}
+	}
+
+	public function test_abuse_reports_are_rate_limited_per_ip(): void {
+		$alias = $this->test_prefix . 'flood';
+		$ip    = '198.18.0.' . random_int( 1, 254 );
+		$this->dispatch(
+			$this->admin_request(
+				'POST',
+				'/api/v1/urls',
+				array(),
+				array(
+					'destinationUrl' => 'https://example.com/flood',
+					'alias'          => $alias,
+				)
+			)
+		);
+
+		try {
+			for ( $i = 0; $i < 5; $i++ ) {
+				$this->assertSame( 201, $this->dispatch( $this->report_request( array( 'url' => $alias, 'category' => 'spam' ), $ip ) )['status'] );
+			}
+			$this->assertSame( 429, $this->dispatch( $this->report_request( array( 'url' => $alias, 'category' => 'spam' ), $ip ) )['status'] );
+		} finally {
+			$cleanup = $this->pdo->prepare( "DELETE FROM peakurl_audit_logs WHERE type = 'abuse_report' AND metadata LIKE :needle" );
+			$cleanup->execute( array( 'needle' => '%' . $alias . '%' ) );
+		}
+	}
 }

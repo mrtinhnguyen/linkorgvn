@@ -9,4 +9,5 @@ export * from "./import";
 export * from "./export";
 export * from "./scheduled-jobs";
 export * from "./system-status";
+export * from "./reports";
 export type { SystemStatusResponse, UrlExportResponse } from "./types";

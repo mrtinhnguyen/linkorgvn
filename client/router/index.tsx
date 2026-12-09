@@ -13,6 +13,8 @@ import {
 	LinksPage,
 	LoginPage,
 	RegisterPage,
+	ReportPage,
+	ReportsPage,
 	NotFoundPage,
 	PluginAdminPageView,
 	PluginsPage,
@@ -161,6 +163,7 @@ function AppRouter() {
 				/>
 				<Route path="/login" element={<LoginPage />} />
 				<Route path="/register" element={<RegisterPage />} />
+				<Route path="/bao-cao" element={<ReportPage />} />
 				<Route
 					path="/oauth/authorize"
 					element={<OAuthConsentRoute />}
@@ -209,6 +212,7 @@ function AppRouter() {
 								path="scheduled-jobs"
 								element={<ScheduledJobsPage />}
 							/>
+							<Route path="reports" element={<ReportsPage />} />
 							<Route
 								path="activity"
 								element={

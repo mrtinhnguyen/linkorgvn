@@ -33,6 +33,8 @@ use PeakURL\Features\Auth\Credentials as AuthCredentials;
 use PeakURL\Features\Auth\Service as AuthService;
 use PeakURL\Features\Auth\Validator as AuthValidator;
 use PeakURL\Features\Links\Controller as LinksController;
+use PeakURL\Features\Reports\Controller as ReportsController;
+use PeakURL\Features\Reports\Service as ReportsService;
 use PeakURL\Features\Links\Health\Checker;
 use PeakURL\Features\Links\Health\Context as HealthContext;
 use PeakURL\Features\Links\Health\Probe as HealthProbe;
@@ -325,6 +327,14 @@ class Application {
 			$config
 		);
 
+		$reports_service = new ReportsService(
+			$db,
+			$auth_service,
+			$authorization,
+			$links_service,
+			$captcha_service
+		);
+
 		$this->register_routes(
 			$auth_service,
 			$users_service,
@@ -335,7 +345,8 @@ class Application {
 			$settings_service,
 			$system_service,
 			$captcha_service,
-			$mcp_controller
+			$mcp_controller,
+			$reports_service
 		);
 	}
 
@@ -618,6 +629,7 @@ class Application {
 	 * @param McpController    $mcp_controller    MCP controller.
 	 * @return void
 	 * @since 1.0.0
+	 * @param ReportsService $reports_service Abuse report service.
 	 */
 	private function register_routes(
 		AuthService $auth_service,
@@ -629,7 +641,8 @@ class Application {
 		SettingsService $settings_service,
 		SystemService $system_service,
 		Captcha $captcha_service,
-		McpController $mcp_controller
+		McpController $mcp_controller,
+		ReportsService $reports_service
 	): void {
 		$auth      = new AuthController( $auth_service, $captcha_service );
 		$users     = new UsersController( $users_service );
@@ -650,6 +663,13 @@ class Application {
 		$this->register_settings_routes( $settings );
 		$this->register_system_routes( $system );
 		$this->register_mcp_routes( $mcp_controller );
+		$this->add_routes(
+			array(
+				array( 'post', '/reports', array( new ReportsController( $reports_service ), 'create' ) ),
+				array( 'get', '/reports', array( new ReportsController( $reports_service ), 'index' ) ),
+				array( 'post', '/reports/{id}/resolve', array( new ReportsController( $reports_service ), 'resolve' ) ),
+			)
+		);
 
 		/**
 		 * Fires after built-in API routes have been registered.

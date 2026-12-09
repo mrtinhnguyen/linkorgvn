@@ -1,0 +1,16 @@
+@layer components {
+	.report-page-field {
+		@apply flex flex-col gap-1.5;
+	}
+	.report-page-label {
+		@apply text-sm font-medium text-heading;
+	}
+	.report-page-select,
+	.report-page-textarea {
+		@apply w-full rounded-xl border border-field-border bg-field-bg px-3 py-2.5 text-sm text-heading transition-colors hover:border-field-border-hover focus:border-action focus:outline-none;
+	}
+	.report-page-textarea {
+		@apply resize-y;
+		min-height: 6rem;
+	}
+}

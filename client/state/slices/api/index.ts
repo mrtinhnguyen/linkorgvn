@@ -19,6 +19,18 @@ export {
 	useRestoreActivityLinkMutation,
 } from "./analytics";
 export { default as baseApi } from "./base";
+export { reportsApi } from "./reports";
+export {
+	useGetAbuseReportsQuery,
+	useResolveAbuseReportMutation,
+	useSubmitAbuseReportMutation,
+} from "./reports";
+export type {
+	AbuseReport,
+	AbuseReportCategory,
+	AbuseReportList,
+	AbuseReportStatus,
+} from "./reports";
 export { rolesApi } from "./roles";
 export {
 	useGetRolesQuery,

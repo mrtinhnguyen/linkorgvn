@@ -24,6 +24,10 @@ export const dashboardRoutes = {
 		path: "/tools/system-status",
 		label: () => __("System Status"),
 	},
+	reports: {
+		path: "/tools/reports",
+		label: () => __("Abuse reports"),
+	},
 	settings: { path: "/settings", label: () => __("Settings") },
 } as const;
 
@@ -33,6 +37,7 @@ export const dashboardToolRoutes = [
 	dashboardRoutes.activity,
 	dashboardRoutes.scheduledJobs,
 	dashboardRoutes.systemStatus,
+	dashboardRoutes.reports,
 ];
 
 export function getDashboardBasePath(path = "/dashboard") {

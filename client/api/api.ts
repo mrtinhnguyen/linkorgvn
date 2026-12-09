@@ -323,6 +323,13 @@ export const API_ROUTES = {
 	/**
 	 * Role and capability configuration endpoints.
 	 */
+	reports: {
+		/** Relative API path: `reports` (public POST, admin GET). */
+		index: apiPath("reports"),
+		/** Relative API path: `reports/{id}/resolve`. */
+		resolve: (id: ApiPathPart) =>
+			apiPath("reports", encodeApiParam(id), "resolve"),
+	},
 	roles: {
 		/**
 		 * Relative API path: `roles`.

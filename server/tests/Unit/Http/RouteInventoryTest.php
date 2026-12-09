@@ -42,6 +42,23 @@ class RouteInventoryTest extends TestCase {
 			'coverage'   => array( 'unit', 'e2e' ),
 		),
 
+		// Abuse reports
+		'POST /api/v1/reports'                             => array(
+			'area'       => 'Reports',
+			'capability' => 'public',
+			'coverage'   => array( 'contract' ),
+		),
+		'GET /api/v1/reports'                              => array(
+			'area'       => 'Reports',
+			'capability' => 'admin',
+			'coverage'   => array( 'contract' ),
+		),
+		'POST /api/v1/reports/{id}/resolve'                => array(
+			'area'       => 'Reports',
+			'capability' => 'admin',
+			'coverage'   => array( 'contract' ),
+		),
+
 		// Auth
 		'POST /api/v1/auth/register'                       => array(
 			'area'       => 'Auth',
